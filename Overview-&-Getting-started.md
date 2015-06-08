@@ -108,7 +108,7 @@ public class MoveSystem : IExecuteSystem, ISetPool {
 }
 ```
 
-Entitas also provides a special system called `ReactiveSystem`, which is using an Group Observer under the hood. It holds changed entities of interest at your fingertips. Be sure to check out the [example project](https://github.com/sschmid/Entitas-CSharp-Example.git).
+Entitas also provides a special system called `ReactiveSystem`, which is using an Group Observer under the hood. It holds changed entities of interest at your fingertips. Be sure to check out the [example projects](https://github.com/sschmid/Entitas-CSharp/wiki/Examples).
 ```cs
 using Entitas;
 using UnityEngine;
@@ -130,6 +130,5 @@ public class RenderPositionSystem : IReactiveSystem {
     }
 }
 ```
-
 
 
