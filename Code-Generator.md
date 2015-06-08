@@ -1,0 +1,81 @@
+# Entitas.CodeGenerator
+The Code Generator generates classes and methods for you, so you can focus on getting the job done. It radically reduces the amount of code you have to write and improves readability by a huge magnitude. It makes your code less error-prone while ensuring best performance. I strongly recommend using it!
+
+The Code Generator is smart and produces different output based on the content of the component. The Code Generator differentiates between four types:
+- standard component with public fields (e.g. PositionComponent)
+- single standard component that is meant to exist only once in the pool (e.g. UserComponent)
+- flag component without any fields (e.g. MovableComponent)
+- single flag component that is meant to exist only once in the pool (e.g. AnimatingComponent)
+
+### And here is what you get
+
+#### Standard component (e.g. PositionComponent)
+```cs
+public class PositionComponent : IComponent {
+    public int x;
+    public int y;
+    public int z;
+}
+```
+You get
+```cs
+var pos = e.position;
+var has = e.hasPosition;
+
+e.AddPosition(x, y, z);
+e.AddPosition(component);
+
+e.ReplacePosition(x, y, z);
+
+e.RemovePosition();
+```
+
+#### Single standard component (e.g. UserComponent)
+```cs
+[SingleEntity]
+public class UserComponent : IComponent {
+    public string name;
+    public int age;
+}
+```
+You get
+```cs
+// all from standard component plus methods for the pool
+
+var e = pool.userEntity;
+var name = pool.user.name;
+var has = pool.hasUser;
+
+pool.SetUser("John", 42);
+pool.SetUser(component);
+
+pool.ReplaceUser("Max", 24);
+
+pool.RemoveUser();
+```
+
+#### Flag component (e.g. MovableComponent)
+```cs
+public class MovableComponent : IComponent {}
+```
+You get
+```cs
+var movable = e.isMovable;
+e.isMovable = true;
+e.isMovable = false;
+```
+
+#### Single flag component (e.g. AnimatingComponent)
+```cs
+[SingleEntity]
+public class AnimatingComponent : IComponent {}
+```
+You get
+```cs
+// all from flag component plus methods for the pool
+
+var e = pool.animatingEntity;
+var isAnimating = pool.isAnimating;
+pool.isAnimating = true;
+pool.isAnimating = false;
+```
