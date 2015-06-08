@@ -1,4 +1,4 @@
 - [Overview & Getting started](https://github.com/sschmid/Entitas-CSharp/wiki/Overview-&-Getting-started)
 - [Code Generator](https://github.com/sschmid/Entitas-CSharp/wiki/Code-Generator)
 - [Unity integration](https://github.com/sschmid/Entitas-CSharp/wiki/Unity)
-- [Example project](https://github.com/sschmid/Entitas-CSharp/wiki/Examples)
+- [Example projects](https://github.com/sschmid/Entitas-CSharp/wiki/Examples)
