@@ -12,7 +12,7 @@ Module  | Content
 :-------|:-------
 Entitas.Unity | Contains the plugin based Entitas preferences panel for Unity
 Entitas.Unity.CodeGenerator | Plugs into the Entitas preferences panel and adds convenient menu items
-Entitas.Unity.VisualDebugging | Integrates Entitas into Unity. Inspect pools, entities and components
+Entitas.Unity.VisualDebugging | Integrates Entitas into Unity. Inspect pools, entities, components and systems
 
 
 # Getting started
