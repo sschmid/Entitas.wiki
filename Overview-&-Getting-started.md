@@ -23,7 +23,7 @@ Entitas is fast, light and gets rid of unnecessary complexity. There are less th
 - Group
 - Group Observer
 
-After you've read the wiki, take a look at the [example project](https://github.com/sschmid/Entitas-CSharp-Example.git) to see Entitas in action. The project illustrates how systems, groups, observers and entities all play together seamlessly.
+After you've read the wiki, take a look at the [example projects](https://github.com/sschmid/Entitas-CSharp/wiki/Examples) to see Entitas in action. These projects illustrates how systems, groups, observers and entities all play together seamlessly.
 
 
 ### Entity
@@ -130,7 +130,6 @@ public class RenderPositionSystem : IReactiveSystem {
     }
 }
 ```
-
 
 
 
