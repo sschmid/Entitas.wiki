@@ -29,10 +29,9 @@ var pool = new Pool(ComponentIds.TotalComponents);
 var e = pool.CreateEntity();
 
 e.AddPosition(1f, 2f, 3f);
-
+e.ReplacePosition(3f, 2f, 1f);
 e.RemovePosition();
 
 var posX = e.position.x;
-
 var hasPosition = e.hasPosition;
 ```
