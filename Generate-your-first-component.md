@@ -35,3 +35,5 @@ e.RemovePosition();
 var posX = e.position.x;
 var hasPosition = e.hasPosition;
 ```
+
+For more code examples see [Code Generator](https://github.com/sschmid/Entitas-CSharp/wiki/Code-Generator)
