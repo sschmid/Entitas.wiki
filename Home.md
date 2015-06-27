@@ -1,4 +1,4 @@
-### Intro
+### Introducing Entitas
 - [Entitas Modules Overview](https://github.com/sschmid/Entitas-CSharp/wiki/Entitas-Modules-Overview)
 - [Overview](https://github.com/sschmid/Entitas-CSharp/wiki/Overview)
 - [Systems](https://github.com/sschmid/Entitas-CSharp/wiki/Systems)
