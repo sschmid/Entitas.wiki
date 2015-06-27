@@ -1,13 +1,3 @@
-# Entitas Modules
-Entitas C# is modular so you can choose which modules to use in your project. In a pure C# project simply remove all Unity modules. In a Unity project use all modules and enjoy the seamless integration into Unity!
-
-- **Entitas:** Contains the complete ECS, basically everything you need to get started
-- **Entitas.CodeGenerator:** Contains the optional but highly recommended code generator
-- **Entitas.Unity:** Contains the plugin based Entitas preferences panel for Unity
-- **Entitas.Unity.CodeGenerator:** Plugs into the Entitas preferences panel and adds convenient menu items
-- **Entitas.Unity.VisualDebugging:** Integrates Entitas into Unity. Inspect pools, entities, components and systems
-
-
 # Overview
 Entitas is fast, light and gets rid of unnecessary complexity. There are less than a handful classes you have to know to rocket start your game or application:
 
@@ -31,9 +21,9 @@ Entitas is fast, light and gets rid of unnecessary complexity. There are less th
 +------------------+      +-----------+      +-----------+
   |
   |
-  |     +-------------+
-  |     |      e      | Groups
-  |     |   e     e   |
+  |     +-------------+  Groups:
+  |     |      e      |  Subsets of entities in the pool
+  |     |   e     e   |  for blazing fast querying
   +---> |        +------------+
         |     e  |    |       |
         |  e     | e  |  e    |
@@ -42,10 +32,6 @@ Entitas is fast, light and gets rid of unnecessary complexity. There are less th
                  |  e     e   |
                  +------------+
 ```
-
-After you've read the wiki, take a look at the [example projects](https://github.com/sschmid/Entitas-CSharp/wiki/Examples) to see Entitas in action. These projects illustrates how systems, groups, observers and entities all play together seamlessly.
-
-
 ### Entity
 An entity is a container holding data to represent certain objects in your application. You can add, replace or remove data from entities in form of `IComponent`. Entities have corresponding events to let you know if components were added, replaced or removed.
 
@@ -68,8 +54,8 @@ var movable = entity.isMovable;
 ### Pool
 The Pool is the factory where you create and destroy entities. Use it to filter entities of interest.
 ```cs
-// Total components is kindly generated for you by the code generator
-var pool = new Pool(ComponentIds.TotalComponents);
+// Pools.pool is kindly generated for you by the code generator
+var pool = Pools.pool;
 var entity = pool.CreateEntity();
 entity.isMovable = true;
 
@@ -88,8 +74,16 @@ pool.GetGroup(Matcher.Position).GetEntities();
 ```
 Both the group and getting the entities is cached, so even calling this method multiple times is super fast. Always try to use goups when possible. `pool.GetEntities(Matcher.Movable)` internally uses groups, too.
 
+Groups have events for `OnEntityAdded`, `OnEntityWillBeRemoved` and `OnEntityRemoved` to directly react to changes in the group.
+```cs
+pool.GetGroup(Matcher.Position).OnEntityAdded += (group, entity) => {
+    // Do something
+};
+```
+If you want to aggregate and process changes, consider using a Group Observer.
+
 ### Group Observer
-The Group Observer provides an easy way to react to changes made in a group. Let's say you want to collect and process all the entities where a `PositionComponent` was added or replaced.
+The Group Observer provides an easy way to react to changes in a group. Let's say you want to collect and process all the entities where a `PositionComponent` was added or replaced.
 ```cs
 var group = pool.GetGroup(Matcher.Position);
 var observer = group.CreateObserver(GroupEventType.OnEntityAdded);
@@ -150,4 +144,3 @@ public class RenderPositionSystem : IReactiveSystem {
     }
 }
 ```
-
