@@ -68,7 +68,7 @@ foreach (var e in entities) {
 ```
 
 ### Group
-Groups enable super quick filtering on all the entities in the pool. They are continuously updated when entities change and can return groups of entities instantly. Imagine you have thousands of entities and you only want those who have a `PositionComponent` - just ask the pool for this group, it already has the result waiting for you in no time.
+Groups enable super quick filtering on entities in the pool. They are continuously updated when entities change and can return groups of entities instantly. Imagine you have thousands of entities and you only want those who have a `PositionComponent` - just ask the pool for this group, it already has the result waiting for you in no time.
 ```cs
 pool.GetGroup(Matcher.Position).GetEntities();
 ```
