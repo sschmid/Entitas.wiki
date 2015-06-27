@@ -83,7 +83,7 @@ pool.GetGroup(Matcher.Position).OnEntityAdded += (group, entity) => {
 If you want to aggregate and process changes, consider using a Group Observer.
 
 ### Group Observer
-The Group Observer provides an easy way to react to changes in a group. Let's say you want to collect and process all the entities where a `PositionComponent` was added or replaced.
+The Group Observer provides an easy way to react to changes in a group over time. Let's say you want to collect and process all the entities where a `PositionComponent` was added or replaced.
 ```cs
 var group = pool.GetGroup(Matcher.Position);
 var observer = group.CreateObserver(GroupEventType.OnEntityAdded);
