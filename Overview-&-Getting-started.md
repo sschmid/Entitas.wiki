@@ -1,27 +1,47 @@
+# Entitas Modules
+Entitas C# is modular so you can choose which modules to use in your project. In a pure C# project simply remove all Unity modules. In a Unity project use all modules and enjoy the seamless integration into Unity!
+
+- **Entitas:** Contains the complete ECS, basically everything you need to get started
+- **Entitas.CodeGenerator:** Contains the optional but highly recommended code generator
+- **Entitas.Unity:** Contains the plugin based Entitas preferences panel for Unity
+- **Entitas.Unity.CodeGenerator:** Plugs into the Entitas preferences panel and adds convenient menu items
+- **Entitas.Unity.VisualDebugging:** Integrates Entitas into Unity. Inspect pools, entities, components and systems
+
+
 # Overview
-Entitas C# consists of the following modules
-
-Module  | Content
-:-------|:-------
-Entitas | Contains the complete ECS, basically everything you need to get started
-Entitas.CodeGenerator | Contains the optional but highly recommended code generator
-
-Optional Unity modules
-
-Module  | Content
-:-------|:-------
-Entitas.Unity | Contains the plugin based Entitas preferences panel for Unity
-Entitas.Unity.CodeGenerator | Plugs into the Entitas preferences panel and adds convenient menu items
-Entitas.Unity.VisualDebugging | Integrates Entitas into Unity. Inspect pools, entities, components and systems
-
-
-# Getting started
 Entitas is fast, light and gets rid of unnecessary complexity. There are less than a handful classes you have to know to rocket start your game or application:
 
 - Entity
 - Pool
 - Group
 - Group Observer
+
+```
++------------------+
+|       Pool       |
+|------------------|
+|    e       e     |      +-----------+
+|        e     e---|----> |  Entity   |
+|  e        e      |      |-----------|
+|     e  e       e |      | Component |
+| e            e   |      |           |      +-----------+
+|    e     e       |      | Component-|----> | Component |
+|  e    e     e    |      |           |      |-----------|
+|    e      e    e |      | Component |      |   Data    |
++------------------+      +-----------+      +-----------+
+  |
+  |
+  |     +-------------+
+  |     |      e      | Groups
+  |     |   e     e   |
+  +---> |        +------------+
+        |     e  |    |       |
+        |  e     | e  |  e    |
+        +--------|----+    e  |
+                 |     e      |
+                 |  e     e   |
+                 +------------+
+```
 
 After you've read the wiki, take a look at the [example projects](https://github.com/sschmid/Entitas-CSharp/wiki/Examples) to see Entitas in action. These projects illustrates how systems, groups, observers and entities all play together seamlessly.
 
@@ -130,5 +150,4 @@ public class RenderPositionSystem : IReactiveSystem {
     }
 }
 ```
-
 
