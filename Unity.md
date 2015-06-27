@@ -9,7 +9,11 @@ It also plugs into the Entitas preferences, where you can specify the path to th
 ![Entitas.Unity.VisualDebugging-Preference](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity.VisualDebugging-Preference.png)
 
 # Entitas.Unity.VisualDebugging
-Visual Debugging enables you to actually see and inspect all of your entities in the Unity Editor. To enable this feature just use `DebugPool` instead of `Pool`. That's it!
+Visual Debugging enables you to actually see and inspect all of your entities in the Unity Editor. Use the generated `Pools.pool` or use `DebugPool` instead of `Pool`. That's it!
+
+```cs
+var pool = Pools.pool;
+```
 
 ```cs
 #if (UNITY_EDITOR)
