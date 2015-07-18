@@ -31,13 +31,8 @@ using Entitas;
 using UnityEngine;
 
 public class RenderPositionSystem : IReactiveSystem {
-    public IMatcher GetTriggeringMatcher() {
-        return Matcher.AllOf(Matcher.View, Matcher.Position);
-    }
-
-    public GroupEventType GetEventType() {
-        return GroupEventType.OnEntityAdded;
-    }
+    public IMatcher trigger { get { return Matcher.AllOf(Matcher.Position, Matcher.View); } }
+    public GroupEventType eventType { get { return GroupEventType.OnEntityAdded; } }
 
     public void Execute(Entity[] entities) {
         // Gets executed only if the observed group changed.
