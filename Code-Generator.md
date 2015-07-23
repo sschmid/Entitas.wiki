@@ -30,10 +30,7 @@ var pos = e.position;
 var has = e.hasPosition;
 
 e.AddPosition(x, y, z);
-e.AddPosition(component);
-
 e.ReplacePosition(x, y, z);
-
 e.RemovePosition();
 ```
 
