@@ -51,10 +51,7 @@ var name = pool.user.name;
 var has = pool.hasUser;
 
 pool.SetUser("John", 42);
-pool.SetUser(component);
-
 pool.ReplaceUser("Max", 24);
-
 pool.RemoveUser();
 ```
 
