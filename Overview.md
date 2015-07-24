@@ -76,7 +76,7 @@ Both the group and getting the entities is cached, so even calling this method m
 
 Groups have events for `OnEntityAdded`, `OnEntityWillBeRemoved` and `OnEntityRemoved` to directly react to changes in the group.
 ```cs
-pool.GetGroup(Matcher.Position).OnEntityAdded += (group, entity) => {
+pool.GetGroup(Matcher.Position).OnEntityAdded += (group, entity, index, component) => {
     // Do something
 };
 ```
