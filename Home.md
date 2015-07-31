@@ -6,7 +6,6 @@
 - [Unity integration](https://github.com/sschmid/Entitas-CSharp/wiki/Unity)
 - [Roadmap](https://github.com/sschmid/Entitas-CSharp/wiki/Roadmap)
 
-
 ### Hands on
 - [Generate your first component](https://github.com/sschmid/Entitas-CSharp/wiki/Generate-your-first-component)
 - [Example projects](https://github.com/sschmid/Entitas-CSharp/wiki/Examples)
