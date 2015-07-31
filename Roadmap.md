@@ -4,6 +4,7 @@
 ##### Entitas.CodeGenerator
 - Find a nice solution to generate files, even when the solution does not compile
 - Experiment with [roslyn](https://github.com/dotnet/roslyn)
+- Generate multiple pool and entity types based on pool attributes (e.g. UIPool, UIEntity) which only offer code completion for supported components
 
 ##### Entitas.Unity.VisualDebugging
 - Profile editor and improve performance
