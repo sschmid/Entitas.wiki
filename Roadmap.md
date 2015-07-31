@@ -6,4 +6,5 @@
 - Experiment with [roslyn](https://github.com/dotnet/roslyn)
 
 ##### Entitas.Unity.VisualDebugging
+- Profile editor and improve performance
 - IComponentDrawer, draws not only the type, but the whole component
