@@ -7,4 +7,5 @@
 
 ##### Entitas.Unity.VisualDebugging
 - Profile editor and improve performance
+- Create entities and components at runtime
 - IComponentDrawer, draws not only the type, but the whole component
