@@ -1,5 +1,6 @@
 ##### Entitas
 - IStrictReactiveSystem will provide an additional matcher that describes a set of required components. This will be used to filter entities passed to reactive system
+- Improving matcher performance by utilising bitwise comparisons
 
 ##### Entitas.CodeGenerator
 - Find a nice solution to generate files, even when the solution does not compile
