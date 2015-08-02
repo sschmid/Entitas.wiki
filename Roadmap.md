@@ -1,5 +1,5 @@
 ##### Entitas
-- IStrictReactiveSystem will provide an additional matcher that describes a set of required components. This will be used to filter entities passed to reactive system
+- IEnsureComponents will provide an additional matcher that describes a set of required components. This will be used to filter entities passed in via ReactiveSystem
 - Improving matcher performance by utilising bitwise comparisons
 
 ##### Entitas.CodeGenerator
