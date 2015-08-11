@@ -1,4 +1,4 @@
-# Development
+# Planned or in development
 
 ##### Entitas.Unity.VisualDebugging
 - Profile editor and improve performance
