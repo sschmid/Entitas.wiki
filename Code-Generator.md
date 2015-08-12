@@ -6,6 +6,12 @@ In a Unity project you can set up the Code Generator by selecting desired genera
 
 ![Entitas.Unity.CodeGenerator](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity.CodeGenerator.disabledCodeGenerators.png)
 
+## Customizing and extending the Code Generator
+You can easily implement your own generators by implementing one of the available `ICodeGenerator`
+- IComponentCodeGenerator
+- IPoolCodeGenerator
+- ISystemCodeGenerator
+
 ## ComponentExtensionsGenerator
 This Code Generator is smart and produces different output based on the content of the component. The Code Generator differentiates between four types:
 - standard component with public fields (e.g. PositionComponent)
