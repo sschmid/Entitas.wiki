@@ -2,15 +2,12 @@
 The Code Generator generates classes and methods for you, so you can focus on getting the job done. It radically reduces the amount of code you have to write and improves readability by a huge magnitude. It makes your code less error-prone while ensuring best performance. I strongly recommend using it!
 
 The Code Generator is flexible and can be customized to fit your needs. In a pure C# project, simply choose your generators [like this.](https://github.com/sschmid/Entitas-CSharp/blob/develop/Entitas.CodeGenerator/Program.cs)
-In a Unity project you will get a convenient menu item that will use
-- IndicesLookupGenerator
-- ComponentExtensionsGenerator
-- SystemExtensionsGenerator
-- PoolAttributeGenerator
-- PoolsGenerator
+In a Unity project you can set up the Code Generator by selecting desired generators:
+
+![Entitas.Unity.CodeGenerator](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity.CodeGenerator.disabledCodeGenerators.png)
 
 ## ComponentExtensionsGenerator
-The Code Generator is smart and produces different output based on the content of the component. The Code Generator differentiates between four types:
+This Code Generator is smart and produces different output based on the content of the component. The Code Generator differentiates between four types:
 - standard component with public fields (e.g. PositionComponent)
 - single standard component that is meant to exist only once in the pool (e.g. UserComponent)
 - flag component without any fields (e.g. MovableComponent)
