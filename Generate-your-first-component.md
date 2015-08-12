@@ -4,7 +4,7 @@ Let's create our first custom component and let the Code Generator do its magic!
 ### Step 1
 Open the Entitas preferences and set the `Generated Folder` path where the Code Generator should save files.
 
-![Entitas.Unity.VisualDebugging-Preference](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity.VisualDebugging-Preference.png)
+![Entitas.Unity.CodeGenerator](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity.CodeGenerator.disabledCodeGenerators.png)
 
 ### Step 2
 Create a new class and implement `IComponent`
