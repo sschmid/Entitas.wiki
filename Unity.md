@@ -6,25 +6,24 @@ Entitas.Unity.CodeGenerator extends Unity with a menu item that generates code w
 
 It also plugs into the Entitas preferences, where you can specify the path to the folder, where the generated files should be saved. You can specify multiple pools and the corresponding Pools and PoolAttributes will be generated for you.
 
-![Entitas.Unity.VisualDebugging-Preference](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity.VisualDebugging-Preference.png)
+![Entitas.Unity.CodeGenerator](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity.CodeGenerator.disabledCodeGenerators.png)
 
 # Entitas.Unity.VisualDebugging
-Visual Debugging enables you to actually see and inspect all of your entities in the Unity Editor. Use the generated `Pools.pool` or use `DebugPool` instead of `Pool`. That's it!
+Visual Debugging enables you to actually see and inspect all of your entities in the Unity Editor. Use the generated `Pools.pool` or add `PoolObserver` to your pool. That's it!
 
 ```cs
 var pool = Pools.pool;
 ```
 
 ```cs
-#if (UNITY_EDITOR)
-var pool = new DebugPool(ComponentIds.TotalComponents);
-DontDestroyOnLoad(pool.entitiesContainer);
-#else
 var pool = new Pool(ComponentIds.TotalComponents);
+#if (UNITY_EDITOR)
+var poolObserver = new Entitas.Unity.VisualDebugging.PoolObserver(pool, "Pool");
+UnityEngine.Object.DontDestroyOnLoad(poolObserver.entitiesContainer);
 #endif
 ```
 
-Once you use the `DebugPool` all pools and their entities will automatically show up in the hierarchy.
+Once you use the `PoolObserver` the pool and their entities will automatically show up in the hierarchy.
 
 ![Entitas.Unity.VisualDebugging-Preferences-Hierarchy](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity.VisualDebugging-Preferences-Hierarchy.png)
 
