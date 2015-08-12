@@ -8,4 +8,4 @@
 
 ### Hands on
 - [Generate your first component](https://github.com/sschmid/Entitas-CSharp/wiki/Generate-your-first-component)
-- [Example projects](https://github.com/sschmid/Entitas-CSharp/wiki/Examples-projects)
+- [Example projects](https://github.com/sschmid/Entitas-CSharp/wiki/Example-projects)
