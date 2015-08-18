@@ -43,4 +43,4 @@ When using `DebugSystems` instead of `Systems` you can easily monitor all your s
 
 ![Entitas.Unity.VisualDebugging-DebugSystems](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity.VisualDebugging-DebugSystems.png)
 
-Give it a try and checkout the [example projects](https://github.com/sschmid/Entitas-CSharp/wiki/Examples)
+Give it a try and checkout the [example projects](https://github.com/sschmid/Entitas-CSharp/wiki/Example-projects)
