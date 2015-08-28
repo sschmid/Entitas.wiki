@@ -31,10 +31,9 @@ using Entitas;
 using UnityEngine;
 
 public class RenderPositionSystem : IReactiveSystem {
-    public IMatcher trigger { get { return Matcher.AllOf(Matcher.Position, Matcher.View); } }
-    public GroupEventType eventType { get { return GroupEventType.OnEntityAdded; } }
+    public TriggerOnEvent trigger { get { return Matcher.AllOf(Matcher.Position, Matcher.View).OnEntityAdded(); } }
 
-    public void Execute(Entity[] entities) {
+    public void Execute(List<Entity> entities) {
         // Gets executed only if the observed group changed.
         // Changed entities are passed as an argument
         foreach (var e in entities) {
