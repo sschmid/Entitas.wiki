@@ -5,7 +5,8 @@ There are 3 different types of Systems:
 - **IReactiveSystem:** Executes when the observed group changes (`system.Execute(Entity[])`)
 
 I recommend you create systems for each single task or behaviour in your application and execute them in a defined order. This helps to keep your app deterministic.
-```cs
+
+```csharp
 using Entitas;
 
 public class MoveSystem : IExecuteSystem, ISetPool {
@@ -26,7 +27,8 @@ public class MoveSystem : IExecuteSystem, ISetPool {
 ```
 
 Entitas also provides a special system called `ReactiveSystem`, which is using an Group Observer under the hood. It holds changed entities of interest at your fingertips. Be sure to check out the [example projects](https://github.com/sschmid/Entitas-CSharp/wiki/Example-projects).
-```cs
+
+```csharp
 using Entitas;
 using UnityEngine;
 
