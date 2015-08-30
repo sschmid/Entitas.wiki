@@ -11,11 +11,11 @@ It also plugs into the Entitas preferences, where you can specify the path to th
 # Entitas.Unity.VisualDebugging
 Visual Debugging enables you to actually see and inspect all of your entities in the Unity Editor. Use the generated `Pools.pool` or add `PoolObserver` to your pool. That's it!
 
-```cs
+```csharp
 var pool = Pools.pool;
 ```
 
-```cs
+```csharp
 var pool = new Pool(ComponentIds.TotalComponents);
 #if (UNITY_EDITOR)
 var poolObserver = new Entitas.Unity.VisualDebugging.PoolObserver(pool, "Pool");
