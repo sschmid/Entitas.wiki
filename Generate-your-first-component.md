@@ -8,7 +8,8 @@ Open the Entitas preferences and set the `Generated Folder` path where the Code 
 
 ### Step 2
 Create a new class and implement `IComponent`
-```cs
+
+```csharp
 using Entitas;
 
 public class PositionComponent : IComponent {
@@ -17,6 +18,7 @@ public class PositionComponent : IComponent {
     public float z;
 }
 ```
+
 ### Step 3
 Select `Entitas/Generate`
 
@@ -24,7 +26,8 @@ Select `Entitas/Generate`
 
 ### Step 4
 Have fun!
-```cs
+
+```csharp
 var pool = new Pool(ComponentIds.TotalComponents);
 var e = pool.CreateEntity();
 
