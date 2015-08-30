@@ -20,15 +20,18 @@ This Code Generator is smart and produces different output based on the content 
 - single flag component that is meant to exist only once in the pool (e.g. AnimatingComponent)
 
 #### Standard component (e.g. PositionComponent)
-```cs
+
+```csharp
 public class PositionComponent : IComponent {
     public int x;
     public int y;
     public int z;
 }
 ```
+
 You get
-```cs
+
+```csharp
 var pos = e.position;
 var has = e.hasPosition;
 
@@ -38,15 +41,18 @@ e.RemovePosition();
 ```
 
 #### Single standard component (e.g. UserComponent)
-```cs
+
+```csharp
 [SingleEntity]
 public class UserComponent : IComponent {
     public string name;
     public int age;
 }
 ```
+
 You get
-```cs
+
+```csharp
 // all from standard component plus methods for the pool
 
 var e = pool.userEntity;
@@ -59,23 +65,29 @@ pool.RemoveUser();
 ```
 
 #### Flag component (e.g. MovableComponent)
-```cs
+
+```csharp
 public class MovableComponent : IComponent {}
 ```
+
 You get
-```cs
+
+```csharp
 var movable = e.isMovable;
 e.isMovable = true;
 e.isMovable = false;
 ```
 
 #### Single flag component (e.g. AnimatingComponent)
-```cs
+
+```csharp
 [SingleEntity]
 public class AnimatingComponent : IComponent {}
 ```
+
 You get
-```cs
+
+```csharp
 // all from flag component plus methods for the pool
 
 var e = pool.animatingEntity;
