@@ -32,11 +32,13 @@ Entitas is fast, light and gets rid of unnecessary complexity. There are less th
                  |  e     e   |
                  +------------+
 ```
+
 ### Entity
 An entity is a container holding data to represent certain objects in your application. You can add, replace or remove data from entities in form of `IComponent`. Entities have corresponding events to let you know if components were added, replaced or removed.
 
 Here's how you can interact with an entity. To enjoy a more natural and more readable API, simply use the code generator that comes with Entitas. In this example you can see some generated methods for `PositionComponent`, `HealthComponent`, `MovableComponent`.
-```cs
+
+```csharp
 entity.AddPosition(3, 7);
 entity.AddHealth(100);
 entity.isMovable = true;
@@ -53,7 +55,8 @@ var movable = entity.isMovable;
 
 ### Pool
 The Pool is the factory where you create and destroy entities. Use it to filter entities of interest.
-```cs
+
+```csharp
 // Pools.pool is kindly generated for you by the code generator
 var pool = Pools.pool;
 var entity = pool.CreateEntity();
@@ -69,26 +72,32 @@ foreach (var e in entities) {
 
 ### Group
 Groups enable super quick filtering on entities in the pool. They are continuously updated when entities change and can return groups of entities instantly. Imagine you have thousands of entities and you only want those who have a `PositionComponent` - just ask the pool for this group, it already has the result waiting for you in no time.
-```cs
+
+```csharp
 pool.GetGroup(Matcher.Position).GetEntities();
 ```
+
 Both the group and getting the entities is cached, so even calling this method multiple times is super fast. Always try to use goups when possible. `pool.GetEntities(Matcher.Movable)` internally uses groups, too.
 
 Groups have events for `OnEntityAdded`, `OnEntityRemoved` and `OnEntityUpdated` to directly react to changes in the group.
-```cs
+
+```csharp
 pool.GetGroup(Matcher.Position).OnEntityAdded += (group, entity, index, component) => {
     // Do something
 };
 ```
+
 If you want to aggregate and process changes, consider using a Group Observer.
 
 ### Group Observer
 The Group Observer provides an easy way to react to changes in a group over time. Let's say you want to collect and process all the entities where a `PositionComponent` was added or replaced.
-```cs
+
+```csharp
 var group = pool.GetGroup(Matcher.Position);
 var observer = group.CreateObserver(GroupEventType.OnEntityAdded);
 ```
-```cs
+
+```csharp
 foreach (var e in observer.collectedEntities) {
     // do something
 }
@@ -96,6 +105,7 @@ observer.ClearCollectedEntities();
 ```
 
 To stop observing, simply deactivate the observer.
-```cs
+
+```csharp
 observer.Deactivate();
 ```
