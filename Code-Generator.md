@@ -104,7 +104,7 @@ This is not an issue when you creating new components, however when it comes to 
 Use rename refactoring of your IDE and generate. Things should not break because fields only affect method parameter names in the generated methods.
 
 #### Renaming component
-Use rename refactoring of your IDE and also rename the existing method names in the generated class and generate.
+Use rename refactoring of your IDE and also rename the existing methods, setters and getters in the generated class and generate.
 
 #### Adding new fields to a component
 Add the new fields and generate. This will result in compile errors because some methods now expect more parameters, e.g. e.AddXyz() and e.ReplaceXyz(). You'll have to update all the places where you call these methods.
