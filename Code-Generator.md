@@ -97,12 +97,23 @@ pool.isAnimating = false;
 ```
 
 ## Fixing compilation errors
-Entitas code generator is based on Runtime reflection. The project has to compile before you can generate.
+The Code Generator is based on runtime reflection. The project has to compile before you can generate.
 This is not an issue when you creating new components, however when it comes to changing or deleting components, your code might stop compiling. Here is a list of recipes how you can avoid bigger hassle while changing and deleting components.
 
-1. Renaming Component properties is the easiest one. Just use rename refactoring of your IDE and generate. Things should not break because properties only affect method parameter names in the generated methods. Your code should be safe.
-2. Renaming Component name. Again use rename refactoring of your IDE, but after generate you will get compile errors due to the fact that Component name is reflected in generated Method Names. This is in my experience easily fixable. However if you want to avoid the hassle you can go to the generated class after you rename refactored your component name and than perform rename refactoring on each method name. It is up to 7 method names. It is inconvenient, but not as inconvenient as solving compile errors. Press generate and you are good to go.
-3. Adding new properties to component. This by itself is fine, However after generate you will get compile errors. Because 2 methods will get more parameters (AddXXX/ReplaceXXX). If your IDE lets you refactor method signature, than you are good. However if we are reasonable you have to change your code anyways so that you can add and replace components according to new set of properties. In this case having compile errors is actually a good thing.
-4. Removing properties from component. This will directly lead to compilation errors because you probably used it somewhere already or at least the generated classes are using them. In this case you can just comment out implementation inside of (AddXXX/ReplaceXXX) methods of generated classes and fix your code which uses a property which you just removed. Press generate and you are good to go.
-5. Deleting component. Delete the generated class completely, fix your code.
-6. Renaming Pool names. Use rename refactoring of your IDE to rename Pool Attribute class name, than hit generate.
+#### Renaming component fields 
+Use rename refactoring of your IDE and generate. Things should not break because fields only affect method parameter names in the generated methods.
+
+#### Renaming component
+Use rename refactoring of your IDE and also rename the existing method names in the generated class and generate.
+
+#### Adding new fields to a component
+Add the new fields and generate. This will result in compile errors because some methods now expect more parameters, e.g. e.AddXyz() and e.ReplaceXyz(). You'll have to update all the places where you call these methods.
+
+#### Removing fields from a component
+This will directly lead to compilation errors because at least the generated class is using them. In this case you can just comment out the implementation of the affected methods, e.g e.AddXyz() and e.ReplaceXyz(). After that, generate again.
+
+#### Deleting a component
+Delete the component and the generated class completely. After that, fix your code and generate again.
+
+#### Renaming pool names
+Use rename refactoring of your IDE to rename PoolAttribute class name, then generate.
