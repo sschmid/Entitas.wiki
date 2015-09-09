@@ -116,4 +116,4 @@ This will directly lead to compilation errors because at least the generated cla
 Delete the component and the generated class completely. After that, fix your code and generate again.
 
 #### Renaming pool names
-Use rename refactoring of your IDE to rename PoolAttribute class name first, then generate.
+Use rename refactoring of your IDE to rename the PoolAttribute class name first, then generate.
