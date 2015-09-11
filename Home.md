@@ -12,4 +12,4 @@
 
 ### Community contributions
 - [Tools and Extensions](https://github.com/sschmid/Entitas-CSharp/wiki/Tools-and-Extensions)
-- [Games and Examples](https://github.com/sschmid/Entitas-CSharp/wiki/Games-and-Examples)
+- [Games and Examples #madeWithEntitas](https://github.com/sschmid/Entitas-CSharp/wiki/Games-and-Examples)
