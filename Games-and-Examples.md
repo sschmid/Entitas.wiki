@@ -1,4 +1,5 @@
-# #madeWithEntitas
+# [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas)
+A collection of games and example projects [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas)
 
 ### [» Unity 2d roguelike example](https://github.com/JamesMcMahon/entitas-2d-roguelike)
 
