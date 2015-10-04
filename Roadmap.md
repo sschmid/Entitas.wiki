@@ -1,8 +1,5 @@
 # Planned or in development
 
-##### Entitas
-- Add AnyOf and NoneOf matchers
-
 ##### Entitas.Unity.VisualDebugging
 - Create entities and components at runtime
 
