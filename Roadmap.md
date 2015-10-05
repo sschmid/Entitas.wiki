@@ -1,8 +1,6 @@
 # Planned or in development
 
-##### Entitas.Unity.VisualDebugging
-- Create entities and components at runtime
-
+Yay, nothing
 
 # Research
 
