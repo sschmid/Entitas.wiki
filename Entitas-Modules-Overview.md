@@ -1,9 +1,19 @@
 # Entitas Modules
-Entitas C# is modular so you can choose which modules to use in your project. In a pure C# project simply remove all Unity modules. In a Unity project use all modules and enjoy the seamless integration into Unity!
+Entitas C# is modular so you can choose which modules to use in your project. Each release is published with zip files attached containing all source files you need
 
-Each release is published with zip files attached containing all source files you need
-- Use **Entitas-CSharp.zip** for C# only projects
-- Use **Entitas-Unity.zip** for Unity projects
+[**Entitas-CSharp.zip**][entitas-csharp-zip]
+- Entitas
+- Entitas.CodeGenerator
+
+[**Entitas-Unity.zip**][entitas-unity-zip]
+- Entitas
+- Entitas.CodeGenerator
+- Entitas.Unity
+- Entitas.Unity.CodeGenerator
+- Entitas.Unity.VisualDebugging
+
+In a pure C# project simply use [Entitas-CSharp.zip][entitas-csharp-zip]. In a Unity project use all modules in [Entitas-Unity.zip][entitas-unity-zip] and enjoy the seamless integration into Unity!
+
 
 Module                        | Content
 :-----------------------------|:-------
@@ -12,3 +22,6 @@ Entitas.CodeGenerator         | Contains the optional but highly recommended cod
 Entitas.Unity                 | Contains the plugin based Entitas preferences panel for Unity
 Entitas.Unity.CodeGenerator   | Plugs into the Entitas preferences panel and adds convenient menu items
 Entitas.Unity.VisualDebugging | Integrates Entitas into Unity. Inspect pools, entities, components and systems
+
+[entitas-csharp-zip]: https://github.com/sschmid/Entitas-CSharp/blob/master/bin/Entitas-CSharp.zip?raw=true "Download Entitas-CSharp.zip"
+[entitas-unity-zip]: https://github.com/sschmid/Entitas-CSharp/blob/master/bin/Entitas-Unity.zip?raw=true "Download Entitas-Unity.zip"
