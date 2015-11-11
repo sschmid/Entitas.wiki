@@ -1,7 +1,7 @@
 # [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas)
 A collection of games and example projects [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas)
 
-### [» Asteroids](https://github.com/mikecann/Entitasteroids)
+### [» Entitiasteroids](https://github.com/mikecann/Entitasteroids)
 
 [@mikecann](https://github.com/mikecann)
 > An asteroids example game build using Entitas for Unity.
