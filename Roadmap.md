@@ -1,6 +1,10 @@
 # Planned or in development
 
-Yay, nothing
+##### Entitas
+- Better error messages with hints
+
+##### Entitas.CodeGenerator
+- Optional custom method name for flag components, e.g. e.shouldBeDestroyed = true
 
 # Research
 
