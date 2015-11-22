@@ -2,7 +2,7 @@
 There are 3 different types of Systems:
 - **IInitializeSystem :** Executes once (`system.Initialize()`)
 - **IExecuteSystem:** Executes every frame (`system.Execute()`)
-- **IReactiveSystem:** Executes when the observed group changes (`system.Execute(Entity[])`)
+- **IReactiveSystem:** Executes when the observed group changed (`system.Execute(Entity[])`)
 
 I recommend you create systems for each single task or behaviour in your application and execute them in a defined order. This helps to keep your app deterministic.
 
