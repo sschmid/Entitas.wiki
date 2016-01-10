@@ -18,8 +18,8 @@ var pool = Pools.pool;
 ```csharp
 var pool = new Pool(ComponentIds.TotalComponents);
 #if (!ENTITAS_DISABLE_VISUAL_DEBUGGING && UNITY_EDITOR)
-var poolObserver = new Entitas.Unity.VisualDebugging.PoolObserver(pool, ComponentIds.componentNames, ComponentIds.componentTypes, "Pool");
-UnityEngine.Object.DontDestroyOnLoad(poolObserver.entitiesContainer);
+var poolObserver = new PoolObserver(pool, ComponentIds.componentNames, ComponentIds.componentTypes, "Pool");
+Object.DontDestroyOnLoad(poolObserver.entitiesContainer);
 #endif
 ```
 
