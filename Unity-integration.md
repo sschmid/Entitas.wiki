@@ -25,7 +25,7 @@ Object.DontDestroyOnLoad(poolObserver.entitiesContainer);
 
 Once you use the `PoolObserver` the pool and their entities will automatically show up in the hierarchy.
 
-![Entitas.Unity.VisualDebugging-Preferences-Hierarchy](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity.VisualDebugging-Preferences-Hierarchy.png)
+![Entitas.Unity.VisualDebugging-Preferences-Hierarchy](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity.VisualDebugging-Hierarchy.png)
 
 ![Entitas.Unity.VisualDebugging-DebugPool](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity.VisualDebugging-PoolObserver.png)
 
