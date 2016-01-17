@@ -6,7 +6,7 @@ Entitas.Unity.CodeGenerator extends Unity with a menu item that generates code w
 
 It also plugs into the Entitas preferences, where you can specify the path to the folder, where the generated files should be saved. You can specify multiple pools and the corresponding Pools and PoolAttributes will be generated for you.
 
-![Entitas.Unity.CodeGenerator](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity.CodeGenerator.disabledCodeGenerators.png)
+![Entitas.Unity.CodeGenerator](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity.VisualDebugging-Preferences.png)
 
 # Entitas.Unity.VisualDebugging
 Visual Debugging enables you to actually see and inspect all of your entities in the Unity Editor. Use the generated `Pools.pool` or add `PoolObserver` to your pool. That's it!
@@ -27,7 +27,7 @@ Once you use the `PoolObserver` the pool and their entities will automatically s
 
 ![Entitas.Unity.VisualDebugging-Preferences-Hierarchy](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity.VisualDebugging-Preferences-Hierarchy.png)
 
-![Entitas.Unity.VisualDebugging-DebugPool](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity.VisualDebugging-DebugPool.png)
+![Entitas.Unity.VisualDebugging-DebugPool](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity.VisualDebugging-PoolObserver.png)
 
 Although entities are no GameObjects and components are no MonoBehaviours you can inspect them as if they were. All components of the selected entity are listed and all their fields are exposed. You can manipulate or remove components at runtime and even destroy the entity. All the default Unity drawers are supported and you can easily create your own `ITypeDrawer` to draw custom objects. [Take a look at these implementations](https://github.com/sschmid/Entitas-CSharp/tree/develop/Entitas.Unity.VisualDebugging/Assets/Entitas.Unity.VisualDebugging/Entity/Editor/TypeDrawer)
 
