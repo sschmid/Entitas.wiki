@@ -12,7 +12,7 @@ var codeGenerators = new ICodeGenerator[] {
 };
 
 var assembly = Assembly.GetAssembly(typeof(CodeGenerator));
-var provider = new TypeReflectionProvider(assembly.GetTypes());
+var provider = new TypeReflectionProvider(assembly.GetTypes(), new [] { "Meta", "Core", "UI" });
 CodeGenerator.Generate(provider, "Generated/", codeGenerators);
 ```
 
