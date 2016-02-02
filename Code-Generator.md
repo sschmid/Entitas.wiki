@@ -12,7 +12,8 @@ var codeGenerators = new ICodeGenerator[] {
 };
 
 var assembly = Assembly.GetAssembly(typeof(CodeGenerator));
-var provider = new TypeReflectionProvider(assembly.GetTypes(), new [] { "Meta", "Core", "UI" });
+var poolNames = new [] { "Meta", "Core", "UI" };
+var provider = new TypeReflectionProvider(assembly.GetTypes(), poolName);
 CodeGenerator.Generate(provider, "Generated/", codeGenerators);
 ```
 
