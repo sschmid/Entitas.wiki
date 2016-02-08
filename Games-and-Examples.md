@@ -1,6 +1,17 @@
 # [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas)
 A collection of games and example projects [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas)
 
+### [» Shmup AAA+](https://judelco.itch.io/shmup-aaa-plus)
+
+[@JuDelCo](https://github.com/JuDelCo)
+> An asteroids example game build using Entitas for Unity.
+A game made with Unity and Entitas v0.21.0 for learning purposes.
+Map is procedural (infinite) and score is calculated for each enemy defeated. Beat those ships and get into the online leaderboard, you got only 3 lives!
+
+![shmup-aaa](https://camo.githubusercontent.com/e6844dde1fc94fa3b3923276b4a050dafb7d0911/687474703a2f2f692e696d6775722e636f6d2f765a3164306c342e706e67)
+
+---
+
 ### [» Entitasteroids](https://github.com/mikecann/Entitasteroids)
 
 [@mikecann](https://github.com/mikecann)
