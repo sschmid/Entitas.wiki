@@ -3,14 +3,10 @@ Entitas C# is modular so you can choose which modules to use in your project. Ea
 
 [**Entitas-CSharp.zip**][entitas-csharp-zip]
 - Entitas
-- Entitas.CodeGenerator
 
 [**Entitas-Unity.zip**][entitas-unity-zip]
 - Entitas
-- Entitas.CodeGenerator
 - Entitas.Unity
-- Entitas.Unity.CodeGenerator
-- Entitas.Unity.VisualDebugging
 
 In a pure C# project simply use [Entitas-CSharp.zip][entitas-csharp-zip]. In a Unity project use all modules in [Entitas-Unity.zip][entitas-unity-zip] and enjoy the seamless integration into Unity!
 
