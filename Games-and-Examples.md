@@ -1,6 +1,15 @@
 # [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas)
 A collection of games and example projects [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas)
 
+### [» AMazeBoss](https://github.com/SvDvorak/AMazeBoss)
+
+[@SvDvorak](https://github.com/SvDvorak)
+> And so it has come to an end. The 10 weeks me and Oskar had to create a prototype of a game has come and gone. But we did manage to create something, a game that was much more feature-complete than we initially thought possible. [Read more](http://svdvorak.github.io/2016/03/08/The_10_week_prototype.html)
+
+![AMazeBoss](https://thumbs.gfycat.com/NeglectedPhonyEnglishpointer-poster.jpg)
+
+---
+
 ### [» Shmup AAA+](https://judelco.itch.io/shmup-aaa-plus)
 
 [@JuDelCo](https://github.com/JuDelCo)
