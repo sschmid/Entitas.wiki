@@ -77,7 +77,7 @@ Groups enable super quick filtering on entities in the pool. They are continuous
 pool.GetGroup(Matcher.Position).GetEntities();
 ```
 
-Both the group and getting the entities is cached, so even calling this method multiple times is super fast. Always try to use goups when possible. `pool.GetEntities(Matcher.Movable)` internally uses groups, too.
+Both the group and getting the entities is cached, so even calling this method multiple times is super fast. Always try to use groups when possible. `pool.GetEntities(Matcher.Movable)` internally uses groups, too.
 
 Groups have events for `OnEntityAdded`, `OnEntityRemoved` and `OnEntityUpdated` to directly react to changes in the group.
 
