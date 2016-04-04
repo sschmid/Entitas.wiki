@@ -1,6 +1,8 @@
 # [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas)
 A collection of games and example projects [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas)
 
+Use [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas) in your Tweets to share what you've created with Entitas!
+
 ### [» AMazeBoss](https://github.com/SvDvorak/AMazeBoss)
 
 [@SvDvorak](https://github.com/SvDvorak)
