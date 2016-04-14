@@ -1,0 +1,82 @@
+# Blueprints (Beta)
+Blueprints for Entitas let you predefine entities similar to Unity's prefabs. You can add multiple components and set initial values.
+
+![BlueprintInspector](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Blueprints/BlueprintInspector.png)
+
+The idea is that everyone in the team can configure entities with blueprints, not only the developers. Blueprints are considered configuration. They are serialized and can be exchanged to balance your game even if it is already deployed.
+
+Follow these basic steps to get started with Blueprints for Entitas:
+
+1. Copy Entitas into your project
+
+2. Open Menu -> Entitas -> Preferences
+  - set your paths
+  - optionally add a custom pools
+  - hit Generate
+
+![Entitas-Preferences](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Blueprints/Entitas-Preferences.png)
+
+3. Create some components and generate again
+
+```csharp
+using Entitas;
+
+[Core]
+public class NameComponent : IComponent {
+    public string value;
+}
+
+[Core]
+public class AgeComponent : IComponent {
+    public int value;
+}
+```
+
+4. Create a new Blueprint and set it up
+
+![Entitas-Create-Blueprint](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Blueprints/Entitas-Create-Blueprint.png)
+
+![BlueprintInspector](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Blueprints/BlueprintInspector.png)
+
+5. Create a Blueprints object
+
+![Entitas-Create-Blueprints](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Blueprints/Entitas-Create-Blueprints.png)
+
+6. Generate again
+
+7. Create a GameController and put it on a GameObject
+
+```csharp
+using UnityEngine;
+using Entitas.Unity.Serialization.Blueprints;
+
+public class GameController : MonoBehaviour {
+
+    public Blueprints blueprints;
+
+    void Start() {
+
+        var pool = Pools.core;
+
+        var max = pool.CreateEntity()
+                    .ApplyBlueprint(blueprints.Max);
+
+        var jack = pool.CreateEntity()
+                    .ApplyBlueprint(blueprints.Jack);
+
+
+        Debug.Log("max.name.value: " + max.name.value);
+        Debug.Log("jack.name.value: " + jack.name.value);
+    }
+}
+```
+
+Drag and drop the Blueprints into the Blueprints slot
+![GameController-Setup](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Blueprints/GameController-Setup.png)
+
+8. Enter play-mode
+
+![GameController-Console](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Blueprints/GameController-Console.png)
+
+
+
