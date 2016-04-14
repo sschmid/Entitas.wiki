@@ -11,7 +11,7 @@ You can read more about serialization to understand it's limitations
 https://msdn.microsoft.com/en-us/library/ms233843.aspx
 
 # Match-One with Blueprints
-You test blueprints on the blueprints branch of the Match-One example project:
+You can test blueprints on the blueprints branch of the Match-One example project:
 
 https://github.com/sschmid/Match-One/tree/feature/blueprints
 
