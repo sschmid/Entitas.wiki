@@ -5,7 +5,12 @@ Blueprints for Entitas let you predefine entities similar to Unity's prefabs. Yo
 
 The idea is that everyone in the team can configure entities with blueprints, not only the developers. Blueprints are considered configuration. They are serialized and can be exchanged to balance your game even if it is already deployed.
 
-Follow these basic steps to get started with Blueprints for Entitas:
+# Current limitations:
+This first implementation uses the C# [BinaryFormatter](https://msdn.microsoft.com/en-us/library/system.runtime.serialization.formatters.binary.binaryformatter(v=vs.110).aspx) to serialize Blueprints. Feel free to contribute other formatters like Json, Xml, Yaml, etc.
+You can read more about serialization to understand it's limitations
+https://msdn.microsoft.com/en-us/library/ms233843.aspx
+
+# Follow these basic steps to get started with Blueprints for Entitas:
 
 - Copy Entitas into your project
 
@@ -78,5 +83,4 @@ Drag and drop the Blueprints into the Blueprints slot
 - Enter play-mode
 
 ![GameController-Console](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Blueprints/GameController-Console.png)
-
 
