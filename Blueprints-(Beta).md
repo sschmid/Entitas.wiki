@@ -10,6 +10,11 @@ This first implementation uses the C# [BinaryFormatter](https://msdn.microsoft.c
 You can read more about serialization to understand it's limitations
 https://msdn.microsoft.com/en-us/library/ms233843.aspx
 
+# Match-One with Blueprints
+You test blueprints on the blueprints branch of the Match-One example project:
+
+https://github.com/sschmid/Match-One/tree/feature/blueprints
+
 # Follow these basic steps to get started with Blueprints for Entitas:
 
 - Copy Entitas into your project
@@ -83,4 +88,3 @@ Drag and drop the Blueprints into the Blueprints slot
 - Enter play-mode
 
 ![GameController-Console](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Blueprints/GameController-Console.png)
-
