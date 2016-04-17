@@ -97,9 +97,11 @@ var group = pool.GetGroup(Matcher.Position);
 var observer = group.CreateObserver(GroupEventType.OnEntityAdded);
 ```
 
+Later
 ```csharp
 foreach (var e in observer.collectedEntities) {
-    // do something
+    // do something with all the entities
+    // that have been collected to this point of time
 }
 observer.ClearCollectedEntities();
 ```
