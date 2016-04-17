@@ -25,7 +25,7 @@ public class MoveSystem : IExecuteSystem, ISetPool {
 
     // Implement ISetPool to get the pool used when calling
     // pool.CreateSystem<MoveSystem>();
-    public void SetPool(Pool pool)
+    public void SetPool(Pool pool) {
         // Get the group of entities that have a Move and Position component
         _group = pool.GetGroup(Matcher.AllOf(Matcher.Move, Matcher.Position));
     }
