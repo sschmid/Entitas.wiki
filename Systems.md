@@ -41,7 +41,7 @@ public class MoveSystem : IExecuteSystem, ISetPool {
 ```
 
 # ReactiveSystem
-Entitas also provides a special system called `ReactiveSystem`, which is using an Group Observer under the hood. It holds changed entities of interest at your fingertips. Be sure to check out the [example projects](https://github.com/sschmid/Entitas-CSharp/wiki/Example-projects).
+Entitas also provides a special system called `ReactiveSystem`, which is using an Group Observer under the hood. It holds changed entities of interest at your fingertips. Imagine you have 100 fighting units on the battlefield but only 10 of them changed their position. Instead of using a normal IExecuteSystem and updating all 100 views depending on the position you can use a IReactiveSystem which will only update the views of the 10 changed units. So efficient :)
 
 ```csharp
 using Entitas;
@@ -52,7 +52,7 @@ public class RenderPositionSystem : IReactiveSystem {
 
     public void Execute(List<Entity> entities) {
         // Gets executed only if the observed group changed.
-        // Changed entities are passed as an argument
+        // Only changed entities are passed as an argument
         foreach (var e in entities) {
             var pos = e.position;
             e.view.gameObject.transform.position = new Vector3(pos.x, pos.y, pos.z);
