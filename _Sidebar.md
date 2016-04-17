@@ -1,5 +1,5 @@
 ### Introducing Entitas
-- [Entitas Modules Overview](https://github.com/sschmid/Entitas-CSharp/wiki/Entitas-Modules-Overview)
+- [Install Entitas](https://github.com/sschmid/Entitas-CSharp/wiki/Install-Entitas)
 - [Overview](https://github.com/sschmid/Entitas-CSharp/wiki/Overview)
 - [Systems](https://github.com/sschmid/Entitas-CSharp/wiki/Systems)
 - [Code Generator](https://github.com/sschmid/Entitas-CSharp/wiki/Code-Generator)
