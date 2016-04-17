@@ -1,6 +1,6 @@
 # Systems
 There are 3 different types of Systems:
-- **IInitializeSystem :** Executes once (`system.Initialize()`)
+- **IInitializeSystem:** Executes once (`system.Initialize()`)
 - **IExecuteSystem:** Executes every frame (`system.Execute()`)
 - **IReactiveSystem:** Executes when the observed group changed (`system.Execute(Entity[])`)
 
