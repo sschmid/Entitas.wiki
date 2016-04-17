@@ -7,12 +7,26 @@ There are 3 different types of Systems:
 I recommend you create systems for each single task or behaviour in your application and execute them in a defined order. This helps to keep your app deterministic.
 
 ```csharp
+var systems = new Systems()
+    .Add(pool.CreateSystem<SomeInitializeSystem>())
+    .Add(pool.CreateSystem<SomeReactiveSystem>())
+    .Add(pool.CreateSystem<SomeExecuteSystem>())
+```
+
+Get inspired by Match-One [GameController.cs](https://github.com/sschmid/Match-One/blob/master/Assets/Scripts/GameController.cs)
+
+# Example MoveSystem
+
+```csharp
 using Entitas;
 
 public class MoveSystem : IExecuteSystem, ISetPool {
     Group _group;
 
-    public void SetPool(Pool pool) {
+    // Implement ISetPool to get the pool used when calling
+    // pool.CreateSystem<MoveSystem>();
+    public void SetPool(Pool pool)
+        // Get the group of entities that have a Move and Position component
         _group = pool.GetGroup(Matcher.AllOf(Matcher.Move, Matcher.Position));
     }
 
@@ -26,6 +40,7 @@ public class MoveSystem : IExecuteSystem, ISetPool {
 }
 ```
 
+# ReactiveSystem
 Entitas also provides a special system called `ReactiveSystem`, which is using an Group Observer under the hood. It holds changed entities of interest at your fingertips. Be sure to check out the [example projects](https://github.com/sschmid/Entitas-CSharp/wiki/Example-projects).
 
 ```csharp
