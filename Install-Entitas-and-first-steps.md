@@ -1,5 +1,5 @@
 # Install Entitas
-Each release is published with zip files which contain all source files you need:
+Each [release](https://github.com/sschmid/Entitas-CSharp/releases) is published with zip files which contain all source files you need:
 
 - For C# projects use [**Entitas-CSharp.zip**](https://github.com/sschmid/Entitas-CSharp/blob/master/bin/Entitas-CSharp.zip?raw=true)
 - For Unity projects use [**Entitas-Unity.zip**](https://github.com/sschmid/Entitas-CSharp/blob/master/bin/Entitas-Unity.zip?raw=true)
@@ -7,13 +7,64 @@ Each release is published with zip files which contain all source files you need
 # First steps
 
 ### C# project
-In a plain C# project there is not much to setup. If you want to use the code generator you can create yourself a simple helper console application which you can run as a post compile command. Get inspired by the console application used for the unit tests:
-https://github.com/sschmid/Entitas-CSharp/blob/master/Tests/GenerateTestComponents.cs
+Add the contents of Entitas-CSharp.zip to your project. If you want to use the code generator you can create yourself a simple helper console application which you can run as a post compile command. 
 
-or read more about the [Code Generator](https://github.com/sschmid/Entitas-CSharp/wiki/Code-Generator)
+```csharp
+using System;
+using System.Reflection;
+using Entitas;
+using Entitas.CodeGenerator;
+
+class MainClass {
+    public static void Main(string[] args) {
+        generate();
+    }
+
+    static void generate() {
+
+        // All code generators that should be used
+        var codeGenerators = new ICodeGenerator[] {
+            new ComponentIndicesGenerator(),
+            new ComponentExtensionsGenerator(),
+            new PoolAttributesGenerator(),
+            new PoolsGenerator(),
+            new BlueprintsGenerator()
+        };
+
+        // Specify all pools
+        var poolNames = new [] { "Core", "Meta" };
+
+        // Specify all blueprints
+        var blueprintNames = new string[0];
+
+        var assembly = Assembly.GetAssembly(typeof(Entity));
+        var provider = new TypeReflectionProvider(assembly.GetTypes(), poolNames, blueprintNames);
+
+        const string path = "../../Generated/";
+        var files = CodeGenerator.Generate(provider, path, codeGenerators);
+
+        foreach (var file in files) {
+            Console.WriteLine(file.generatorName + ": " + file.fileName);
+        }
+
+        Console.WriteLine("Done. Press any key...");
+        Console.Read();
+    }
+}
+```
+
+The project file must be updated in order to recognize the generated files. Add this to your .csproj
+
+```
+<ItemGroup>
+  <Compile Include="path/to/generated/folder/**" />
+</ItemGroup>
+```
 
 ### Unity project
-In a Unity project open the Entitas Preferences from the Manu Bar -> Entitas -> Preferences...
+Copy the contents of Entitas-Unity.zip to your Assets folder in your project.
+
+Open the Entitas Preferences from the Menu Bar -> Entitas -> Preferences...
 
 ![Entitas Preferences](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity.VisualDebugging-Preferences.png)
 
