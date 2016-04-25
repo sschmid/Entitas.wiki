@@ -7,6 +7,7 @@
 - [Roadmap](https://github.com/sschmid/Entitas-CSharp/wiki/Roadmap)
 
 ### Hands on
+- [The Basics](https://github.com/sschmid/Entitas-CSharp/wiki/The-Basics)
 - [Generate your first component](https://github.com/sschmid/Entitas-CSharp/wiki/Generate-your-first-component)
 - [Blueprints (Beta)](https://github.com/sschmid/Entitas-CSharp/wiki/Blueprints-(Beta))
 - [Example projects](https://github.com/sschmid/Entitas-CSharp/wiki/Example-projects)
