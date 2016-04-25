@@ -4,11 +4,11 @@
 - [Systems](https://github.com/sschmid/Entitas-CSharp/wiki/Systems)
 - [Code Generator](https://github.com/sschmid/Entitas-CSharp/wiki/Code-Generator)
 - [Unity integration](https://github.com/sschmid/Entitas-CSharp/wiki/Unity-integration)
-- [Blueprints (Beta)](https://github.com/sschmid/Entitas-CSharp/wiki/Blueprints-(Beta))
 - [Roadmap](https://github.com/sschmid/Entitas-CSharp/wiki/Roadmap)
 
 ### Hands on
 - [Generate your first component](https://github.com/sschmid/Entitas-CSharp/wiki/Generate-your-first-component)
+- [Blueprints (Beta)](https://github.com/sschmid/Entitas-CSharp/wiki/Blueprints-(Beta))
 - [Example projects](https://github.com/sschmid/Entitas-CSharp/wiki/Example-projects)
 
 ### Community contributions
