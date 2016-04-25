@@ -1,31 +1,14 @@
-# Entitas.CodeGenerator
+# Entitas Code Generator
 The Code Generator generates classes and methods for you, so you can focus on getting the job done. It radically reduces the amount of code you have to write and improves readability by a huge magnitude. It makes your code less error-prone while ensuring best performance. I strongly recommend using it!
 
-The Code Generator is flexible and can be customized to fit your needs. In a pure C# project, simply choose your provider and generators like this:
-
-```
-var codeGenerators = new ICodeGenerator[] {
-    new ComponentsGenerator(),
-    new ComponentIndicesGenerator(),
-    new PoolAttributeGenerator(),
-    new PoolsGenerator()
-};
-
-var assembly = Assembly.GetAssembly(typeof(CodeGenerator));
-var poolNames = new [] { "Meta", "Core", "UI" };
-var provider = new TypeReflectionProvider(assembly.GetTypes(), poolNames);
-CodeGenerator.Generate(provider, "Generated/", codeGenerators);
-```
-
-In a Unity project you can set up the Code Generator by selecting desired generators:
-
-![Entitas.Unity.CodeGenerator](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity.VisualDebugging-Preferences.png)
+The Code Generator is flexible and can be customized to fit your needs. See ["Install Entitas and first steps"](https://github.com/sschmid/Entitas-CSharp/wiki/Install-Entitas-and-first-steps) to learn how to use the code generator in a pure C# or Unity project.
 
 ## Customizing and extending the Code Generator
 You can easily implement your own generators by implementing one of the available `ICodeGenerator`
+
 - IComponentCodeGenerator
 - IPoolCodeGenerator
-- ISystemCodeGenerator
+- IBlueprintsCodeGenerator
 
 ## ComponentsGenerator
 This Code Generator is smart and produces different output based on the content of the component. The Code Generator differentiates between four types:
@@ -83,6 +66,9 @@ pool.RemoveUser();
 
 ```csharp
 public class MovableComponent : IComponent {}
+
+[CustomPrefix("flag")]
+public class DestroyComponent : IComponent {}
 ```
 
 You get
@@ -91,6 +77,8 @@ You get
 var movable = e.isMovable;
 e.isMovable = true;
 e.isMovable = false;
+
+e.flagDestroy = true;
 ```
 
 #### Single flag component (e.g. AnimatingComponent)
