@@ -35,6 +35,45 @@ public class EditorOnlyVisual : IComponent
 }
 ```
 
+## SingleEntity
+
+Add this attribute to components that should not have more than one instance in your application. This is an alternative for cases where you would want to use a singleton. It will generate the following additional properties and methods:
+
+- `Pool.{ComponentName}Entity`
+- `Pool.{ComponentName}.{ComponentProperty}` (non-flag components)
+- `Pool.Set{ComponentName}({ComponentProperty})` (non-flag components)
+- `Pool.Replace{ComponentName}({ComponentProperty})` (non-flag components)
+- `Pool.Remove{ComponentName}()` (non-flag components)
+- `Pool.has{ComponentName}()` (non-flag components)
+
+### Example
+
+Define your component:
+
+```CSharp
+using Entitas;
+using Entitas.CodeGenerator;
+
+[Core] // Pool
+[SingleEntity]
+public class UserComponent : IComponent {
+    public string name;
+    public int age;
+}
+```
+
+Now you have the following available:
+```CSharp
+var pool = Pools.core;
+var e = pool.userEntity;
+var name = pool.user.name;
+var has = pool.hasUser;
+
+pool.SetUser("John", 42);
+pool.ReplaceUser("Max", 24);
+pool.RemoveUser();
+```
+
 ## CustomPrefix
 
 This attribute will work only with components that act as flags. Flag components are empty classes, therefore have no fields and act as a form of boolean flag for entities. If this attribute is used in a component with public fields it will silently fail no custom prefix will be generated.
