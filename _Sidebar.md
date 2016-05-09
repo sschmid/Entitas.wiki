@@ -9,6 +9,7 @@
 ### Hands on
 - [The Basics](https://github.com/sschmid/Entitas-CSharp/wiki/The-Basics)
 - [Generate your first component](https://github.com/sschmid/Entitas-CSharp/wiki/Generate-your-first-component)
+- [Attributes](https://github.com/sschmid/Entitas-CSharp/wiki/Attributes)
 - [Blueprints (Beta)](https://github.com/sschmid/Entitas-CSharp/wiki/Blueprints-(Beta))
 - [Example projects](https://github.com/sschmid/Entitas-CSharp/wiki/Example-projects)
 
