@@ -1,7 +1,7 @@
 # Overview
 
 The code generator currently supports the following attributes to be used with classes deriving from `IComponent` :
-- **[Pool]:** You can use this attribute to make a component be available only in the specified pool(s). e.g., [MyPoolName], [Enemies], [UI], etc.
+- **[Pool]:** You can use this attribute to make a component be available only in the specified pool(s); e.g., `[MyPoolName]`, `[Enemies]`, `[UI]`, etc.
 - **[SingleEntity]:** The code generator will generate additional methods to ensure that only one entity with this component exists. It will throw an exception if the group has more than one entity.
 - **[CustomPrefix]:** Can be used to support custom prefixes for flag components.
 - **[DontGenerate]:** The code generator will not process components with this attribute. 
