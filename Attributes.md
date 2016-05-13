@@ -1,14 +1,22 @@
 # Overview
 
-The code generator currently supports the following attributes to be used with classes deriving from `IComponent` :
-- **[Pool]:** You can use this attribute to make a component be available only in the specified pool(s); e.g., `[MyPoolName]`, `[Enemies]`, `[UI]`, etc. Improves memory footprint.
-- **[SingleEntity]:** The code generator will provide additional methods to ensure that up to a maximum of one entity with this component exists.
-- **[CustomPrefix]:** Can be used to support custom prefixes for flag components only.
-- **[DontGenerate]:** The code generator will not process components with this attribute. 
+The code generator currently supports the following attributes to be used with classes, interfaces and structs :
+- **[Pool]**: You can use this attribute to make a component be available only in the specified pool(s); e.g., `[MyPoolName]`, `[Enemies]`, `[UI]`, etc. Improves memory footprint. It can also create components.
+- **[SingleEntity]**: The code generator will provide additional methods to ensure that up to a maximum of one entity with this component exists.
+- **[CustomPrefix]**: Can be used to support custom prefixes for flag components only.
+- **[CustomComponentName]**: Generates multiple components with different names for one class or interface.
+- **[DontGenerate]**: The code generator will not process components with this attribute.
 
 ## Pool
 
-This is not an attribute you want to use directly. Instead, it's subclassed for you by the code generator for each pool name configured in the [Entitas preference window](https://github.com/sschmid/Entitas-CSharp/wiki/Unity-integration). The resulting subclasses will be added as individual files in your Generated Folder with the format `{PoolName}Attribute.cs`.
+This attribute can be used for the following purposes:
+- Add a component to the default pool.
+- Add a component to a custom pool.
+- Generate a component from a `class`, `interface` or `struct`.
+
+When used simply as `[Pool]` on a `class`, `interface` or `struct` the code generator will create a new `class` for you with the suffix `Component` and add this new class to the default pool; e.g., if your class is called `Position` the generated component will be called `PositionComponent`.
+
+If you would like to use a custom pool, first you must define it in the [Entitas preference window](https://github.com/sschmid/Entitas-CSharp/wiki/Unity-integration). After creating a custom pool such as 'Enemies' the code generator will subclass the default pool attribute so that you can simply use `[Enemies]` as your custom pool attribute in your `class`, `interface` or `struct`. The custom pool classes can be found as individual files in your Generated Folder with the format `{PoolName}Attribute.cs`.
 
 ### Example
 
@@ -28,12 +36,25 @@ public class SceneComponent : IComponent
     public Scene Value;
 }
 
+[Pool]
+public class Bullet
+{
+    // Since it doesn't derive from 'IComponent'
+    // it will be generated as 'BulletComponent'
+}
+
 [Meta]
-public class EditorOnlyVisual : IComponent
+public struct EditorOnlyVisual
 {
     public bool ShowInMode;
+
+    public EditorOnlyVisual(bool show) {
+        this.ShowInMode = show;
+    }
 }
 ```
+
+All of the above performs the same two operations: create a component and add it to one or more pools.
 
 ## SingleEntity
 
@@ -96,6 +117,21 @@ entity.isDestroy = true;
 With the `[CustomPrefix]` attribute:
 ```CSharp
 entity.flagDestroy = true;
+```
+
+## CustomComponentName
+
+With this attribute you can generate multiple components that differ only in name and share the same public fields. All from a single definition. This can be used to to enforce uniformity across multiple components and avoid the tedious task of writing all the components individually.
+
+### Example
+
+The following will automatically generate PositionComponent, VelocityComponent and add them to the default pool for you:
+```CSharp
+[Pool, CustomComponentName("Position", "Velocity")]
+public struct IntVector2 {
+  public int x;
+  public int y;
+}
 ```
 
 ## DontGenerate
