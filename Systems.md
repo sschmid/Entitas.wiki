@@ -13,7 +13,7 @@ var systems = new Systems()
     .Add(pool.CreateSystem<SomeExecuteSystem>())
 ```
 
-Get inspired by Match-One [GameController.cs](https://github.com/sschmid/Match-One/blob/master/Assets/Scripts/GameController.cs)
+Note that there is no semicolon after creating Systems, each system is added in a [fluent interface-style](https://en.wikipedia.org/wiki/Fluent_interface). Get inspired by Match-One [GameController.cs](https://github.com/sschmid/Match-One/blob/master/Assets/Scripts/GameController.cs)
 
 # Example MoveSystem
 
