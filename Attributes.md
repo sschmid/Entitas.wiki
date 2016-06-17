@@ -16,7 +16,7 @@ This attribute can be used for the following purposes:
 
 When used simply as `[Pool]` on a `class`, `interface` or `struct` the code generator will create a new `class` for you with the suffix `Component` and add this new class to the default pool; e.g., if your class is called `Position` the generated component will be called `PositionComponent`.
 
-If you would like to use a custom pool, first you must define it in the [Entitas preference window](https://github.com/sschmid/Entitas-CSharp/wiki/Unity-integration). After creating a custom pool such as 'Enemies' the code generator will subclass the default pool attribute so that you can simply use `[Enemies]` as your custom pool attribute in your `class`, `interface` or `struct`. The custom pool classes can be found as individual files in your Generated Folder with the format `{PoolName}Attribute.cs`.
+If you would like to use a custom pool, first you must define it in the [Entitas preference window](https://github.com/sschmid/Entitas-CSharp/wiki/Unity-integration). After creating a custom pool such as 'Enemies' the code generator will subclass the default pool attribute so that you can simply use `[Enemies]` as your custom pool attribute in your `class`, `interface` or `struct`. The custom pool classes can be found as individual files in your Generated Folder with the format `{PoolName}Attribute.cs`. *Note that you have to tag all components that you would like entities in the custom pool to be able to use with the appropriate attributes!*
 
 ### Example
 
