@@ -97,7 +97,7 @@ public class UpdateBoardSystem : IInitializeSystem, IReactiveSystem, ISetPool {
 }
 ```
 
-There a multiple ways how to create systems. The simplest one that works for any kind of system is probably `pool.CreateSystem<T>()`
+There are multiple ways how to create systems. The simplest one that works for any kind of system is probably `pool.CreateSystem<T>()`
 
 ```csharp
 new MoveSystem();
