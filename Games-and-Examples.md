@@ -3,6 +3,15 @@ A collection of games and example projects [#madeWithEntitas](https://twitter.co
 
 Use [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas) in your Tweets to share what you've created with Entitas!
 
+### [» EntitasPong](https://github.com/RivelloMultimediaConsulting/EntitasPong)
+
+[@RivelloMultimediaConsulting](https://github.com/RivelloMultimediaConsulting)
+> Simple Pong clone using Entitas
+
+![EntitasPong](https://raw.githubusercontent.com/RivelloMultimediaConsulting/EntitasPong/master/entitas_pong_screenshot.png)
+
+---
+
 ### [» AMazeBoss](https://github.com/SvDvorak/AMazeBoss)
 
 [@SvDvorak](https://github.com/SvDvorak)
