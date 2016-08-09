@@ -3,6 +3,13 @@ A collection of games and example projects [#madeWithEntitas](https://twitter.co
 
 Use [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas) in your Tweets to share what you've created with Entitas!
 
+### [» EntitasTanks](https://github.com/cloudjubei/EntitasTanks)
+
+[@cloudjubei](https://github.com/cloudjubei)
+> Entitas port of the Unity Tanks Tutorial project. I tried to make an example Entitas project that people who are new to it could inspect and maybe find out inspiration as to how to do certain things.
+
+---
+
 ### [» EntitasPong](https://github.com/RivelloMultimediaConsulting/EntitasPong)
 
 [@RivelloMultimediaConsulting](https://github.com/RivelloMultimediaConsulting)
