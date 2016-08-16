@@ -116,7 +116,8 @@ Add the new fields and generate. This will result in compile errors because some
 This will directly lead to compilation errors because at least the generated class is using them. In this case you can just comment out the implementation of the affected methods, e.g e.AddXyz() and e.ReplaceXyz(). After that, generate again.
 
 #### Deleting a component
-Delete the component and the generated class completely, then remove the component under componentTypes in ComponentIds (might have a prefix if you changed the pool name). After that, remove/change your usages of the component and generate again.
+Delete the component and the generated class completely, then remove the component under componentTypes in ComponentIds (might have a prefix if you changed the pool name). After that, remove/change your usages of the component and generate again.     
+You may need to close unity and open again. Also make sure your code compiles when you remove the component, like remove all references to it as well.
 
 #### Renaming pool names
 Use rename refactoring of your IDE to rename the PoolAttribute class name first, then generate.
