@@ -3,6 +3,22 @@ A collection of games and example projects [#madeWithEntitas](https://twitter.co
 
 Use [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas) in your Tweets to share what you've created with Entitas!
 
+### [» I, Falling Robot](http://ifallingrobot.com)
+
+[@JamesMcMahon](https://github.com/JamesMcMahon)
+> A Classy Game Inspired by the Golden Age of Silent Film
+
+![I-Falling-Robot](https://camo.githubusercontent.com/2eeedd72a8a9c4fb5229d4fa181c9ce7489973f6/68747470733a2f2f696d672e796f75747562652e636f6d2f76692f39723749446f74594363632f302e6a7067)
+
+---
+
+### [» EntitasTanks](https://github.com/cloudjubei/EntitasTanks)
+
+[@JamesMcMahon](https://github.com/JamesMcMahon)
+> Entitas port of the Unity Tanks Tutorial project. I tried to make an example Entitas project that people who are new to it could inspect and maybe find out inspiration as to how to do certain things.
+
+---
+
 ### [» EntitasTanks](https://github.com/cloudjubei/EntitasTanks)
 
 [@cloudjubei](https://github.com/cloudjubei)
