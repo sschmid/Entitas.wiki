@@ -14,7 +14,15 @@ https://github.com/sschmid/Entitas-Shmup
 
 
 # Match One
-A very simple CandyCrush-like Match 3 example, except it's Match One. It shows how you can use multiple pools to improve the memory footprint of each entity and uses the EntityIndex for super fast entity access. [Watch the talk from Unite Europe 2015](https://www.youtube.com/watch?v=1wvMXur19M4) to get an in-depth tutorial.
+A very simple CandyCrush-like Match 3 example, except it's Match One.
+
+[Watch the talk from Unite Europe 2015](https://www.youtube.com/watch?v=1wvMXur19M4) to get an in-depth tutorial.
+
+Match One shows
+- systems list in GameController
+- how you can use reactive system to only process changed entities
+- the usage of EntityIndex for super fast entity access
+- how you can use multiple pools to reduce the memory footprint of each entity (Input, Core, Score)
 
 https://github.com/sschmid/Match-One
 
