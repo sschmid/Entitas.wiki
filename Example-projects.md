@@ -1,3 +1,4 @@
+# Overview
 Here are some example projects to help you get started with Entitas and learn the basics.
 
 - Introduction - Example Project
@@ -6,7 +7,18 @@ Here are some example projects to help you get started with Entitas and learn th
 
 
 # Entitas-Shmup
-A basic Shoot 'Em Up done with Entitas. It shows how you can use external logic like Unity Physics and Input with Entitas. [Watch the talk from Unite Europe 2016](https://www.youtube.com/watch?v=lNTaC-JWmdI) to get an in-depth tutorial.
+A basic Shoot 'Em Up done with Entitas.
+
+[Watch the talk from Unite Europe 2016](https://www.youtube.com/watch?v=lNTaC-JWmdI) to get an in-depth tutorial.
+
+Entitas-Shmup shows
+- systems list in GameController
+- how you can use reactive system to only process changed entities
+- the usage of EntityIndex for super fast entity access
+- how you can use multiple pools to reduce the memory footprint of each entity
+- how you can use external logic like Unity Physics and Input
+- how you can do GameObject object pooling
+- that Entitas is perfect for TDD (Test Driven Development)
 
 https://github.com/sschmid/Entitas-Shmup
 
