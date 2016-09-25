@@ -17,6 +17,8 @@ Use [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas) in your Twee
 [@cloudjubei](https://github.com/cloudjubei)
 > Entitas port of the Unity Tanks Tutorial project. I tried to make an example Entitas project that people who are new to it could inspect and maybe find out inspiration as to how to do certain things.
 
+![EntitasTanks](https://unity3d.com/sites/default/files/projectbanner.jpg)
+
 ---
 
 ### [» EntitasPong](https://github.com/RivelloMultimediaConsulting/EntitasPong)
