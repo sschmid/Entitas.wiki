@@ -42,7 +42,7 @@ https://github.com/sschmid/Match-One
 
 
 # Example Project
-A simple project that illustrates how systems, groups, observers and entities all play together seamlessly
+A simple project that illustrates how systems, groups, collectors and entities all play together seamlessly
 
 https://github.com/sschmid/Entitas-CSharp-Example
 

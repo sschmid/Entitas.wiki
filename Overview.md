@@ -4,7 +4,7 @@ Entitas is fast, light and gets rid of unnecessary complexity. There are less th
 - Entity
 - Pool
 - Group
-- Group Observer
+- Entity Collector
 
 ```
 +------------------+
@@ -87,27 +87,27 @@ pool.GetGroup(Matcher.Position).OnEntityAdded += (group, entity, index, componen
 };
 ```
 
-If you want to aggregate and process changes, consider using a Group Observer.
+If you want to aggregate and process changes, consider using a Entity Collector.
 
-### Group Observer
-The Group Observer provides an easy way to react to changes in a group over time. Let's say you want to collect and process all the entities where a `PositionComponent` was added or replaced.
+### Entity Collector
+The Entity Collector provides an easy way to react to changes in a group over time. Let's say you want to collect and process all the entities where a `PositionComponent` was added or replaced.
 
 ```csharp
 var group = pool.GetGroup(Matcher.Position);
-var observer = group.CreateObserver(GroupEventType.OnEntityAdded);
+var collector = group.CreateCollector(GroupEventType.OnEntityAdded);
 ```
 
 Later
 ```csharp
-foreach (var e in observer.collectedEntities) {
+foreach (var e in collector.collectedEntities) {
     // do something with all the entities
     // that have been collected to this point of time
 }
-observer.ClearCollectedEntities();
+collector.ClearCollectedEntities();
 ```
 
-To stop observing, simply deactivate the observer.
+To stop observing, simply deactivate the collector.
 
 ```csharp
-observer.Deactivate();
+collector.Deactivate();
 ```
