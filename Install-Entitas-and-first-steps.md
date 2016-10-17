@@ -8,6 +8,7 @@ Each [release](https://github.com/sschmid/Entitas-CSharp/releases) is published 
 
 ### C# project
 The easiest way to get started with a new C# project is to download the working sample project [EntitasPure](https://github.com/sschmid/EntitasPure). It's a simple project with the code generator already set up.
+
 Alternatively follow these steps:
 Add the contents of Entitas-CSharp.zip to your project. If you want to use the code generator you can create yourself a simple helper console application which you can run as a post compile command. 
 
