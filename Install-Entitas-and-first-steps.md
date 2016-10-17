@@ -57,7 +57,7 @@ The project file must be updated in order to recognize the generated files. Add 
 
 ```
 <ItemGroup>
-  <Compile Include="path/to/generated/folder/**" />
+  <Compile Include="path/to/generated/folder/*.cs" />
 </ItemGroup>
 ```
 
