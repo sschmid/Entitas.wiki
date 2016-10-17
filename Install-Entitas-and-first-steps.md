@@ -11,50 +11,7 @@ The easiest way to get started with a new C# project is to download the working 
 
 Alternatively follow these steps:
 Add the contents of Entitas-CSharp.zip to your project. If you want to use the code generator you can create yourself a simple helper console application which you can run as a post compile command. 
-
-```csharp
-using System;
-using System.Reflection;
-using Entitas;
-using Entitas.CodeGenerator;
-
-class MainClass {
-    public static void Main(string[] args) {
-        generate();
-    }
-
-    static void generate() {
-
-        // All code generators that should be used
-        var codeGenerators = new ICodeGenerator[] {
-            new ComponentIndicesGenerator(),
-            new ComponentExtensionsGenerator(),
-            new PoolAttributesGenerator(),
-            new PoolsGenerator(),
-            new BlueprintsGenerator()
-        };
-
-        // Specify all pools
-        var poolNames = new [] { "Core", "Meta" };
-
-        // Specify all blueprints
-        var blueprintNames = new string[0];
-
-        var assembly = Assembly.GetAssembly(typeof(Entity));
-        var provider = new TypeReflectionProvider(assembly.GetTypes(), poolNames, blueprintNames);
-
-        const string path = "../../Generated/";
-        var files = CodeGenerator.Generate(provider, path, codeGenerators);
-
-        foreach (var file in files) {
-            Console.WriteLine(file.generatorName + ": " + file.fileName);
-        }
-
-        Console.WriteLine("Done. Press any key...");
-        Console.Read();
-    }
-}
-```
+See [EntitasPure Program.cs](https://github.com/sschmid/EntitasPure/blob/master/CodeGenerator/Program.cs)
 
 The project file must be updated in order to recognize the generated files. Add this to your .csproj
 
