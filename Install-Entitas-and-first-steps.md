@@ -11,9 +11,12 @@ The easiest way to get started with a new C# project is to download the working 
 
 Alternatively follow these steps:
 Add the contents of Entitas-CSharp.zip to your project. If you want to use the code generator you can create yourself a simple helper console application which you can run as a post compile command. 
+
 See [EntitasPure Program.cs](https://github.com/sschmid/EntitasPure/blob/master/CodeGenerator/Program.cs)
 
 The project file must be updated in order to recognize the generated files. Add this to your .csproj
+
+See [EntitasPure.csproj](https://github.com/sschmid/EntitasPure/blob/master/EntitasPure/EntitasPure.csproj#L104-L106)
 
 ```
 <ItemGroup>
