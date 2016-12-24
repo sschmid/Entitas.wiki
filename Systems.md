@@ -8,7 +8,6 @@ I recommend you create systems for each single task or behaviour in your applica
 
 ```csharp
 var systems = new Systems()
-    .Add(pool.CreateSystem(new SomeInitializeSystem()))
     .Add(pool.CreateSystem(new SomeInitializeSystem>()))
     .Add(pool.CreateSystem(new SomeReactiveSystem>()))
     .Add(pool.CreateSystem(new SomeExecuteSystem>()));
