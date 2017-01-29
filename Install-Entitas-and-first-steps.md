@@ -20,7 +20,7 @@ See [EntitasPure.csproj](https://github.com/sschmid/EntitasPure/blob/master/Enti
 
 ```
 <ItemGroup>
-  <Compile Include="Generated\*.cs" />
+  <Compile Include="Generated\*\*.cs" />
 </ItemGroup>
 ```
 
