@@ -1,4 +1,4 @@
-- [Entity Component System Language - @mzaks](https://github.com/mzaks/ECS-Lang)
+- [ECS-Lang - Entity Component System Language - @mzaks](https://github.com/mzaks/ECS-Lang)
 
 - [Boilerplate for Entitas Mustgen project - @vladpazych](https://github.com/vladpazych/EntitasMustgen)
 
