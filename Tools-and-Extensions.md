@@ -1,6 +1,6 @@
 - [ECS-Lang - Entity Component System Language - @mzaks](https://github.com/mzaks/ECS-Lang)
 
-- [Boilerplate for Entitas Mustgen project - @vladpazych](https://github.com/vladpazych/EntitasMustgen)
+- [Gentitas - @vladpazych](https://github.com/vladpazych/Gentitas)
 
 - [Roslyn based Code Generator - @astro75](https://github.com/astro75/Entitas-CSharp/tree/roslyn-syntaxanalyzer-generator/Entitas.RoslynCodeGenerator)
 
