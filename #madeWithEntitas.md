@@ -1,9 +1,11 @@
 # [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas)
-A collection of Games, Apps and Example Projects [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas)
+### A collection of Games, Apps and Example Projects [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas)
 
 **You can contact me if you want your game to appear in this section.**
 
 Use [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas) in your Tweets to share what you've created with Entitas!
+
+---
 
 # Games and Apps
 
@@ -18,6 +20,7 @@ Use [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas) in your Twee
 | <img src="http://a1.mzstatic.com/us/r30/Purple71/v4/26/d7/ac/26d7ac79-b5ef-ac44-5e48-ec415d309187/screen696x696.jpeg" alt="RESI News by RESI Media UG" height="300"> | <img src="http://a5.mzstatic.com/us/r30/Purple71/v4/40/83/9b/40839b5b-c549-9e1a-cdc8-27d04b54a8bb/screen696x696.jpeg" alt="Clowny Rain by Adel Qaddoumi" height="300"> | <img src="http://a5.mzstatic.com/us/r30/Purple41/v4/c0/fb/95/c0fb95ed-8f44-c38f-ac58-9c5fe8d74bd2/screen696x696.jpeg" alt="I, Falling Robot by Lucid Dream Party LLC" height="300"> |
 | [RESI Media UG](https://itunes.apple.com/app/resi-news-nachrichten-die-spaß-machen/id1123307533?l=en)                                                                | [Adel Qaddoumi](https://itunes.apple.com/app/clowny-rain-endless-arcade/id1118796496)                                                                                  | [Lucid Dream Party LLC](https://itunes.apple.com/app/i-falling-robot/id1142025075)                                                                                                  |
 
+---
 
 # Examples
 
