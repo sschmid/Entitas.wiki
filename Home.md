@@ -21,3 +21,4 @@
 - [Unite Europe 2015 - Entity system architecture with Unity](https://www.youtube.com/watch?v=1wvMXur19M4)
 - [Unite Europe 2016 - ECS architecture with Unity by example](https://www.youtube.com/watch?v=lNTaC-JWmdI)
 - [Chicago Game Development Meetup - ECS In Unity](https://www.youtube.com/watch?v=jQEXETwgPDs)
+- [Games Gathering 2016](https://www.youtube.com/watch?v=ZolWADNbBNI)
