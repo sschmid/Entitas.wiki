@@ -1,5 +1,5 @@
 # [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas)
-A collection of games and example projects [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas)
+A collection of Games, Apps and Example Projects [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas)
 
 **You can contact me if you want your game to appear in this section.**
 
