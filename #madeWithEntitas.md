@@ -1,5 +1,5 @@
 <p align="center">
-<img src="https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/madeWithEntitas.png" alt="#madeWithEntitas" height="300">
+<img src="https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/madeWithEntitas.png" alt="#madeWithEntitas">
 </p>
 
 # A collection of Games, Apps and Example Projects [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas)
