@@ -15,7 +15,7 @@
 
 ### Community contributions
 - [Tools and Extensions](https://github.com/sschmid/Entitas-CSharp/wiki/Tools-and-Extensions)
-- [#madeWithEntitas](https://github.com/sschmid/Entitas-CSharp/wiki/Games-and-Examples)
+- [#madeWithEntitas](https://github.com/sschmid/Entitas-CSharp/wiki/%23madeWithEntitas)
 
 ### Video Tutorials
 - [Unite Europe 2015 - Entity system architecture with Unity](https://www.youtube.com/watch?v=1wvMXur19M4)
