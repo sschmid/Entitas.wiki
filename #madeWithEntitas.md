@@ -1,11 +1,10 @@
-# [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas)
-### A collection of Games, Apps and Example Projects [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas)
+<p align="center">
+<img src="https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/madeWithEntitas.png" alt="#madeWithEntitas" height="300">
+</p>
 
-**You can contact me if you want your game to appear in this section.**
+# A collection of Games, Apps and Example Projects [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas)
 
-Use [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas) in your Tweets to share what you've created with Entitas!
-
----
+Use [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas) in your Tweets to share what you've created with Entitas and [contact me](https://gitter.im/sschmid/Entitas-CSharp) if you want your game to appear here.
 
 # Games and Apps
 
