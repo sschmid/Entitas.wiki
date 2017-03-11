@@ -1,7 +1,7 @@
 # [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas)
 A collection of games and example projects [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas)
 
-**You can contact me if you wish your game to appear in this section.**
+**You can contact me if you want your game to appear in this section.**
 
 Use [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas) in your Tweets to share what you've created with Entitas!
 
