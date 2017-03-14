@@ -22,7 +22,7 @@ Entitas is fast, light and gets rid of unnecessary complexity. There are less th
   |
   |
   |     +-------------+  Groups:
-  |     |      e      |  Subsets of entities in the pool
+  |     |      e      |  Subsets of entities in the context
   |     |   e     e   |  for blazing fast querying
   +---> |        +------------+
         |     e  |    |       |
@@ -58,7 +58,7 @@ The Context is the factory where you create and destroy entities. Use it to filt
 
 ```csharp
 // Contexts.game is kindly generated for you by the code generator
-var gameContext = Pools.game;
+var gameContext = Contexts.game;
 var entity = gameContext.CreateEntity();
 entity.isMovable = true;
 
