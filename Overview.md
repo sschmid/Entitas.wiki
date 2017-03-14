@@ -2,13 +2,13 @@
 Entitas is fast, light and gets rid of unnecessary complexity. There are less than a handful classes you have to know to rocket start your game or application:
 
 - Entity
-- Pool
+- Context
 - Group
 - Entity Collector
 
 ```
 +------------------+
-|       Pool       |
+|     Context      |
 |------------------|
 |    e       e     |      +-----------+
 |        e     e---|----> |  Entity   |
@@ -53,36 +53,36 @@ var hasPos = entity.hasPosition;
 var movable = entity.isMovable;
 ```
 
-### Pool
-The Pool is the factory where you create and destroy entities. Use it to filter entities of interest.
+### Context
+The Context is the factory where you create and destroy entities. Use it to filter entities of interest.
 
 ```csharp
-// Pools.pool is kindly generated for you by the code generator
-var pool = Pools.pool;
-var entity = pool.CreateEntity();
+// Contexts.game is kindly generated for you by the code generator
+var gameContext = Pools.game;
+var entity = gameContext.CreateEntity();
 entity.isMovable = true;
 
 // Returns all entities having MovableComponent and PositionComponent.
 // Matchers are also generated for you.
-var entities = pool.GetEntities(Matcher.AllOf(Matcher.Movable, Matcher.Position));
+var entities = gameContext.GetEntities(Matcher.AllOf(GameMatcher.Movable, GameMatcher.Position));
 foreach (var e in entities) {
     // do something
 }
 ```
 
 ### Group
-Groups enable super quick filtering on entities in the pool. They are continuously updated when entities change and can return groups of entities instantly. Imagine you have thousands of entities and you only want those who have a `PositionComponent` - just ask the pool for this group, it already has the result waiting for you in no time.
+Groups enable super quick filtering on entities in the context. They are continuously updated when entities change and can return groups of entities instantly. Imagine you have thousands of entities and you only want those who have a `PositionComponent` - just ask the context for this group, it already has the result waiting for you in no time.
 
 ```csharp
-pool.GetGroup(Matcher.Position).GetEntities();
+gameContext.GetGroup(GameMatcher.Position).GetEntities();
 ```
 
-Both the group and getting the entities is cached, so even calling this method multiple times is super fast. Always try to use groups when possible. `pool.GetEntities(Matcher.Movable)` internally uses groups, too.
+Both the group and fetched entities are cached, so even calling this method multiple times is super fast. Always prefer using groups when possible. `gameContext.GetEntities(GameMatcher.Movable)` internally uses groups, too.
 
 Groups have events for `OnEntityAdded`, `OnEntityRemoved` and `OnEntityUpdated` to directly react to changes in the group.
 
 ```csharp
-pool.GetGroup(Matcher.Position).OnEntityAdded += (group, entity, index, component) => {
+gameContext.GetGroup(GameMatcher.Position).OnEntityAdded += (group, entity, index, component) => {
     // Do something
 };
 ```
@@ -93,7 +93,7 @@ If you want to aggregate and process changes, consider using a Entity Collector.
 The Entity Collector provides an easy way to react to changes in a group over time. Let's say you want to collect and process all the entities where a `PositionComponent` was added or replaced.
 
 ```csharp
-var group = pool.GetGroup(Matcher.Position);
+var group = gameContext.GetGroup(GameMatcher.Position);
 var collector = group.CreateCollector(GroupEventType.OnEntityAdded);
 ```
 
