@@ -4,6 +4,8 @@ Each [release](https://github.com/sschmid/Entitas-CSharp/releases) is published 
 - For C# projects use [**Entitas-CSharp.zip**](https://github.com/sschmid/Entitas-CSharp/blob/master/Build/deploy/Entitas-CSharp.zip?raw=true)
 - For Unity projects use [**Entitas-Unity.zip**](https://github.com/sschmid/Entitas-CSharp/blob/master/Build/deploy/Entitas-Unity.zip?raw=true)
 
+Please Note: Some important terminology has changed in recent updates to Entitas. Many of these pages do not yet fully reflect these changes. The most important change is that `Pool` is now known as `Context` (and `Pools` -> `Contexts'). Where the word "Pool" appears in this wiki, it is synonymous with "Context". 
+
 # First steps
 
 ### C# project
