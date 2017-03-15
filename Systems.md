@@ -45,12 +45,69 @@ public class MyExecSystem : IExecuteSystem {
 }
 ```
 
+# CleanupSystem 
+Cleanup systems run at the end of each frame, after all other systems have completed their work. They implement the interface `ICleanupSystem`, which defines the method `Cleanup()`. These are useful if you want to create entities that only exist for one frame (see example mixed system below).
+
+```csharp
+public class MyCleanupSystem : ICleanupSystem {
+ 
+    public void Cleanup() {
+        // cleanup code here 
+        // runs after every execute and reactive system has completed
+    }
+
+}
+```   
+
 # ReactiveSystem
 Entitas also provides a special system called `ReactiveSystem`, which is using an Group Observer under the hood. It holds changed entities of interest at your fingertips. Imagine you have 100 fighting units on the battlefield but only 10 of them changed their position. Instead of using a normal IExecuteSystem and updating all 100 views depending on the position you can use a IReactiveSystem which will only update the views of the 10 changed units. So efficient :).
 
 Unlike the other systems, ReactiveSystems inherit from a base class ReactiveSystem<TEntity> instead of implementing an interface. Entitas generates an entity Type for each context in your game. If your contexts are `Game`, `GameState` and `Input`, Entitas generates three types: `GameEntity`, `GameStateEntity` and `InputEntity`. Reactive systems require that you provide the specific context and associated entity type to which they react. 
 
 The base class defines some abstract methods you must implement. First you must create a constructor that calls the base constructor and provides it with the appropriate context. You must override 3 methods: `GetTrigger()` returns a collector, this tells the system what events to react to. `Filter()` performs a final check on the entities returned by the collector, ensuring they have the required components attached before `Execute()` is called on each of them. `Execute()` is where the bulk of your game logic resides. 
+
+Note: You should not try to combine a reactive system with an execute system - think of reactive systems as a special case of execute systems. All the other interfaces can be mixed.
+
+# Features
+Entitas Features provide you with some extra control over the organisation your systems. Use them to group related systems together. This has the added benefit of separating the visual debugging objects for your systems in the Unity hierarchy. Now they can be inspected in logical groups instead of all at once. 
+
+Features also help you to enforce broader paradigmatic rules in your project. The order of execution of features is determined by the order in which they're added and is always respected by Entitas. Separating your systems into `InputSystems : Feature`, `GameLogicSystems : Feature` and `RenderingSystems : Feature` then initializing them in that order provides an easy way of ensuring that game logic doesn't interfere with rendering.
+
+Features require that you implement a constructor. Use the `Add()` method in the ctor to add systems to the feature. The order in which they are added here defines their execution order at runtime. Features can be used in your GameController to instantiate groups of systems together. 
+
+```csharp
+using Entitas;
+
+public class InputSystems : Feature
+{
+    public InputSystems(Contexts contexts) : base("Input Systems")
+    {
+        // order is respected 
+        Add(new EmitInputSystem(contexts));
+        Add(new ProcessInputSystem(contexts));
+    }
+}
+``` 
+
+Then in your GameController:
+
+```
+Systems createSystems(Contexts contexts) {
+
+     // order is respected
+     return new Feature("Systems")
+
+         // Input executes first
+         .Add(new InputSystems(contexts))
+         // Update 
+         .Add(new GameBoardSystems(contexts))
+         .Add(new GameStateSystems(contexts))
+         // Render executes after game logic 
+         .Add(new ViewSystems(contexts))
+         // Destroy executes last
+         .Add(new DestroySystem(contexts));
+}
+```
 
 # Example ReactiveSystem
 Below is an example Reactive system that operates in the `Game` context. In this context we have defined two components: `PositionComponent` which stores coordinates on a 2D integer grid and `ViewComponent` which stores a unity GameObject which is responsible for visualization:
@@ -105,3 +162,60 @@ public class RenderPositionSystem : ReactiveSystem<GameEntity>
     }
 }
 ``` 
+
+# Example Mixed System
+This system is both an Execute and a Cleanup system. Its function is to monitor Unity's `Input` class for mouse clicks and create entities with `InputComponent` added. A separate system processes these components, then, in the Cleanup phase these entities are destroyed. 
+
+The advantage of this arrangement is that we could have multiple separate systems listening for `InputComponent` and doing different things with them. None of these systems should be responsible for destroying the entities they process, since we may later add more systems or remove existing ones. Still the entity should be destroyed before the next frame since we will never need it again. This is where `Cleanup()` comes in, allowing the system that created the entities to retain responsibility for destroying them.
+
+This system also shows how you can use groups to easily find entities with specific components attached and keep track of them. Here we've added a constructor to set up the reference to the group of entities with `InputComponent` attached.
+
+```
+using Entitas;
+using UnityEngine;
+
+public class EmitInputSystem : IExecuteSystem, ICleanupSystem {
+
+    readonly InputContext _context;
+    readonly IGroup<InputEntity> _inputs;
+
+    // get a reference to the group of entities with InputComponent attached 
+    public EmitInputSystem(Contexts contexts) {
+        _context = contexts.input;
+        _inputs = _context.GetGroup(InputMatcher.Input);
+    }
+
+    // this runs early every frame (defined by its order in GameController.cs)
+    public void Execute() {
+
+        // check for unity mouse click
+        var input = Input.GetMouseButtonDown(0);        
+         
+        if(input) {
+            // perform a raycast to see if we clicked an object
+            var hit = Physics2D.Raycast(Camera.main.ScreenToWorldPoint(Input.mousePosition), Vector2.zero, 100);
+
+            if(hit.collider != null) {
+
+                // we hit an object, so this is a valid input.
+                // create a new entity to represent the input
+                // give it the position of the object we hit
+
+                var pos = hit.collider.transform.position;
+                _context.CreateEntity()
+                     .AddInput((int)pos.x, (int)pos.y);
+            }
+        }
+    }
+
+    // ~~~~~~ OTHER SYSTEMS EXECUTE - PROCESS THE ENTITIES CREATED HERE ~~~~~ //
+
+    // all other systems are done so we can destroy the input entities we created
+    public void Cleanup() {
+        // group.GetEntities() always provides an up-to-date list
+        foreach(var e in _inputs.GetEntities()) {
+            _context.DestroyEntity(e);
+        }
+    }
+}
+```
