@@ -72,26 +72,22 @@ Note: You should not try to combine a reactive system with an execute system - t
 using System.Collections.Generic;
 using Entitas;
 
-public class MyReactiveSystem : ReactiveSystem<MyContextEntity>
-{
+public class MyReactiveSystem : ReactiveSystem<MyContextEntity> {
+
     public MyReactiveSystem (Contexts contexts) : base(contexts.MyContext) {
         // pass the context of interest to the base constructor
     }
 
-    protected override Collector<MyContextEntity> GetTrigger(IContext<MyContextEntity> context)
-    {
+    protected override Collector<MyContextEntity> GetTrigger(IContext<MyContextEntity> context) {
         // define which group we are reacting to
     }
 
-    protected override bool Filter(MyContextEntity entity)
-    {
+    protected override bool Filter(MyContextEntity entity) {
         // check for required components
     }
 
-    protected override void Execute(List<MyContextEntity> entities)
-    {
-        foreach (var e in entities)
-        {
+    protected override void Execute(List<MyContextEntity> entities) {
+        foreach (var e in entities) {
             // do stuff to the matched entities
         }
     }
