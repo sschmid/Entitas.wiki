@@ -66,7 +66,37 @@ Unlike the other systems, ReactiveSystems inherit from a base class ReactiveSyst
 
 The base class defines some abstract methods you must implement. First you must create a constructor that calls the base constructor and provides it with the appropriate context. You must override 3 methods: `GetTrigger()` returns a collector, this tells the system what events to react to. `Filter()` performs a final check on the entities returned by the collector, ensuring they have the required components attached before `Execute()` is called on each of them. `Execute()` is where the bulk of your game logic resides. 
 
-Note: You should not try to combine a reactive system with an execute system - think of reactive systems as a special case of execute systems. All the other interfaces can be mixed.
+Note: You should not try to combine a reactive system with an execute system - think of reactive systems as a special case of execute systems. All the other interfaces can be mixed (see example below).
+
+```
+using System.Collections.Generic;
+using Entitas;
+
+public class RenderGridPositionSystem : ReactiveSystem<GameEntity>
+{
+    public RenderGridPositionSystem(Contexts contexts) : base(contexts.game) {
+        // pass the context of interest to the base constructor
+    }
+
+    protected override Collector<GameEntity> GetTrigger(IContext<GameEntity> context)
+    {
+        // define what group we are reacting to
+    }
+
+    protected override bool Filter(GameEntity entity)
+    {
+        // check for required components
+    }
+
+    protected override void Execute(List<GameEntity> entities)
+    {
+        foreach (GameEntity e in entities)
+        {
+            // do stuff to the matched entities
+        }
+    }
+}
+```
 
 # Features
 Entitas Features provide you with some extra control over the organisation your systems. Use them to group related systems together. This has the added benefit of separating the visual debugging objects for your systems in the Unity hierarchy. Now they can be inspected in logical groups instead of all at once. 
