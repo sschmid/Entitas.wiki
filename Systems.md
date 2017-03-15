@@ -80,7 +80,7 @@ public class MyReactiveSystem : ReactiveSystem<MyContextEntity>
 
     protected override Collector<MyContextEntity> GetTrigger(IContext<MyContextEntity> context)
     {
-        // define what group we are reacting to
+        // define which group we are reacting to
     }
 
     protected override bool Filter(MyContextEntity entity)
