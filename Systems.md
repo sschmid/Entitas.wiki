@@ -72,25 +72,25 @@ Note: You should not try to combine a reactive system with an execute system - t
 using System.Collections.Generic;
 using Entitas;
 
-public class RenderGridPositionSystem : ReactiveSystem<GameEntity>
+public class MyReactiveSystem : ReactiveSystem<MyContextEntity>
 {
-    public RenderGridPositionSystem(Contexts contexts) : base(contexts.game) {
+    public MyReactiveSystem (Contexts contexts) : base(contexts.MyContext) {
         // pass the context of interest to the base constructor
     }
 
-    protected override Collector<GameEntity> GetTrigger(IContext<GameEntity> context)
+    protected override Collector<MyContextEntity> GetTrigger(IContext<MyContextEntity> context)
     {
         // define what group we are reacting to
     }
 
-    protected override bool Filter(GameEntity entity)
+    protected override bool Filter(MyContextEntity entity)
     {
         // check for required components
     }
 
-    protected override void Execute(List<GameEntity> entities)
+    protected override void Execute(List<MyContextEntity> entities)
     {
-        foreach (GameEntity e in entities)
+        foreach (var e in entities)
         {
             // do stuff to the matched entities
         }
