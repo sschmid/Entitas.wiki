@@ -8,9 +8,9 @@ I recommend you create systems for each single task or behaviour in your applica
 
 ```csharp
 var systems = new Systems()
-    .Add(context.CreateSystem(new SomeInitializeSystem()))
-    .Add(context.CreateSystem(new SomeReactiveSystem()))
-    .Add(context.CreateSystem(new SomeExecuteSystem()));
+    .Add(new SomeInitializeSystem(contexts))
+    .Add(new SomeReactiveSystem(contexts))
+    .Add(new SomeExecuteSystem(contexts));
 ```
 
 Note that there is no semicolon after creating Systems, each system is added in a [fluent interface-style](https://en.wikipedia.org/wiki/Fluent_interface). Get inspired by Match-One [GameController.cs](https://github.com/sschmid/Match-One/blob/master/Assets/Scripts/GameController.cs)
