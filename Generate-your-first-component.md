@@ -25,7 +25,7 @@ Select `Entitas/Generate`
 ![Entitas.Unity.CodeGenerator](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity-MenuItems.png)
 
 ### Step 4
-Create some [Systems](https://github.com/sschmid/Entitas-CSharp/wiki/Systems). Passing your contexts into these systems when you create them lets you create and edit entities and components within your systems. You can use any of the following commands within your systems to manipulate entities and components.
+Create some Systems. Passing your contexts into these systems when you create them lets you create and edit entities and components within your systems. You can use any of the following commands within your systems to manipulate entities and components. Use GroupEvents in your RS to narrow down what you are listening out for (e.g. GroupEvent.Added, GroupEvent.Removed). See [Systems](https://github.com/sschmid/Entitas-CSharp/wiki/Systems) for some practical examples.
 
 ```csharp
     
@@ -34,13 +34,17 @@ Create some [Systems](https://github.com/sschmid/Entitas-CSharp/wiki/Systems). P
 
     // add a position component to it
     // ReactiveSystems with GameMatcher.Position will receive this entity now
+    // Also triggers GroupEvent.Added and GroupEvent.AddedOrRemoved
     e.AddPosition(x, y, z); 
 
     // change the position 
     // ReactiveSystems with GameMatcher.Position again receive this entity
+    // Also triggers GroupEvent.Added and GroupEvent.AddedOrRemoved
     e.ReplacePosition(x, y, z);
 
     // remove the position component from the entity
+    // ReactiveSystems with GameMatcher.Position again receive this entity
+    // Also triggers GroupEvent.Removed and GroupEvent.AddedOrRemoved
     e.RemovePosition();
 
     // delete the entity
