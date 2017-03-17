@@ -37,7 +37,7 @@ Save your file, go back to Unity, wait for the compiler to complete, then click 
 
 # Step 4 - Create your first System
 
-We need a system to deal listen out for entities with this component added. We don't need it to update every frame, and we only care when an entity has been added - after that we can forget about it. ReactiveSystems are perfect for this.
+We need a system to listen out for entities with this component added. We don't need it to update every frame, and we only care when an entity has been added - after that we can forget about it. ReactiveSystems are perfect for this.
 
 Our first system then is going to be a ReactiveSystem that operates on the Game context. When we notice that an entity has had a DebugMessageComponent added to it, we want to print that message to the log.
 
