@@ -3,6 +3,7 @@ The Code Generator generates classes and methods for you, so you can focus on ge
 
 The Code Generator is flexible and can be customized to fit your needs. See ["Install Entitas and first steps"](https://github.com/sschmid/Entitas-CSharp/wiki/Install-Entitas-and-first-steps) to learn how to use the code generator in a pure C# or Unity project.
 
+
 ## Customizing and extending the Code Generator
 You can easily implement your own generators by implementing one of the available `ICodeGeneratorInterface`s:
 
@@ -11,6 +12,7 @@ You can easily implement your own generators by implementing one of the availabl
 - **ICodeGenFilePostProcessor:** Takes `CodeGenFile[]` to add modifications to any generated files
 
 But for most projects the provided generators will cover all needs.
+
 
 ## Available Generators
 Entitas already comes with all Generators that are vital for clean and simple coding using Entitas framework. You can configure them and toggle them on/off using the Entitas>Preferences Editor Window within Unity or manually editing the `Entitas.properties` file in your root directory.
