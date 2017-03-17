@@ -4,22 +4,47 @@ The Code Generator generates classes and methods for you, so you can focus on ge
 The Code Generator is flexible and can be customized to fit your needs. See ["Install Entitas and first steps"](https://github.com/sschmid/Entitas-CSharp/wiki/Install-Entitas-and-first-steps) to learn how to use the code generator in a pure C# or Unity project.
 
 ## Customizing and extending the Code Generator
-You can easily implement your own generators by implementing one of the available `ICodeGenerator`
+You can easily implement your own generators by implementing one of the available `ICodeGeneratorInterface`s:
 
-- IComponentCodeGenerator
-- IContextCodeGenerator
-- IBlueprintsCodeGenerator
+- **ICodeGeneratorDataProvider:** Returns `CodeGeneratorData[]` to provide information for CodeGenerators
+- **ICodeGenerator:** Takes `CodeGeneratorData` and returns `CodeGenFile[]` that contain all generated file contents
+- **ICodeGenFilePostProcessor:** Takes `CodeGenFile[]` to add modifications to any generated files
 
-## ComponentsGenerator
-This Code Generator is smart and produces different output based on the content of the component. The Code Generator differentiates between four types:
-- standard component with public fields (e.g. PositionComponent)
-- single standard component that is meant to exist only once in the context (e.g. UserComponent)
-- flag component without any fields (e.g. MovableComponent)
-- single flag component that is meant to exist only once in the context (e.g. AnimatingComponent)
+But for most projects the provided generators will cover all needs.
 
-#### Standard component (e.g. PositionComponent)
+## Available Generators
+Entitas already comes with all Generators that are vital for clean and simple coding using Entitas framework. You can configure them and toggle them on/off using the Entitas>Preferences Editor Window within Unity or manually editing the `Entitas.properties` file in your root directory.
+
+### ComponentEntityCreator
+This Generator provides you with a simple interface for accessing and manipulating components on Entities. The outcome depends on whether your Component is a:
+- flag Component without any fields (e.g. MovableComponent)
+- standard Component with public fields (e.g. PositionComponent)
+
+#### Flag Component (e.g. MovableComponent)
 
 ```csharp
+[Game]
+public class MovableComponent : IComponent {}
+
+[Game, CustomPrefix("flag")]
+public class DestroyComponent : IComponent {}
+```
+
+You get
+
+```csharp
+GameEntity e;
+var movable = e.isMovable;
+e.isMovable = true;
+e.isMovable = false;
+
+e.flagDestroy = true;
+```
+
+#### Standard Component (e.g. PositionComponent)
+
+```csharp
+[Game]
 public class PositionComponent : IComponent {
     public int x;
     public int y;
@@ -30,6 +55,7 @@ public class PositionComponent : IComponent {
 You get
 
 ```csharp
+GameEntity e;
 var pos = e.position;
 var has = e.hasPosition;
 
@@ -38,10 +64,34 @@ e.ReplacePosition(x, y, z);
 e.RemovePosition();
 ```
 
+### ComponentContextCreator
+This Generator helps you to manage Components, that are meant to exist once per Context. Think of a Singleton-Component that only exists within a Context instead of statically. You can mark Single-Instance Components by using the `[Unique]`-Attribute. The output depends on, where your Component is a:
+- Unique flag Component without public fields (e.g. AnimatingComponent)
+- Unique standard Component with public fields (e.g. UserComponent)
+
+#### Single flag component (e.g. AnimatingComponent)
+
+```csharp
+[Game, Unique]
+public class AnimatingComponent : IComponent {}
+```
+
+You get
+
+```csharp
+// extensions from `ComponentEntityCreator` are also available
+
+GmeContext context;
+GameEntity e = context.animatingEntity;
+var isAnimating = context.isAnimating;
+context.isAnimating = true;
+context.isAnimating = false;
+```
+
 #### Single standard component (e.g. UserComponent)
 
 ```csharp
-[SingleEntity]
+[Game, Unique]
 public class UserComponent : IComponent {
     public string name;
     public int age;
@@ -51,8 +101,9 @@ public class UserComponent : IComponent {
 You get
 
 ```csharp
-// all from standard component plus methods for the context
+// extensions from `ComponentEntityCreator` are also available
 
+GameContext context;
 var e = context.userEntity;
 var name = context.user.name;
 var has = context.hasUser;
@@ -62,42 +113,29 @@ context.ReplaceUser("Max", 24);
 context.RemoveUser();
 ```
 
-#### Flag component (e.g. MovableComponent)
 
-```csharp
-public class MovableComponent : IComponent {}
+### ComponentGenerator
+[TODO]
 
-[CustomPrefix("flag")]
-public class DestroyComponent : IComponent {}
-```
+### ComponentLookupGenerator
+[TODO]
 
-You get
+### ContextAttributeGenerator
+[TODO]
 
-```csharp
-var movable = e.isMovable;
-e.isMovable = true;
-e.isMovable = false;
+### ContextGenerator
+[TODO]
 
-e.flagDestroy = true;
-```
+### ContextsGenerator
+[TODO]
 
-#### Single flag component (e.g. AnimatingComponent)
+### EntityGenerator
+[TODO]
 
-```csharp
-[SingleEntity]
-public class AnimatingComponent : IComponent {}
-```
+### MatcherGenerator
+[TODO]
 
-You get
-
-```csharp
-// all from flag component plus methods for the context
-
-var e = context.animatingEntity;
-var isAnimating = context.isAnimating;
-context.isAnimating = true;
-context.isAnimating = false;
-```
+## Adding your own Generator
 
 ## Fixing compilation errors
 The Code Generator is based on runtime reflection. The project has to compile before you can generate.
