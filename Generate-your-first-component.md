@@ -25,7 +25,10 @@ Select `Entitas/Generate`
 ![Entitas.Unity.CodeGenerator](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity-MenuItems.png)
 
 ### Step 4
-Create a GameController script
+Create some [Systems](https://github.com/sschmid/Entitas-CSharp/wiki/Systems).
+
+### Step 5
+Create a GameController script and attach it to an empty GameObject in your scene
 
 ```csharp
 public class GameController : Monobehaivour {
@@ -54,7 +57,5 @@ public class GameController : Monobehaivour {
     }
 }
 ```
-
-For Example Systems see [Systems](https://github.com/sschmid/Entitas-CSharp/wiki/Systems).
 
 For more code examples see [Code Generator](https://github.com/sschmid/Entitas-CSharp/wiki/Code-Generator)
