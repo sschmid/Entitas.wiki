@@ -58,10 +58,10 @@ You get
 
 ```csharp
 GameEntity e;
-var pos = e.position;
-var has = e.hasPosition;
-
-e.AddPosition(x, y, z);
+if(e.hasPosition)
+    var position = e.position;
+else
+    e.AddPosition(x, y, z);
 e.ReplacePosition(x, y, z);
 e.RemovePosition();
 ```
@@ -106,33 +106,33 @@ You get
 // extensions from `ComponentEntityCreator` are also available
 
 GameContext context;
-var e = context.userEntity;
-var name = context.user.name;
-var has = context.hasUser;
-
-context.SetUser("John", 42);
+GameEntity e = context.userEntity;
+if(context.hasUser)
+    var name = context.user.name;
+else
+    context.SetUser("John", 42);
 context.ReplaceUser("Max", 24);
 context.RemoveUser();
 ```
 
 
 ### ComponentGenerator
-[TODO]
+[todo]
 
 ### ComponentLookupGenerator
-[TODO]
+[todo]
 
 ### ContextAttributeGenerator
-[TODO]
+[todo]
 
 ### ContextGenerator
-[TODO]
+[todo]
 
 ### ContextsGenerator
-[TODO]
+[todo]
 
 ### EntityGenerator
-[TODO]
+[todo]
 
 ### MatcherGenerator
 [TODO]
