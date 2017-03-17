@@ -1,42 +1,42 @@
 # Overview
 
 The code generator currently supports the following attributes to be used with classes, interfaces and structs :
-- **[Pool]**: You can use this attribute to make a component be available only in the specified pool(s); e.g., `[MyPoolName]`, `[Enemies]`, `[UI]`, etc. Improves memory footprint. It can also create components.
-- **[SingleEntity]**: The code generator will provide additional methods to ensure that up to a maximum of one entity with this component exists.
+- **[Context]**: You can use this attribute to make a component be available only in the specified pool(s); e.g., `[MyContextName]`, `[Enemies]`, `[UI]`, etc. Improves memory footprint. It can also create components.
+- **[Unique]**: The code generator will provide additional methods to ensure that up to a maximum of one entity with this component exists.
 - **[CustomPrefix]**: Can be used to support custom prefixes for flag components only.
 - **[CustomComponentName]**: Generates multiple components with different names for one class or interface.
 - **[DontGenerate]**: The code generator will not process components with this attribute.
 
-## Pool
+## Context
 
 This attribute can be used for the following purposes:
-- Add a component to the default pool.
-- Add a component to a custom pool.
+- Add a component to the default Context.
+- Add a component to a custom Context.
 - Generate a component from a `class`, `interface` or `struct`.
 
-When used simply as `[Pool]` on a `class`, `interface` or `struct` the code generator will create a new `class` for you with the suffix `Component` and add this new class to the default pool; e.g., if your class is called `Position` the generated component will be called `PositionComponent`.
+When used simply as `[Context]` on a `class`, `interface` or `struct` the code generator will create a new `class` for you with the suffix `Component` and add this new class to the default pool; e.g., if your class is called `Position` the generated component will be called `PositionComponent`.
 
-If you would like to use a custom pool, first you must define it in the [Entitas preference window](https://github.com/sschmid/Entitas-CSharp/wiki/Unity-integration). After creating a custom pool such as 'Enemies' the code generator will subclass the default pool attribute so that you can simply use `[Enemies]` as your custom pool attribute in your `class`, `interface` or `struct`. The custom pool classes can be found as individual files in your Generated Folder with the format `{PoolName}Attribute.cs`. *Note that you have to tag all components that you would like entities in the custom pool to be able to use with the appropriate attributes!*
+If you would like to use a custom context, first you must define it in the [Entitas preference window](https://github.com/sschmid/Entitas-CSharp/wiki/Unity-integration). After creating a custom context such as 'Enemies' the code generator will subclass the default context attribute so that you can simply use `[Enemies]` as your custom context attribute in your `class`, `interface` or `struct`. The custom context classes can be found as individual files in your Generated Folder with the format `{contextName}Attribute.cs`.
 
 ### Example
 
-Add some custom pools in the Entitas preference window and click on "Generate":
+Add some custom contexts in the Entitas preference window and click on "Generate":
 
 ![Entitas.Unity.CodeGenerator](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity.VisualDebugging-Preferences.png) 
 
-You can now use the newly generated pool attributes in your components:
+You can now use the newly generated contexts attributes in your components:
 
 ```CSharp
 using Entitas;
 using Entitas.CodeGenerator;
 
-[Core, Ui]
+[Game, Ui]
 public class SceneComponent : IComponent
 {
     public Scene Value;
 }
 
-[Pool]
+[Game]
 public class Bullet
 {
     // Since it doesn't derive from 'IComponent'
@@ -54,18 +54,18 @@ public struct EditorOnlyVisual
 }
 ```
 
-All of the above performs the same two operations: create a component and add it to one or more pools.
+All of the above performs the same two operations: create a component and add it to one or more contexts.
 
-## SingleEntity
+## Unique Entities
 
 Add this attribute to components that should not have more than one instance in your application. This is an alternative for cases where you would want to use a singleton. It has the potential to throw an exception if circumvented in such a way that more than one entity with the component is found. It will generate the following additional properties and methods for the component:
 
-- `Pool.{ComponentName}Entity`
-- `Pool.{ComponentName}.{ComponentProperty}` (non-flag components)
-- `Pool.Set{ComponentName}({ComponentProperty})` (non-flag components)
-- `Pool.Replace{ComponentName}({ComponentProperty})` (non-flag components)
-- `Pool.Remove{ComponentName}()` (non-flag components)
-- `Pool.has{ComponentName}()` (non-flag components)
+- `Context.{ComponentName}Entity`
+- `Context.{ComponentName}.{ComponentProperty}` (non-flag components)
+- `Context.Set{ComponentName}({ComponentProperty})` (non-flag components)
+- `Context.Replace{ComponentName}({ComponentProperty})` (non-flag components)
+- `Context.Remove{ComponentName}()` (non-flag components)
+- `Context.has{ComponentName}()` (non-flag components)
 
 ### Example
 
@@ -75,8 +75,8 @@ Define your component:
 using Entitas;
 using Entitas.CodeGenerator;
 
-[Core] // Pool
-[SingleEntity]
+[Core] // Context name
+[Unique]
 public class UserComponent : IComponent {
     public string name;
     public int age;
@@ -85,14 +85,14 @@ public class UserComponent : IComponent {
 
 You now have the following properties and methods available:
 ```CSharp
-var pool = Pools.core;
-var e = pool.userEntity;
-var name = pool.user.name;
-var has = pool.hasUser;
+var context = Contexts.core;
+var e = context.userEntity;
+var name = context.user.name;
+var has = context.hasUser;
 
-pool.SetUser("John", 42);
-pool.ReplaceUser("Max", 24);
-pool.RemoveUser();
+context.SetUser("John", 42);
+context.ReplaceUser("Max", 24);
+context.RemoveUser();
 ```
 
 ## CustomPrefix
