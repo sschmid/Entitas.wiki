@@ -14,6 +14,10 @@ Before you create any components or systems you must point Entitas to the folder
 
 It's also time to define our contexts. In this example we will only use the Game context, but it is okay to keep thee default GameState and Input contexts as they are. Click Generate. You should now have some new folders and files in your generated folder and a message in the console letting you know what's been done. Now we have what we need to start writing components.
 
+![Folder Structure](http://i.imgur.com/ltUYXcU.png)
+
+*The desired folder structure after code generation*
+
 # Step 3 - Create your first component
 
 For this example we will only need one component. It's going to store the message we want to print to the console. Let's create create a new folder inside "Source" called "Components". Create a new C# script called DebugComponent and clear the code Unity has generated for you.
@@ -159,6 +163,10 @@ public class GameController : MonoBehaviour
 
 Once you've saved your script, create a new empty GameObject in your hierarchy and add your `GameController.cs` to it. Save your scene and press play. You should see "Hello World!" in your console.
 
+![Success!](http://i.imgur.com/L00e3vg.png)
+
+*Success!*
+
 # Bonus steps
 
 ## Fun with Reactive Systems
@@ -166,6 +174,10 @@ Once you've saved your script, create a new empty GameObject in your hierarchy a
 With your game running, open up the DontDestroyOnLoad object in the hierarchy. You should be able to quickly navigate to the entity you just created. You should be able to see it's DebugMessageComponent with the "Hello World!" message string. Take a look at what happens when you type into that field. 
 
 We've set up our message logging system to react to changes in DebugMesage components, every time you type into the field, the component is replaced and the reactive system is trigered. Now try removing the component and adding it again. Try clicking on the parent object and creating a new entity and adding the component to it. Notice how our logging system handles everything you are doing with ease. 
+
+![Inspecting Components](http://i.imgur.com/KAKthIK.png)
+
+*Components in the inspector*
 
 ## Cleanup System
 
@@ -251,12 +263,19 @@ public class TutorialSystems : Feature
 }
 ```
 
-Now when you run your scene, you will notice that your hello world entity is no longer present, even though your message was displayed in the console. It was successfully deleted by our cleanup system. 
+Now when you run your scene, you will notice that your hello world entity is no longer present, even though your message was displayed in the console. It was successfully deleted by our cleanup system. You'll also see your mouse clicks being logged to the console.
+
+![More Success](http://i.imgur.com/pIZScoz.png)
+
+*More success*
 
 ## Pooling in action
 
 You might also notice that there is now 1 "reusable" entity listed on the game object in your hierarchy. This is entitas pooling the Entity for you to minimize garbage collection and memory allocation. Now try clicking your mouse. Notice your mouse clicks are being logged and their entities are also being cleaned up, and there is still only 1 reusable entity listed. This is because your mouse clicks were using the reusable one instead of creating a new one each time. If you try clicking both buttons together, two entities will be created in the same frame. Now you'll have two reusable entities. 
 
+![Pooling](http://i.imgur.com/jQXz6DU.png)
+
+*Pooling in Action*
 
 # Next Steps
 
