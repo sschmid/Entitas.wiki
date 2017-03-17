@@ -25,18 +25,35 @@ Select `Entitas/Generate`
 ![Entitas.Unity.CodeGenerator](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity-MenuItems.png)
 
 ### Step 4
-Have fun!
+Create a GameController script
 
 ```csharp
-var pool = new Pool(ComponentIds.TotalComponents);
-var e = pool.CreateEntity();
+public class GameController : Monobehaivour {
 
-e.AddPosition(1f, 2f, 3f);
-e.ReplacePosition(3f, 2f, 1f);
-e.RemovePosition();
+    void Start() {
+        var contexts = Contexts.sharedInstance;    
+        _systems = createSystems(contexts);
+        _systems.Initialize();
+    }
+    
+    void Update() {
+        _systems.Execute();
+        _systems.Cleanup();
+    }
 
-var posX = e.position.x;
-var hasPosition = e.hasPosition;
+    void OnDestroy() {
+        _systems.TearDown();
+    }
+
+    Systems createSystems(Contexts contexts) {
+        return new Feature("Systems")
+
+             // here is where you'd add your created systems
+             .Add(new MySystem(contexts))
+             .Add(new MyOtherSystem(contexts));
+    }
+}
 ```
 
+For Example Systems see [Systems](https://github.com/sschmid/Entitas-CSharp/wiki/Systems)
 For more code examples see [Code Generator](https://github.com/sschmid/Entitas-CSharp/wiki/Code-Generator)
