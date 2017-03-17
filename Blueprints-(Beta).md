@@ -21,7 +21,7 @@ https://github.com/sschmid/Match-One/tree/feature/blueprints
 
 - Open Menu -> Entitas -> Preferences
   - set your paths
-  - optionally add a custom pools
+  - optionally add a custom contexts
   - hit Generate
 
 ![Entitas-Preferences](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Blueprints/Entitas-Preferences.png)
