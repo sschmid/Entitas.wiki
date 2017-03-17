@@ -69,7 +69,7 @@ The base class defines some abstract methods you must implement. First you must 
 
 Note: You should not try to combine a reactive system with an execute system - think of reactive systems as a special case of execute systems. All the other interfaces can be mixed (see example below).
 
-```
+```csharp
 using System.Collections.Generic;
 using Entitas;
 
