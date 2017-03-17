@@ -118,7 +118,7 @@ public class InputSystems : Feature
 
 Then in your GameController:
 
-```
+```csharp
 Systems createSystems(Contexts contexts) {
 
      // order is respected
