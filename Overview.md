@@ -64,7 +64,7 @@ entity.isMovable = true;
 
 // Returns all entities having MovableComponent and PositionComponent.
 // Matchers are also generated for you.
-var entities = gameContext.GetEntities(Matcher.AllOf(GameMatcher.Movable, GameMatcher.Position));
+var entities = gameContext.GetEntities(Matcher<GameEntity>.AllOf(GameMatcher.Movable, GameMatcher.Position));
 foreach (var e in entities) {
     // do something
 }
@@ -87,7 +87,7 @@ gameContext.GetGroup(GameMatcher.Position).OnEntityAdded += (group, entity, inde
 };
 ```
 
-If you want to aggregate and process changes, consider using a Entity Collector.
+If you want to aggregate and process changes, consider using an Entity Collector.
 
 ### Entity Collector
 The Entity Collector provides an easy way to react to changes in a group over time. Let's say you want to collect and process all the entities where a `PositionComponent` was added or replaced.
