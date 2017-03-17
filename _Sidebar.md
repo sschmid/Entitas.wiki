@@ -12,7 +12,7 @@
 - [Attributes](https://github.com/sschmid/Entitas-CSharp/wiki/Attributes)
 - [Blueprints (Beta)](https://github.com/sschmid/Entitas-CSharp/wiki/Blueprints-(Beta))
 - [Example projects](https://github.com/sschmid/Entitas-CSharp/wiki/Example-projects)
-- [Tutorial - Hello World](https://github.com/sschmid/Entitas-CSharp/wiki/Unity-Tutorial---Hello-World)
+- [Tutorial - Hello World](https://github.com/sschmid/Entitas-CSharp/wiki/Unity-Tutorial-Hello-World)
 
 ### Community contributions
 - [Tools and Extensions](https://github.com/sschmid/Entitas-CSharp/wiki/Tools-and-Extensions)
