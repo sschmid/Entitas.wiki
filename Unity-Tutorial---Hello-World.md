@@ -61,8 +61,8 @@ public class DebugMessageSystem : ReactiveSystem<GameEntity>
 
     protected override bool Filter(GameEntity entity)
     {
-        // good practice to perform a final check in case the entity has been
-        // altered in a different system.
+        // good practice to perform a final check in case 
+        // the entity has been altered in a different system.
         return entity.hasDebugMessage;
     }
 
@@ -89,7 +89,8 @@ using Entitas;
 
 public class HelloWorldSystem : IInitializeSystem
 { 
-    // always handy to keep a reference to the context if we're going to be interacting with it
+    // always handy to keep a reference to the context 
+    // we're going to be interacting with it
     readonly GameContext _context;
 
     public HelloWorldSystem(Contexts contexts)
