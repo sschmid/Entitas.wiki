@@ -175,7 +175,7 @@ Once you've saved your script, create a new empty GameObject in your hierarchy a
 
 With your game running, open up the DontDestroyOnLoad object in the hierarchy. You should be able to quickly navigate to the entity you just created. You should be able to see it's DebugMessageComponent with the "Hello World!" message string. Take a look at what happens when you type into that field. 
 
-We've set up our message logging system to react to changes in DebugMesage components, every time you type into the field, the component is replaced and the reactive system is trigered. Now try removing the component and adding it again. Try clicking on the parent object and creating a new entity and adding the component to it. Notice how our logging system handles everything you are doing with ease. 
+We've set up our message logging system to react to changes in DebugMesage components, every time you type into the field, the component is replaced and the reactive system is triggered. Now try removing the component and adding it again. Try clicking on the parent object and creating a new entity and adding the component to it. Notice how our logging system handles everything you are doing with ease. 
 
 ![Inspecting Components](http://i.imgur.com/KAKthIK.png)
 
