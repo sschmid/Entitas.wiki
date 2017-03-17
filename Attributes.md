@@ -75,8 +75,7 @@ Define your component:
 using Entitas;
 using Entitas.CodeGenerator;
 
-[Core] // Context name
-[Unique]
+[Core, Unique]
 public class UserComponent : IComponent {
     public string name;
     public int age;
@@ -125,9 +124,9 @@ With this attribute you can generate multiple components that differ only in nam
 
 ### Example
 
-The following will automatically generate PositionComponent, VelocityComponent and add them to the default pool for you:
+The following will automatically generate PositionComponent, VelocityComponent and add them to the game context for you:
 ```CSharp
-[Pool, CustomComponentName("Position", "Velocity")]
+[Game, CustomComponentName("Position", "Velocity")]
 public struct IntVector2 {
   public int x;
   public int y;
