@@ -6,7 +6,7 @@ Each [release](https://github.com/sschmid/Entitas-CSharp/releases) is published 
 
 # Please Note
 
-Some important terminology has changed in recent updates to Entitas. Many of these pages do not yet fully reflect these changes. The most important change is that `Pool` is now known as `Context` (and `Pools` -> `Contexts`). Where the word "Pool" appears in this wiki, it is synonymous with "Context". 
+Some important terminology has changed in recent updates to Entitas. The most important change is that `Pool` is now known as `Context` (and `Pool` -> `Contexts`).
 
 # First steps
 
@@ -14,7 +14,7 @@ Some important terminology has changed in recent updates to Entitas. Many of the
 The easiest way to get started with a new C# project is to download the working sample project [EntitasPure](https://github.com/sschmid/EntitasPure). It's a simple project with the code generator already set up.
 
 Alternatively follow these steps:
-Add the contents of Entitas-CSharp.zip to your project. If you want to use the code generator you can create yourself a simple helper console application which you can run as a post compile command. 
+Add the contents of Entitas-CSharp.zip to your project. If you want to use the code generator you can create yourself a simple helper console application which you can run as a post compile command.
 
 See [EntitasPure Program.cs](https://github.com/sschmid/EntitasPure/blob/master/CodeGenerator/Program.cs)
 
@@ -40,6 +40,6 @@ Specify all the paths and set everything up to your liking. Use the generate but
 ![Menu Generate](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity-MenuItems.png)
 
 # Done. You're awesome! 🎉
-Add pools, write some components and systems and make an awesome game. Feel free to share what you've created with Entitas in the [Community Section in the Wiki](https://github.com/sschmid/Entitas-CSharp/wiki/Games-and-Examples) and use [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas) in your Tweets so we can all enjoy playing your game or learn from it!
+Add contexts, write some components and systems and make an awesome game. Feel free to share what you've created with Entitas in the [Community Section in the Wiki](https://github.com/sschmid/Entitas-CSharp/wiki/Games-and-Examples) and use [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas) in your Tweets so we can all enjoy playing your game or learn from it!
 
 https://github.com/sschmid/Entitas-CSharp/wiki/Games-and-Examples

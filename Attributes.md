@@ -1,7 +1,7 @@
 # Overview
 
 The code generator currently supports the following attributes to be used with classes, interfaces and structs :
-- **[Context]**: You can use this attribute to make a component be available only in the specified pool(s); e.g., `[MyContextName]`, `[Enemies]`, `[UI]`, etc. Improves memory footprint. It can also create components.
+- **[Context]**: You can use this attribute to make a component be available only in the specified context(s); e.g., `[MyContextName]`, `[Enemies]`, `[UI]`, etc. Improves memory footprint. It can also create components.
 - **[Unique]**: The code generator will provide additional methods to ensure that up to a maximum of one entity with this component exists.
 - **[CustomPrefix]**: Can be used to support custom prefixes for flag components only.
 - **[CustomComponentName]**: Generates multiple components with different names for one class or interface.
@@ -14,7 +14,7 @@ This attribute can be used for the following purposes:
 - Add a component to a custom Context.
 - Generate a component from a `class`, `interface` or `struct`.
 
-When used simply as `[Context]` on a `class`, `interface` or `struct` the code generator will create a new `class` for you with the suffix `Component` and add this new class to the default pool; e.g., if your class is called `Position` the generated component will be called `PositionComponent`.
+When used simply as `[Context]` on a `class`, `interface` or `struct` the code generator will create a new `class` for you with the suffix `Component` and add this new class to the default context; e.g., if your class is called `Position` the generated component will be called `PositionComponent`.
 
 If you would like to use a custom context, first you must define it in the [Entitas preference window](https://github.com/sschmid/Entitas-CSharp/wiki/Unity-integration). After creating a custom context such as 'Enemies' the code generator will subclass the default context attribute so that you can simply use `[Enemies]` as your custom context attribute in your `class`, `interface` or `struct`. The custom context classes can be found as individual files in your Generated Folder with the format `{contextName}Attribute.cs`.
 
@@ -22,7 +22,7 @@ If you would like to use a custom context, first you must define it in the [Enti
 
 Add some custom contexts in the Entitas preference window and click on "Generate":
 
-![Entitas.Unity.CodeGenerator](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity.VisualDebugging-Preferences.png) 
+![Entitas.Unity.CodeGenerator](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity.VisualDebugging-Preferences.png)
 
 You can now use the newly generated contexts attributes in your components:
 
@@ -75,7 +75,8 @@ Define your component:
 using Entitas;
 using Entitas.CodeGenerator;
 
-[Core, Unique]
+[Core] // Context name
+[Unique]
 public class UserComponent : IComponent {
     public string name;
     public int age;
@@ -124,9 +125,9 @@ With this attribute you can generate multiple components that differ only in nam
 
 ### Example
 
-The following will automatically generate PositionComponent, VelocityComponent and add them to the game context for you:
+The following will automatically generate PositionComponent, VelocityComponent and add them to the default context for you:
 ```CSharp
-[Game, CustomComponentName("Position", "Velocity")]
+[Context, CustomComponentName("Position", "Velocity")]
 public struct IntVector2 {
   public int x;
   public int y;

@@ -66,12 +66,12 @@ public class GameController : MonoBehaviour {
 
     void Start() {
 
-        var pool = Pools.core;
+        var context = Contexts.core;
 
-        var max = pool.CreateEntity()
+        var max = context.CreateEntity()
                     .ApplyBlueprint(blueprints.Max);
 
-        var jack = pool.CreateEntity()
+        var jack = context.CreateEntity()
                     .ApplyBlueprint(blueprints.Jack);
 
 

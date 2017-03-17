@@ -7,15 +7,15 @@ The Code Generator is flexible and can be customized to fit your needs. See ["In
 You can easily implement your own generators by implementing one of the available `ICodeGenerator`
 
 - IComponentCodeGenerator
-- IPoolCodeGenerator
+- IContextCodeGenerator
 - IBlueprintsCodeGenerator
 
 ## ComponentsGenerator
 This Code Generator is smart and produces different output based on the content of the component. The Code Generator differentiates between four types:
 - standard component with public fields (e.g. PositionComponent)
-- single standard component that is meant to exist only once in the pool (e.g. UserComponent)
+- single standard component that is meant to exist only once in the context (e.g. UserComponent)
 - flag component without any fields (e.g. MovableComponent)
-- single flag component that is meant to exist only once in the pool (e.g. AnimatingComponent)
+- single flag component that is meant to exist only once in the context (e.g. AnimatingComponent)
 
 #### Standard component (e.g. PositionComponent)
 
@@ -51,15 +51,15 @@ public class UserComponent : IComponent {
 You get
 
 ```csharp
-// all from standard component plus methods for the pool
+// all from standard component plus methods for the context
 
-var e = pool.userEntity;
-var name = pool.user.name;
-var has = pool.hasUser;
+var e = context.userEntity;
+var name = context.user.name;
+var has = context.hasUser;
 
-pool.SetUser("John", 42);
-pool.ReplaceUser("Max", 24);
-pool.RemoveUser();
+context.SetUser("John", 42);
+context.ReplaceUser("Max", 24);
+context.RemoveUser();
 ```
 
 #### Flag component (e.g. MovableComponent)
@@ -91,19 +91,19 @@ public class AnimatingComponent : IComponent {}
 You get
 
 ```csharp
-// all from flag component plus methods for the pool
+// all from flag component plus methods for the context
 
-var e = pool.animatingEntity;
-var isAnimating = pool.isAnimating;
-pool.isAnimating = true;
-pool.isAnimating = false;
+var e = context.animatingEntity;
+var isAnimating = context.isAnimating;
+context.isAnimating = true;
+context.isAnimating = false;
 ```
 
 ## Fixing compilation errors
 The Code Generator is based on runtime reflection. The project has to compile before you can generate.
 This is not an issue when you creating new components, however when it comes to changing or deleting components, your code might stop compiling. Here is a list of recipes how you can avoid bigger hassle while changing and deleting components.
 
-#### Renaming component fields 
+#### Renaming component fields
 Use rename refactoring of your IDE and generate. Things should not break because fields only affect method parameter names in the generated methods.
 
 #### Renaming component
@@ -116,8 +116,8 @@ Add the new fields and generate. This will result in compile errors because some
 This will directly lead to compilation errors because at least the generated class is using them. In this case you can just comment out the implementation of the affected methods, e.g e.AddXyz() and e.ReplaceXyz(). After that, generate again.
 
 #### Deleting a component
-Delete the component and the generated class completely, then remove the component under componentTypes in ComponentIds (might have a prefix if you changed the pool name). After that, remove/change your usages of the component and generate again.     
+Delete the component and the generated class completely, then remove the component under componentTypes in ComponentIds (might have a prefix if you changed the context name). After that, remove/change your usages of the component and generate again.
 You may need to close unity and open again. Also make sure your code compiles when you remove the component, like remove all references to it as well.
 
-#### Renaming pool names
-Use rename refactoring of your IDE to rename the PoolAttribute class name first, then generate.
+#### Renaming context names
+Use rename refactoring of your IDE to rename the ContextAttribute class name first, then generate.

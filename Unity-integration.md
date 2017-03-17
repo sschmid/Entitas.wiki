@@ -4,30 +4,30 @@ Entitas.Unity.CodeGenerator extends Unity with a menu item that generates code w
 
 ![Entitas.Unity.CodeGenerator](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity-MenuItems.png)
 
-It also plugs into the Entitas preferences, where you can specify the path to the folder, where the generated files should be saved. You can specify multiple pools and the corresponding Pools and PoolAttributes will be generated for you.
+It also plugs into the Entitas preferences, where you can specify the path to the folder, where the generated files should be saved. You can specify multiple contexts and the corresponding Contexts and ContextAttributes will be generated for you.
 
 ![Entitas.Unity.CodeGenerator](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity.VisualDebugging-Preferences.png)
 
 # Entitas.Unity.VisualDebugging
-Visual Debugging enables you to actually see and inspect all of your entities in the Unity Editor. Use the generated `Pools.pool` or add `PoolObserver` to your pool. That's it!
+Visual Debugging enables you to actually see and inspect all of your entities in the Unity Editor. Use the generated `Contexts.context` or add `ContextObserver` to your context. That's it!
 
 ```csharp
-var pool = Pools.pool;
+var context = Contexts.context;
 ```
 
 ```csharp
-var pool = new Pool(ComponentIds.TotalComponents, 0, new PoolMetaData("Pool", ComponentIds.componentNames));
+var context = new Context(ComponentIds.TotalComponents, 0, new ContextInfo("Context", ComponentIds.componentNames));
 #if (!ENTITAS_DISABLE_VISUAL_DEBUGGING && UNITY_EDITOR)
-var poolObserver = new PoolObserver(pool, ComponentIds.componentTypes);
-Object.DontDestroyOnLoad(poolObserver.entitiesContainer);
+var contextObserver = new ContextObserver(context, ComponentIds.componentTypes);
+Object.DontDestroyOnLoad(contextObserver.entitiesContainer);
 #endif
 ```
 
-Once you use the `PoolObserver` the pool and their entities will automatically show up in the hierarchy.
+Once you use the `ContextObserver` the context and their entities will automatically show up in the hierarchy.
 
 ![Entitas.Unity.VisualDebugging-Preferences-Hierarchy](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity.VisualDebugging-Hierarchy.png)
 
-![Entitas.Unity.VisualDebugging-DebugPool](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity.VisualDebugging-PoolObserver.png)
+![Entitas.Unity.VisualDebugging-DebugContext](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity.VisualDebugging-PoolObserver.png)
 
 Although entities are no GameObjects and components are no MonoBehaviours you can inspect them as if they were. All components of the selected entity are listed and all their fields are exposed. You can manipulate or remove components at runtime and even destroy the entity. All the default Unity drawers are supported and you can easily create your own `ITypeDrawer` to draw custom objects. [Take a look at these implementations](https://github.com/sschmid/Entitas-CSharp/tree/master/Entitas.Unity/Assets/Entitas/Unity/VisualDebugging/Entity/Editor/TypeDrawer)
 
