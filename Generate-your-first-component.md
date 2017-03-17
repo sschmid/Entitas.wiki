@@ -55,6 +55,6 @@ public class GameController : Monobehaivour {
 }
 ```
 
-For Example Systems see [Systems] (https://github.com/sschmid/Entitas-CSharp/wiki/Systems).
+For Example Systems see [Systems](https://github.com/sschmid/Entitas-CSharp/wiki/Systems).
 
 For more code examples see [Code Generator](https://github.com/sschmid/Entitas-CSharp/wiki/Code-Generator)
