@@ -10,7 +10,7 @@ Create a new Unity Project. Download [**Entitas-Unity.zip**](https://github.com/
 
 # Step 2 - Generate Contexts
 
-Before you create any components or systems you must point Entitas to the folder you where you want your generated code to go. Open the menu Entitas->Preferences` and browse to the folder we just created for Generated code. 
+Before you create any components or systems you must point Entitas to the folder you where you want your generated code to go. Open the menu Entitas->Preferences and browse to the folder we just created for Generated code. 
 
 It's also time to define our contexts. In this example we will only use the Game context, but it is okay to keep thee default GameState and Input contexts as they are. Click Generate. You should now have some new folders and files in your generated folder and a message in the console letting you know what's been done. Now we have what we need to start writing components.
 
