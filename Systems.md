@@ -197,7 +197,7 @@ The advantage of this arrangement is that we could have multiple separate system
 
 This system also shows how you can use groups to easily find entities with specific components attached and keep track of them. Here we've added a constructor to set up the reference to the group of entities with `InputComponent` attached.
 
-```
+```csharp
 using Entitas;
 using UnityEngine;
 
