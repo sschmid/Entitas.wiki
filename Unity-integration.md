@@ -27,7 +27,7 @@ Once you use the `ContextObserver` the context and their entities will automatic
 
 ![Entitas.Unity.VisualDebugging-Preferences-Hierarchy](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity.VisualDebugging-Hierarchy.png)
 
-![Entitas.Unity.VisualDebugging-DebugContext](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity.VisualDebugging-PoolObserver.png)
+![Entitas.Unity.VisualDebugging-ContextObserver](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity.VisualDebugging-ContextObserver.png)
 
 Although entities are no GameObjects and components are no MonoBehaviours you can inspect them as if they were. All components of the selected entity are listed and all their fields are exposed. You can manipulate or remove components at runtime and even destroy the entity. All the default Unity drawers are supported and you can easily create your own `ITypeDrawer` to draw custom objects. [Take a look at these implementations](https://github.com/sschmid/Entitas-CSharp/tree/master/Entitas.Unity/Assets/Entitas/Unity/VisualDebugging/Entity/Editor/TypeDrawer)
 
