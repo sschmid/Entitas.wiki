@@ -4,6 +4,8 @@ This tutorial will teach how to create a simple "Hello World!" program in Unity 
 
 This will seem like an awful lot of work for such a simple program, but my intention is to show you the "Entitas Way". The benefit of doing things this way may not be obvious at first, but a little imagination should allow you to see how structuring your code like this can allow you to add and remove functionality from your game with relatively little pain. To this end I've included some bonus steps that extend the functionality slightly. You should be able to see how easy it is to plug them into our existing game once we've done the initial legwork to set up the project.
 
+The finished unity project can be downloaded from github [here](https://github.com/FNGgames/Entitas-Hello-World-Unity-Example)
+
 # Step 1 - Install Entitas
 
 Create a new Unity Project. Download [**Entitas-Unity.zip**](https://github.com/sschmid/Entitas-CSharp/blob/master/Build/deploy/Entitas-Unity.zip?raw=true). Unzip and move the folders "Entitas" and "Addons" to the assets folder of your unity project. Feel free to drop them in a sub folder to keep your project organised. Now create a folder for your game's source code (e.g. "Source"). Create a folder called "Generated" inside there.
