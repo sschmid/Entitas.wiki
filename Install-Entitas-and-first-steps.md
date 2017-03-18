@@ -42,4 +42,4 @@ Specify all the paths and set everything up to your liking. Use the generate but
 # Done. You're awesome! 🎉
 Add contexts, write some components and systems and make an awesome game. Feel free to share what you've created with Entitas in the [Community Section in the Wiki](https://github.com/sschmid/Entitas-CSharp/wiki/Games-and-Examples) and use [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas) in your Tweets so we can all enjoy playing your game or learn from it!
 
-https://github.com/sschmid/Entitas-CSharp/wiki/Games-and-Examples
+https://github.com/sschmid/Entitas-CSharp/wiki/Example-projects
