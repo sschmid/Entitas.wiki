@@ -6,7 +6,7 @@ Each [release](https://github.com/sschmid/Entitas-CSharp/releases) is published 
 
 # Please Note
 
-Some important terminology has changed in recent updates to Entitas. The most important change is that `Pool` has been renamed to `Context`
+Some important terminology has changed in recent updates to Entitas. The most important change is that `Pool` has been renamed to `Context`.
 
 # First steps
 
