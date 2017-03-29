@@ -1,4 +1,10 @@
 # Blueprints (Beta)
+
+## Beta Note
+Blueprints are currently in beta and not ready for production. They use binary serialization as a proof of concept. Migrating existing binary blueprints to a new version of Entitas can be difficult. Alternative data formats like Json are easier to migrate (see [#267](https://github.com/sschmid/Entitas-CSharp/issues/267)). Blueprints are currently not actively developed. Use at your own risk ;)
+
+---
+
 Blueprints for Entitas let you predefine entities similar to Unity's prefabs. You can add multiple components and set initial values.
 
 ![BlueprintInspector](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Blueprints/BlueprintInspector.png)
