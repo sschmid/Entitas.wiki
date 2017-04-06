@@ -17,6 +17,7 @@ There are two ways to use Entitas-lang; with Visual Studio Code, or with Eclipse
 1. Download Visual Studio Code (http://code.visualstudio.com/download).
 1. Download the Entitas Extension (http://bomzhi.de/entitas_lang/vscode/vscode-extension-self-contained-unspecified.vsix).
 1. Follow this step-by-step guide to install extensions in Visual Studio Code (http://code.visualstudio.com/Docs/extensions/install-extension).
+1. Make sure you have Java 1.8 Runtime installed on your machine. (execute `java -version` in console) If it is not installed please visit following website for more information about how to install it (https://www.java.com/en/download/help/download_options.xml)
 1. File > Open Folder... > Go to your Unity project folder > Select the Assets folder
 
 ## 2. Using Eclipse
