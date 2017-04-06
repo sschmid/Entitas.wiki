@@ -16,7 +16,7 @@ There are two ways to use Entitas-lang; with Visual Studio Code, or with Eclipse
 ## 1. Using Visual Studio Code
 1. Download Visual Studio Code (http://code.visualstudio.com/download).
 1. Download the Entitas Extension (http://bomzhi.de/entitas_lang/vscode/vscode-extension-self-contained-unspecified.vsix).
-1. Follow this step-by-step guide to install extensions in Visual Studio Code (http://code.visualstudio.com/Docs/extensions/install-extension).
+1. Open the command line in VS Code (Ctrl+Shift+P) and type in: "install from VSIX" then locate and choose the downloaded extension file.
 1. Make sure you have Java 1.8 Runtime installed on your machine. (execute `java -version` in console) If it is not installed please visit following website for more information about how to install it (https://www.java.com/en/download/help/download_options.xml)
 1. File > Open Folder... > Go to your Unity project folder > Select the Assets folder
 
@@ -206,7 +206,7 @@ When using Entitas with Unity, it is in general, a good practice to sync all ext
 
 Here i will show how to sync keyboard inputs to Entitas, so that it can be used fluently by the different systems in our game. The following code shows how to create the input system:
 
-    sys InputSystem
+    sys InputSystem (cleanup)
         access:
             _inputContext : Input
 
