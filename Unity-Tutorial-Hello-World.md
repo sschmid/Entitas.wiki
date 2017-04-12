@@ -9,7 +9,11 @@ The finished unity project can be downloaded from github [here](https://github.c
 
 # Step 1 - Install Entitas
 
-Create a new Unity Project. Download [**Entitas-Unity.zip**](https://github.com/sschmid/Entitas-CSharp/blob/master/Build/deploy/Entitas-Unity.zip?raw=true). Unzip and move the `Entitas` folder into your project's Assets folder. Feel free to drop them in a sub folder to keep your project organised. Now create a folder for your game's source code (e.g. "Source"). Create a folder called "Generated" inside there.
+1. Create a new Unity Project.
+2. Download [**Entitas-Unity.zip**](https://github.com/sschmid/Entitas-CSharp/blob/master/Build/deploy/Entitas-Unity.zip?raw=true). 
+3. Unzip and move the `Entitas` folder into your project's Assets folder. Feel free to drop them in a sub folder to keep your project organised. 
+4. Create a folder for your game's source code (e.g. "Source").
+5. Create a folder called "Generated" inside the folder you just created.
 
 # Step 2 - Generate Contexts
 
