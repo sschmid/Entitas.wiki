@@ -94,7 +94,7 @@ The Collector provides an easy way to react to changes in a group over time. Let
 
 ```csharp
 var group = gameContext.GetGroup(GameMatcher.Position);
-var collector = group.CreateCollector(GroupEventType.OnEntityAdded);
+var collector = group.CreateCollector(GroupEvent.Added);
 ```
 
 Later
