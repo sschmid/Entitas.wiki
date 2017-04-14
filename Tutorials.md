@@ -19,6 +19,9 @@ This tutorial will teach how to create a simple "Hello World!" program in the Un
 ## [Generate your first component](https://github.com/sschmid/Entitas-CSharp/wiki/Generate-your-first-component)
 This simple tutorial shows you how to create a simple component, entity, system and game controller using the Entitas code generator in Unity.
 
+## [Communication between contexts](https://github.com/sschmid/Entitas-CSharp/wiki/Inter-context-communication-in-Entitas-0.39.0)
+An in depth example of how to create entities in one context that can then trigger behaviours in other contexts. Useful for input systems and networking where inputs are propagated across different players.
+
 # Other Tutorials
 
 ## [Entitas-lang tutorial](https://github.com/sschmid/Entitas-CSharp/wiki/Tutorial-%E2%80%90-Entitas%E2%80%90lang)
