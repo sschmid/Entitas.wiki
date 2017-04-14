@@ -1,17 +1,25 @@
-# Overview
-Here are some example projects to help you get started with Entitas and learn the basics.
+# Unity examples
+Here are some example projects built with Entitas and the Unity game engine to help you get started and learn the basics.
 
-- Introduction - Example Project
-- Beginner - Match-one
-- Intermediate - Entitas-Shmup
+## [» Basic Example](https://github.com/sschmid/Entitas-CSharp-Example)
+Basic introduction example project that illustrates how systems, groups, collectors and entities all play together seamlessly.
+<img src="https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/ExampleProject.png" alt="Entitas-Example-Project" height="240">
+
+## [» Match One](https://github.com/sschmid/Match-One)
+Simple CandyCrush-like Matching game example, except it's Match One. For an in-depth walk-through of the project watch the [Unite Europe 2015 talk](https://www.youtube.com/watch?v=1wvMXur19M4) this project was built for, but please be aware that recent versions of Entitas have changed the concept of `Pool` to `Context`. So all references in the video to "pool/s" now actually refer to the "context/s" in the example. 
+
+**Demonstrates**
+- systems list in GameController
+- how you can use reactive system to only process changed entities
+- the usage of EntityIndex for super fast entity access
+- how you can use multiple contexts to reduce the memory footprint of each entity (Input, Core, Score)
+<img src="https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Match-One.png" alt="Entitas-Match-One" height="240">
 
 
-# Entitas-Shmup
-A basic Shoot 'Em Up done with Entitas.
+## [» Shmup](https://github.com/sschmid/Entitas-Shmup)
+A basic Shoot 'Em Up done with Entitas. Watch the [Unite Europe 2016 talk](https://www.youtube.com/watch?v=lNTaC-JWmdI) for this project to get an in-depth walk-through.
 
-[Watch the talk from Unite Europe 2016](https://www.youtube.com/watch?v=lNTaC-JWmdI) to get an in-depth tutorial.
-
-Entitas-Shmup shows
+**Demonstrates**
 - systems list in GameController
 - how you can use reactive system to only process changed entities
 - the usage of EntityIndex for super fast entity access
@@ -19,31 +27,19 @@ Entitas-Shmup shows
 - how you can use external logic like Unity Physics and Input
 - how you can do GameObject object pooling
 - that Entitas is perfect for TDD (Test Driven Development)
-
-https://github.com/sschmid/Entitas-Shmup
-
 <img src="https://github.com/sschmid/Entitas-CSharp/raw/develop/Readme/Images/Entitas-Shmup.png" alt="Entitas-Shmup" height="480">
 
+## [» Tanks!](https://github.com/cloudjubei/EntitasTanks)
+Entitas port of the Official Unity Tanks! Tutorial project.
 
-# Match One
-A very simple CandyCrush-like Match 3 example, except it's Match One.
+<img src="https://unity3d.com/sites/default/files/projectbanner.jpg" alt="Entitas-Shmup" height="240">
 
-[Watch the talk from Unite Europe 2015](https://www.youtube.com/watch?v=1wvMXur19M4) to get an in-depth tutorial.
+## [Pong](https://github.com/RivelloMultimediaConsulting/EntitasPong)
+Pong clone using Entitas.
 
-Match One shows
-- systems list in GameController
-- how you can use reactive system to only process changed entities
-- the usage of EntityIndex for super fast entity access
-- how you can use multiple contexts to reduce the memory footprint of each entity (Input, Core, Score)
+<img src="https://raw.githubusercontent.com/RivelloMultimediaConsulting/EntitasPong/master/entitas_pong_screenshot.png" alt="Entitas-Shmup" height="240">
 
-https://github.com/sschmid/Match-One
+## [» Asteroids](https://github.com/mikecann/Entitasteroids)
+Asteroids clone using Entitas.
 
-<img src="https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Match-One.png" alt="Entitas-Match-One" height="240">
-
-
-# Example Project
-A simple project that illustrates how systems, groups, collectors and entities all play together seamlessly
-
-https://github.com/sschmid/Entitas-CSharp-Example
-
-<img src="https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/ExampleProject.png" alt="Entitas-Example-Project" height="240">
+<img src="https://camo.githubusercontent.com/13ee108b44b988975f2758f28835f0aecea0aa20/687474703a2f2f7777772e6d696b6563616e6e2e636f2e756b2f77702d636f6e74656e742f75706c6f6164732f323031352f31312f323031352d31312d30395f30392d32322d35362e676966" alt="Entitas-Shmup" height="240">  
