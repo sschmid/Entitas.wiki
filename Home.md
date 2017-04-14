@@ -13,6 +13,6 @@
 
 ### Other
 - [[Made with Entitas|Made-with-Entitas]]
-- [Development Roadmap](https://github.com/sschmid/Entitas-CSharp/wiki/Roadmap)
+- [[Development Roadmap|Roadmap]]
 - [[Tools and extensions|Tools-and-Extensions]]
 - [[Blueprints (Beta)|Blueprints-(Beta)]]
