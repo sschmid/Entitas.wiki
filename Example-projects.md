@@ -3,6 +3,7 @@ Here are some example projects built with Entitas and the Unity game engine to h
 
 ## [» Basic Example](https://github.com/sschmid/Entitas-CSharp-Example)
 Basic introduction example project that illustrates how systems, groups, collectors and entities all play together seamlessly.
+
 <img src="https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/ExampleProject.png" alt="Entitas-Example-Project" height="240">
 
 ## [» Match One](https://github.com/sschmid/Match-One)
