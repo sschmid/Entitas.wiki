@@ -9,22 +9,22 @@ Another advantage is that, it allows you to generate new files even though you g
 Once you get used to the syntax of Entitas-lang, it becomes very easy to create new components and systems and thereby add new features to your games.
 
 # Step 1 - Install Entitas-lang
-Before installing Entitas-lang you need to have Entitas installed. Follow this tutorial to do that: https://github.com/sschmid/Entitas-CSharp/wiki/Install-Entitas-and-first-steps
+Before installing Entitas-lang you need to have Entitas installed. Follow the [[Quick Start|Quick-Start]] guide to learn how to download and install Entitas if you haven't already.
 
 There are two ways to use Entitas-lang; with Visual Studio Code, or with Eclipse. Note that the Visual Studio Code has a few limitations (such as not supporting more than one .entitas file). However, it does support autocompletion, which can help a lot when starting out learning Entitas-lang. In this tutorial i will be using Visual Studio Code.
 
 ## 1. Using Visual Studio Code
-1. Download Visual Studio Code (http://code.visualstudio.com/download).
-1. Download the Entitas Extension (http://bomzhi.de/entitas_lang/vscode/vscode-extension-self-contained-unspecified.vsix).
+1. Download [**Visual Studio Code**](http://code.visualstudio.com/download).
+1. Download the [**Entitas Extension**](http://bomzhi.de/entitas_lang/vscode/vscode-extension-self-contained-unspecified.vsix).
 1. Open the command line in VS Code (Ctrl+Shift+P) and enter the following command: "install from VSIX" Then locate and select the downloaded extension file.
-1. Make sure you have Java 1.8 Runtime installed on your machine. (execute `java -version` in console) If it is not installed please visit following website for more information about how to install it (https://www.java.com/en/download/help/download_options.xml)
+1. Make sure you have Java 1.8 Runtime installed on your machine. (execute `java -version` in console) If it is not installed please visit the [Java website](https://www.java.com/en/download/help/download_options.xml) for more information on how to install it
 1. File > Open Folder... > Go to your Unity project folder > Select the Assets folder
 
 ## 2. Using Eclipse
-1. Download the latest Eclipse (http://www.eclipse.org/downloads/).
-1. Download Xtext (https://www.eclipse.org/Xtext/).
+1. Download the latest version of [**Eclipse**](http://www.eclipse.org/downloads/).
+1. Download [**Xtext**](https://www.eclipse.org/Xtext/).
 
-Install the eclipse plugin from the update site: http://bomzhi.de/entitas_lang/site.xml by following this step-by-step guide:
+Install the eclipse plugin from the update site by following this step-by-step guide:
 
 1. Open Eclipse > Go to Help > Install New Software...
 1. Paste "http://bomzhi.de/entitas_lang/site.xml" into "Work with" (top input bar).
@@ -33,7 +33,7 @@ Install the eclipse plugin from the update site: http://bomzhi.de/entitas_lang/s
 1. File > Open Projects from file system > Click on Directory > Select your Unity projects Assets folder
 1. If eclipse prompts you with a dialog about converting the project to an Xtext project; click yes.
 
-Alternatively you can download the plugin (http://bomzhi.de/entitas_lang/plugins.zip) as a zip if you want to add it to eclipse manually.
+Alternatively you can download the plugin as a [zip file](http://bomzhi.de/entitas_lang/plugins.zip) if you want to add it to eclipse manually.
 
 ## Project structure
 After you have installed Entitas your project structure should look like this:
@@ -388,8 +388,8 @@ Every time you press the space bar, it will deal 2 damage to the enemies:
 # The End - Where to go from here
 That is it! This is how you use Entitas-lang to your advantage when using Entitas. As i have shown, it allows you to quickly create new components and systems for your games.
 
-A lot has been done in this small example, but the game still need all the visuals! Try to look in the Match-One example (https://github.com/sschmid/Match-One) and see if you can add game objects in Unity that represent the enemies and players in the game. 
+A lot has been done in this small example, but the game still need all the visuals! Try to look in the [Match-One example](https://github.com/sschmid/Match-One) and see if you can add game objects in Unity that represent the enemies and players in the game. 
 
-I have showed you some features of Entitas-lang. If you want to see a full game - here is the .entitas file for the Match-One example project (converted by https://github.com/mzaks): https://gist.github.com/mzaks/96281190266065bed4d707af7235bbf1
+I have showed you some features of Entitas-lang. If you want to see a full game you can find the .entitas file for the Match-One example project [here](https://gist.github.com/mzaks/96281190266065bed4d707af7235bbf1) (converted by [mazrks](https://github.com/mzaks))
 
-If you know how to read language grammars you might be interested in reading the grammar, which can be found here: http://bomzhi.de/entitas_lang/Entitas-LangSyntaxGraph.png
+If you know how to read language grammars you might be interested in reading the grammar, which can be found [here]( http://bomzhi.de/entitas_lang/Entitas-LangSyntaxGraph.png)
