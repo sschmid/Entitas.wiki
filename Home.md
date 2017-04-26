@@ -1,5 +1,6 @@
 # Upgrade Notice
-### Regarding terminology: `Context` was previously `Pool`
+### Regarding terminology
+#### `Context` was previously `Pool`
 * Since Entitas [v0.36.0](https://github.com/sschmid/Entitas-CSharp/releases/tag/0.36.0) `Pool` has been renamed to `Context`
 * All references to `Pool/Pools` in older documentation or tutorials should be interpreted as `Context/Contexts`. 
 * See the [Upgrade Guide](https://github.com/sschmid/Entitas-CSharp/blob/master/EntitasUpgradeGuide.md) for more information on how to upgrade older projects.
