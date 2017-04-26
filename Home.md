@@ -1,6 +1,6 @@
 # [_Help!_ I have a question (Gitter)](https://gitter.im/sschmid/Entitas-CSharp)
 
-Alternatively, you may use the [Issue Tracker](https://github.com/sschmid/Entitas-CSharp/issues)
+Alternatively, you may use the [Issue Tracker](https://github.com/sschmid/Entitas-CSharp/issues).
 
 # Upgrade Notice
 
