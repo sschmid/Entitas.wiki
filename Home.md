@@ -1,6 +1,9 @@
+# [_Help!_ I have a question (Gitter)](https://gitter.im/sschmid/Entitas-CSharp)
+
 # Upgrade Notice
-### Regarding terminology
-#### `Context` was previously `Pool`
+
+## Regarding terminology `Context` was previously `Pool`
+
 * Since Entitas [v0.36.0](https://github.com/sschmid/Entitas-CSharp/releases/tag/0.36.0) `Pool` has been renamed to `Context`
 * All references to `Pool/Pools` in older documentation or tutorials should be interpreted as `Context/Contexts`. 
 * See the [Upgrade Guide](https://github.com/sschmid/Entitas-CSharp/blob/master/EntitasUpgradeGuide.md) for more information on how to upgrade older projects.
@@ -8,6 +11,7 @@
 # Installation
 
 ## 1. Download Entitas 
+
 * Each [release](https://github.com/sschmid/Entitas-CSharp/releases) is published with zip files which contain all source files you need
     * For C# projects use [**Entitas-CSharp.zip**](https://github.com/sschmid/Entitas-CSharp/blob/master/Build/deploy/Entitas-CSharp.zip?raw=true)
     * For Unity projects use [**Entitas-Unity.zip**](https://github.com/sschmid/Entitas-CSharp/blob/master/Build/deploy/Entitas-Unity.zip?raw=true)
@@ -15,6 +19,7 @@
 ## 2. Setup
 
 ### Setup for Unity3D
+
 1. Copy the contents of the **Entitas-Unity.zip** into the Assets folder of your Unity project. 
     * It's best to place this in a sub-folder like `Assets/Libraries/Entitas` for organization, but you can place it anywhere in the project.
 2. Open the Entitas Preferences from the Menu Bar -> Entitas -> Preferences
