@@ -1,16 +1,3 @@
-# Talks
-
-## [Entity system architecture with Unity](https://www.youtube.com/watch?v=1wvMXur19M4)
-In this Unite Europe 2015 talk [Maxim Zaks](https://github.com/mzaks) & [Simon Schmid](https://github.com/sschmid) from Wooga introduce _data driven_ entity-component-system architecture in the Unity game engine using the Entitas framework.
-
-## [ECS architecture with Unity by example](https://www.youtube.com/watch?v=lNTaC-JWmdI)
-In this Unite Europe 2016 talk [Simon Schmid](https://github.com/sschmid) and [Maxim Zaks](https://github.com/mzaks) from Wooga explain how to make Entitas work nicely with existing Unity systems such as user input, physics, UI and more.
-
-## [ECS In Unity](https://youtu.be/jQEXETwgPDs)
-At the Chicago Game Developer Meetup (2016) James McMahon from Lucid Dream Party gives an introduction to Entity Component System architecture in Unity using the Entitas framework.
-
-## [Games Gathering 2016 (Russian language)](https://www.youtube.com/watch?v=ZolWADNbBNI)
-
 # Unity Tutorials
 
 ## ["Hello, World!" in Unity tutorial](https://github.com/sschmid/Entitas-CSharp/wiki/Unity-Tutorial-Hello-World)
@@ -26,3 +13,16 @@ An in depth example of how to create entities in one context that can then trigg
 
 ## [Entitas-lang tutorial](https://github.com/sschmid/Entitas-CSharp/wiki/Tutorial-%E2%80%90-Entitas%E2%80%90lang)
 This tutorial provides a brief introduction to using Entitas-lang with Entitas. In it you will learn how to install Entatas-lang and all required dependencies, then create a simple combat system with Entitas-lang where a player can attack enemies in the game by pressing the space bar.
+
+# Talks
+
+## [Entity system architecture with Unity](https://www.youtube.com/watch?v=1wvMXur19M4)
+In this Unite Europe 2015 talk [Maxim Zaks](https://github.com/mzaks) & [Simon Schmid](https://github.com/sschmid) from Wooga introduce _data driven_ entity-component-system architecture in the Unity game engine using the Entitas framework.
+
+## [ECS architecture with Unity by example](https://www.youtube.com/watch?v=lNTaC-JWmdI)
+In this Unite Europe 2016 talk [Simon Schmid](https://github.com/sschmid) and [Maxim Zaks](https://github.com/mzaks) from Wooga explain how to make Entitas work nicely with existing Unity systems such as user input, physics, UI and more.
+
+## [ECS In Unity](https://youtu.be/jQEXETwgPDs)
+At the Chicago Game Developer Meetup (2016) James McMahon from Lucid Dream Party gives an introduction to Entity Component System architecture in Unity using the Entitas framework.
+
+## [Games Gathering 2016 (Russian language)](https://www.youtube.com/watch?v=ZolWADNbBNI)
