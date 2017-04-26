@@ -1,6 +1,5 @@
 ### Getting Started
 - [[Overview|Overview]]
-- [[Quick Start|Quick-Start]]
 - [[Tutorials|Tutorials]]
 - [[Example Projects|Example-projects]]
 
