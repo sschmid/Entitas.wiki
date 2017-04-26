@@ -16,7 +16,7 @@
 
 ### Setup for Unity3D
 1. Copy the contents of the **Entitas-Unity.zip** into the Assets folder of your Unity project. 
-        * It's best to place this in a sub-folder like `Assets/Libraries/Entitas` for organization, but you can place it anywhere in the project.
+    * It's best to place this in a sub-folder like `Assets/Libraries/Entitas` for organization, but you can place it anywhere in the project.
 2. Open the Entitas Preferences from the Menu Bar -> Entitas -> Preferences
 3. Specify all the paths and set everything up to your liking
 4. Use the generate button or the menu item
