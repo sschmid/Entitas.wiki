@@ -1,6 +1,6 @@
 # Quick Start
 
-# Download Entitas
+## Download Entitas
 Each [release](https://github.com/sschmid/Entitas-CSharp/releases) is published with zip files which contain all source files you need:
 
 - For C# projects use [**Entitas-CSharp.zip**](https://github.com/sschmid/Entitas-CSharp/blob/master/Build/deploy/Entitas-CSharp.zip?raw=true)
@@ -10,7 +10,7 @@ Each [release](https://github.com/sschmid/Entitas-CSharp/releases) is published 
 **UPGRADE NOTICE:** Some important terminology has changed in recent updates to Entitas. The most significant change is that `Pool` has been renamed to `Context`. This means all references to the `Pool/Pools` in older documentation or tutorials is now referring to the `Context/Contexts` in Entitas [v0.36.0](https://github.com/sschmid/Entitas-CSharp/releases/tag/0.36.0) and newer. Please read the [Upgrade Guide](https://github.com/sschmid/Entitas-CSharp/blob/master/EntitasUpgradeGuide.md) for more information on how to upgrade older projects.
 ***
 
-# Setup Your Project
+## Setup Your Project
 
 ### C# Project
 The easiest way to get started with a new C# project is to download the working sample project [EntitasPure](https://github.com/sschmid/EntitasPure). It's a simple project with the code generator already set up.
@@ -39,7 +39,7 @@ Specify all the paths and set everything up to your liking. Use the generate but
 
 ![Menu Generate](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity-MenuItems.png)
 
-# Done. You're awesome! 🎉
+## Done. You're awesome! 🎉
 Add contexts, write some components and systems and make an awesome game. Feel free to share what you've created with Entitas in the [Community Section in the Wiki](https://github.com/sschmid/Entitas-CSharp/wiki/Games-and-Examples) and use [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas) in your Tweets so we can all enjoy playing your game or learn from it!
 
 https://github.com/sschmid/Entitas-CSharp/wiki/Example-projects
