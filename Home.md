@@ -10,6 +10,7 @@
 - [[Attributes|Attributes]]
 - [[Code Generator|Code-Generator]]
 - [[Unity integration|Unity-integration]]
+- [[FAQ|FAQ]]
 
 ### Other
 - [[Made with Entitas|Made-with-Entitas]]
