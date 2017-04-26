@@ -1,5 +1,5 @@
 ### Getting Started
-- [[Overview|Overview]]
+- [[Introduction to Entitas|Introduction to Entitas]]
 - [[Tutorials|Tutorials]]
 - [[Example Projects|Example-projects]]
 
