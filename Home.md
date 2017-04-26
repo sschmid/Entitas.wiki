@@ -1,7 +1,10 @@
-# UPGRADE NOTICE
-Some important terminology has changed in recent updates to Entitas. The most significant change is that `Pool` has been renamed to `Context`. This means all references to the `Pool/Pools` in older documentation or tutorials is now referring to the `Context/Contexts` in Entitas [v0.36.0](https://github.com/sschmid/Entitas-CSharp/releases/tag/0.36.0) and newer. Please read the [Upgrade Guide](https://github.com/sschmid/Entitas-CSharp/blob/master/EntitasUpgradeGuide.md) for more information on how to upgrade older projects.
+# Upgrade Notice
+### Regarding terminology: `Context` was previously `Pool`
+* Since Entitas [v0.36.0](https://github.com/sschmid/Entitas-CSharp/releases/tag/0.36.0) `Pool` has been renamed to `Context`
+* All references to `Pool/Pools` in older documentation or tutorials should be interpreted as `Context/Contexts`. 
+* See the [Upgrade Guide](https://github.com/sschmid/Entitas-CSharp/blob/master/EntitasUpgradeGuide.md) for more information on how to upgrade older projects.
 
-# Installation (Quick-start)
+# Installation
 
 ## 1. Download Entitas 
 * Each [release](https://github.com/sschmid/Entitas-CSharp/releases) is published with zip files which contain all source files you need
