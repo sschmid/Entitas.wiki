@@ -1,9 +1,13 @@
-# Getting Started
+# Table of Contents
+
+## Getting Started
+
 - [[Introduction to Entitas|Introduction to Entitas]]
 - [[Tutorials|Tutorials]]
 - [[Example Projects|Example-projects]]
 
-### Manual
+## Manual
+
 - [[The Basics|The-Basics]]
 - [[Systems|Systems]]
 - [[Attributes|Attributes]]
@@ -11,7 +15,8 @@
 - [[Unity integration|Unity-integration]]
 - [[FAQ|FAQ]]
 
-### Other
+## Other
+
 - [[Made with Entitas|Made-with-Entitas]]
 - [[Development Roadmap|Roadmap]]
 - [[Tools and extensions|Tools-and-Extensions]]
