@@ -1,15 +1,3 @@
-# [_Help!_ I have a question (Gitter)](https://gitter.im/sschmid/Entitas-CSharp)
-
-Alternatively, you may use the [Issue Tracker](https://github.com/sschmid/Entitas-CSharp/issues).
-
-# Upgrade Notice
-
-## Regarding terminology `Context` was previously `Pool`
-
-* Since Entitas [v0.36.0](https://github.com/sschmid/Entitas-CSharp/releases/tag/0.36.0) `Pool` has been renamed to `Context`
-* All references to `Pool/Pools` in older documentation or tutorials should be interpreted as `Context/Contexts`. 
-* See the [Upgrade Guide](https://github.com/sschmid/Entitas-CSharp/blob/master/EntitasUpgradeGuide.md) for more information on how to upgrade older projects.
-
 # Installation
 
 ## 1. Download Entitas 
@@ -50,5 +38,3 @@ Example:
 
 ## Done. You're awesome! 🎉
 Add contexts, write some components and systems and make an awesome game. Feel free to share what you've created with Entitas in the [Community Section in the Wiki](https://github.com/sschmid/Entitas-CSharp/wiki/Games-and-Examples) and use [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas) in your Tweets so we can all enjoy playing your game or learn from it!
-
-https://github.com/sschmid/Entitas-CSharp/wiki/Example-projects
