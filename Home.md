@@ -8,18 +8,7 @@
 
 ## 2. Setup
 
-### Setup for Unity3D
-
-1. Copy the contents of the **Entitas-Unity.zip** into the Assets folder of your Unity project. 
-    * It's best to place this in a sub-folder like `Assets/Libraries/Entitas` for organization, but you can place it anywhere in the project.
-2. Open the Entitas Preferences from the Menu Bar -> Entitas -> Preferences
-3. Specify all the paths and set everything up to your liking
-4. Use the generate button or the menu item
-
-<img src="https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity.VisualDebugging-Preferences.png" height="400">
-<img src="https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity-MenuItems.png" width="400">
-
-### Setup for a C# project
+### Setup For C#
 * **Option A:** Use the [EntitasPure](https://github.com/sschmid/EntitasPure) sample project 
 * **Option B:**
     1. Add the contents of Entitas-CSharp.zip to your project
@@ -35,6 +24,17 @@ Example:
   <Compile Include="Generated\**\*.cs" />
 </ItemGroup>
 ```
+
+### Setup For Unity Engine
+
+1. Copy the contents of the **Entitas-Unity.zip** into the `Assets` folder of your Unity project. 
+    * It's recommended to place Entitas in a sub-folder for organization (e.g `Assets/Libraries/Entitas`), but you can place it anywhere you like as long as it resides inside the `Assets` folder.
+2. Open the Entitas Preferences from the Menu Bar -> Entitas -> Preferences
+3. Specify all the paths and set everything up to your liking
+4. Use the generate button or the menu item
+
+<img src="https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity.VisualDebugging-Preferences.png" height="400">
+<img src="https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity-MenuItems.png" width="400">
 
 ## Done. You're awesome! 🎉
 Add contexts, write some components and systems and make an awesome game. Feel free to share what you've created with Entitas in the [Community Section in the Wiki](https://github.com/sschmid/Entitas-CSharp/wiki/Games-and-Examples) and use [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas) in your Tweets so we can all enjoy playing your game or learn from it!
