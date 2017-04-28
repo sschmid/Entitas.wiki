@@ -1,7 +1,7 @@
 # Entitas Code Generator
 The Code Generator generates classes and methods for you, so you can focus on getting the job done. It radically reduces the amount of code you have to write and improves readability by a huge magnitude. It makes your code less error-prone while ensuring best performance. I strongly recommend using it!
 
-The Code Generator is flexible and can be customized to fit your needs. See ["Install Entitas and first steps"](https://github.com/sschmid/Entitas-CSharp/wiki/Install-Entitas-and-first-steps) to learn how to use the code generator in a pure C# or Unity project.
+The Code Generator is flexible and can be customized to fit your needs. See the [[installation guide|Home]] to learn how to use the code generator in a pure C# or Unity project.
 
 
 ## Customizing and extending the Code Generator
