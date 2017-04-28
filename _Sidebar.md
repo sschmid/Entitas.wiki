@@ -5,6 +5,7 @@
 
 - [[Introduction to Entitas|Introduction to Entitas]]
 - [[Tutorials|Tutorials]]
+- [[Video Tutorials|Video-Tutorials]]
 - [[Example Projects|Example-projects]]
 
 ## Manual
