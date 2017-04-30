@@ -19,7 +19,7 @@
 
 ## Other
 
-- [[Made with Entitas|Made-with-Entitas]]
+- [[#madeWithEntitas|#madeWithEntitas]]
 - [[Development Roadmap|Roadmap]]
 - [[Tools and extensions|Tools-and-Extensions]]
 - [[Blueprints (Beta)|Blueprints-(Beta)]]
