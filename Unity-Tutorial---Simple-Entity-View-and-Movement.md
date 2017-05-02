@@ -541,7 +541,7 @@ public class InputSystems : Feature
 
 ## Step 7 - Game Controller
 
-Now we need to create thee game controller to initialise and activate the game. The concept of the GameController should be familiar to you by now, but if not please re-visit [Hello World]9https://github.com/sschmid/Entitas-CSharp/wiki/Unity-Tutorial-Hello-World) to get a description. Once this script has been saved, create an empty game object in your unity heirarchy and attach this script to it. 
+Now we need to create thee game controller to initialise and activate the game. The concept of the GameController should be familiar to you by now, but if not please re-visit [Hello World](https://github.com/sschmid/Entitas-CSharp/wiki/Unity-Tutorial-Hello-World) to get a description. Once this script has been saved, create an empty game object in your unity heirarchy and attach this script to it. 
 
 You may need to adjust your sprite import settings, and camera settings to get the sprites to look the way you want them to look on screen. The finished example project sets the camera's orthographic size to 10 and the background to solid grey. Your sprite should also face vertically up so as to make sure the direction is properly rendered.
 
