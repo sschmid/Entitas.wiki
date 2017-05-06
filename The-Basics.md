@@ -44,9 +44,10 @@ GameMatcher
 
 # Systems
 
-There are 3 different types of Systems:
+There are 4 different types of Systems:
 - **IInitializeSystem:** Executes once (`system.Initialize()`)
 - **IExecuteSystem:** Executes every frame (`system.Execute()`)
+- **ICleanupSystem:** Executes every frame after the other systems are finished (system.Cleanup())
 - **ReactiveSystem:** Executes when the observed group changed (`system.Execute(Entity[])`)
 
 ```csharp
