@@ -96,8 +96,8 @@ public class MyReactiveSystem : ReactiveSystem<MyContextEntity> {
 
         // or any combination of all the above
         // return context.CreateCollector(LevelMatcher.AnyOf(MyContextMatcher.Component1, MyContextMatcher.Component2),
-                                          LevelMatcher.Component3.Removed(),
-                                          LevelMatcher.AllOf(MyContextMatcher.C4, MyContextMatcher.C5).Added());
+        //                                LevelMatcher.Component3.Removed(),
+        //                                LevelMatcher.AllOf(MyContextMatcher.C4, MyContextMatcher.C5).Added());
     }
 
     protected override bool Filter(MyContextEntity entity) {
