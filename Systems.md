@@ -61,7 +61,7 @@ public class MyCleanupSystem : ICleanupSystem {
 ```   
 
 # ReactiveSystem
-Entitas also provides a special system called `ReactiveSystem`, which is using an Group Observer under the hood. It holds changed entities of interest at your fingertips. Imagine you have 100 fighting units on the battlefield but only 10 of them changed their position. Instead of using a normal IExecuteSystem and updating all 100 views depending on the position you can use a IReactiveSystem which will only update the views of the 10 changed units. So efficient :).
+Entitas also provides a special system called `ReactiveSystem`, which is using a Group Observer under the hood. It holds changed entities of interest at your fingertips. Imagine you have 100 fighting units on the battlefield but only 10 of them changed their position. Instead of using a normal IExecuteSystem and updating all 100 views depending on the position you can use a IReactiveSystem which will only update the views of the 10 changed units. So efficient :).
 
 Unlike the other systems, ReactiveSystems inherit from a base class `ReactiveSystem<TEntity>` instead of implementing an interface. Entitas generates an entity Type for each context in your game. If your contexts are `Game`, `GameState` and `Input`, Entitas generates three types: `GameEntity`, `GameStateEntity` and `InputEntity`. Reactive systems require that you provide the specific context and associated entity type to which they react. 
 
@@ -141,7 +141,7 @@ public class ViewSystem : MultiReactiveSystem<PositionViewEntity, Contexts> {
 
     protected override void Execute(List<PositionViewEntity> entities) {
         foreach(var e in entities) {
-            e.View.gameObject.position = e.Position.value;
+            e.View.transform.position = e.Position.value;
         }
     }
 }
