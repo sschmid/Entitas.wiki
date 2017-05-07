@@ -84,7 +84,7 @@ public class MyReactiveSystem : ReactiveSystem<MyContextEntity> {
         // return context.CreateCollector(MyContextMatcher.MyComponent);
 
         // you can also specify which type of event you need to react to
-        // return context.CreateCollector(MyContextMatcher.MyComponent.Added());
+        // return context.CreateCollector(MyContextMatcher.MyComponent.Added()); // the default
         // return context.CreateCollector(MyContextMatcher.MyComponent.Removed());
         // return context.CreateCollector(MyContextMatcher.MyComponent.AddedOrRemoved());
 
