@@ -115,10 +115,10 @@ public class MyReactiveSystem : ReactiveSystem<MyContextEntity> {
 To react to changes of entities from multiple contexts you will need to use multi-reactive system. First you need to declare and interface that will combine entities from multiple contexts that have the same components, and you need to implement that interface for the entity classes via partial classes.
 
 ```csharp
-public interface PositionViewEntity : IEntity, IPosition, IView{ }
+public interface PositionViewEntity : IEntity, IPosition, IView {}
 
-public partial class EnemyEntity : PositionEntity {}
-public partial class ProjectileEntity : PositionEntity {}
+public partial class EnemyEntity : PositionViewEntity {}
+public partial class ProjectileEntity : PositionViewEntity {}
 ```
 
 Then create a system inherited from MultiReactiveSystem and pass the new interface.
@@ -126,7 +126,7 @@ Then create a system inherited from MultiReactiveSystem and pass the new interfa
 ```csharp
 public class ViewSystem : MultiReactiveSystem<PositionViewEntity, Contexts> {
 
-    public ViewSystem(Contexts contexts) : base(contexts) { }
+    public ViewSystem(Contexts contexts) : base(contexts) {}
 
     protected override ICollector[] GetTrigger(Contexts contexts) {
         return new ICollector[] {
