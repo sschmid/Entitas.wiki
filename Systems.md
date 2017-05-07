@@ -124,7 +124,7 @@ public partial class ProjectileEntity : PositionEntity {}
 Then create a system inherited from MultiReactiveSystem and pass the new interface.
 
 ```csharp
-public class ApplyVelocitySystem : MultiReactiveSystem<PositionEntity , Contexts> {
+public class ApplyVelocitySystem : MultiReactiveSystem<PositionEntity, Contexts> {
 
     public ApplyVelocitySystem(Contexts contexts) : base(contexts) { }
 
@@ -139,7 +139,7 @@ public class ApplyVelocitySystem : MultiReactiveSystem<PositionEntity , Contexts
         return entity.hasPosition && entity.hasVelocity;
     }
 
-    protected override void Execute(List<PositionEntity > entities) {
+    protected override void Execute(List<PositionEntity> entities) {
         foreach(var e in entities) {
             e.ReplacePosition(e.Velocity.value);
         }
