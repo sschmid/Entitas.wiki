@@ -449,6 +449,7 @@ using UnityEngine;
 
 public class CreateMoverSystem : ReactiveSystem<InputEntity>
 {
+    readonly GameContext _gameContext;
     public CreateMoverSystem(Contexts contexts) : base(contexts.input)
     {
         _gameContext = contexts.game;
