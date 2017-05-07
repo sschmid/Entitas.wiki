@@ -79,7 +79,7 @@ public class MyReactiveSystem : ReactiveSystem<MyContextEntity> {
         // pass the context of interest to the base constructor
     }
 
-    protected override Collector<MyContextEntity> GetTrigger(IContext<MyContextEntity> context) {
+    protected override ICollector<MyContextEntity> GetTrigger(IContext<MyContextEntity> context) {
         // specify which component you are reacting to
         // return context.CreateCollector(MyContextMatcher.MyComponent);
 
