@@ -80,7 +80,24 @@ public class MyReactiveSystem : ReactiveSystem<MyContextEntity> {
     }
 
     protected override Collector<MyContextEntity> GetTrigger(IContext<MyContextEntity> context) {
-        // define which group we are reacting to
+        // specify which component you are reacting to
+        // return context.CreateCollector(MyContextMatcher.MyComponent);
+
+        // you can also specify which type of event you need to react to
+        // return context.CreateCollector(MyContextMatcher.MyComponent.Added());
+        // return context.CreateCollector(MyContextMatcher.MyComponent.Removed());
+        // return context.CreateCollector(MyContextMatcher.MyComponent.AddedOrRemoved());
+
+        // combine matchers with AnyOf and AllOf
+        // return context.CreateCollector(LevelMatcher.AnyOf(MyContextMatcher.Component1, MyContextMatcher.Component2));
+
+        // use multiple matchers
+        // return context.CreateCollector(LevelMatcher.MyContextMatcher, MyContextMatcher.Component2.Removed());
+
+        // or any combination of all the above
+        // return context.CreateCollector(LevelMatcher.AnyOf(MyContextMatcher.Component1, MyContextMatcher.Component2),
+                                          LevelMatcher.Component3.Removed(),
+                                          LevelMatcher.AllOf(MyContextMatcher.C4, MyContextMatcher.C5).Added());
     }
 
     protected override bool Filter(MyContextEntity entity) {
