@@ -115,7 +115,7 @@ public class MyReactiveSystem : ReactiveSystem<MyContextEntity> {
 To react to changes of entities from multiple contexts you will need to use multi-reactive system. First you need to declare and interface that will combine entities from multiple contexts that have the same components, and you need to implement that interface for the entity classes via partial classes.
 
 ```csharp
-public interface PositionEntity : IEntity, IPosition, IVelocity{ }
+public interface PositionViewEntity : IEntity, IPosition, IView{ }
 
 public partial class EnemyEntity : PositionEntity {}
 public partial class ProjectileEntity : PositionEntity {}
@@ -124,9 +124,9 @@ public partial class ProjectileEntity : PositionEntity {}
 Then create a system inherited from MultiReactiveSystem and pass the new interface.
 
 ```csharp
-public class ApplyVelocitySystem : MultiReactiveSystem<PositionEntity, Contexts> {
+public class ViewSystem : MultiReactiveSystem<PositionViewEntity, Contexts> {
 
-    public ApplyVelocitySystem(Contexts contexts) : base(contexts) { }
+    public ViewSystem(Contexts contexts) : base(contexts) { }
 
     protected override ICollector[] GetTrigger(Contexts contexts) {
         return new ICollector[] {
@@ -135,13 +135,13 @@ public class ApplyVelocitySystem : MultiReactiveSystem<PositionEntity, Contexts>
         };
     }
 
-    protected override bool Filter(PositionEntity entity) {
-        return entity.hasPosition && entity.hasVelocity;
+    protected override bool Filter(PositionViewEntityentity) {
+        return entity.hasView && entity.hasPosition;
     }
 
-    protected override void Execute(List<PositionEntity> entities) {
+    protected override void Execute(List<PositionViewEntity> entities) {
         foreach(var e in entities) {
-            e.ReplacePosition(e.Velocity.value);
+            e.View.gameObject.position = e.Position.value;
         }
     }
 }
