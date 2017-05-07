@@ -112,6 +112,40 @@ public class MyReactiveSystem : ReactiveSystem<MyContextEntity> {
 }
 ```
 
+To react to changes of entities in multiple contexts you will need to use multi-reactive system. First you need to declare and interface that will combine entities from multiple contexts that have the same component, and you need to implement that interface for the entity classes via partial classes.
+
+```csharp
+public interface PositionEntity : IEntity, IPosition, IVelocity{ }
+
+public partial class EnemyEntity : PositionEntity {}
+public partial class ProjectileEntity : PositionEntity {}
+```
+
+Then create a system inherited from MultiReactiveSystem and pass the new interface.
+
+```csharp
+public class ApplyVelocitySystem : MultiReactiveSystem<PositionEntity , Contexts> {
+
+    public ApplyVelocitySystem(Contexts contexts) : base(contexts) { }
+
+    protected override ICollector[] GetTrigger(Contexts contexts) {
+        return new ICollector[] {
+            contexts.Enemy.CreateCollector(EnemyMatcher.Position),
+            contexts.Projectile.CreateCollector(ProjectileMatcher.Position)
+        };
+    }
+
+    protected override bool Filter(PositionEntity entity) {
+        return entity.hasPosition && entity.hasVelocity;
+    }
+
+    protected override void Execute(List<PositionEntity > entities) {
+        foreach(var e in entities) {
+            e.ReplacePosition(e.Velocity.value);
+        }
+    }
+}
+```
 # Features (Entitas-Unity only)
 Entitas Features provide you with some extra control over the organisation your systems. Use them to group related systems together. This has the added benefit of separating the visual debugging objects for your systems in the Unity hierarchy. Now they can be inspected in logical groups instead of all at once. 
 
