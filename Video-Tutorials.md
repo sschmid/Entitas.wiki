@@ -2,6 +2,6 @@
 
 This is still in progress, expect new videos to be added (full project will be covered)
 
-1. 01 https://youtu.be/0wodRUOoHKg - Intro and Initialize Systems
-2. 02 https://youtu.be/tbFImOpyZsQ - Reactive Systems, Collectors and Filters
-3. 03 https://youtu.be/6PEdLV61xTs - Execute Systems and Groups
+- 01 https://youtu.be/0wodRUOoHKg - Intro and Initialize Systems
+- 02 https://youtu.be/tbFImOpyZsQ - Reactive Systems, Collectors and Filters
+- 03 https://youtu.be/6PEdLV61xTs - Execute Systems and Groups
