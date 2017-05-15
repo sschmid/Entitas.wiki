@@ -1,7 +1,6 @@
 ### A list of step-by-step Entitas in Unity tutorials. Also covers some ECS concepts.
 
 This is still in progress, expect new videos to be added (full project will be covered)
-
-1 - [Intro and Initialize Systems](https://youtu.be/0wodRUOoHKg)
-2 - [Reactive Systems, Collectors and Filters](https://youtu.be/tbFImOpyZsQ)
-3 - [Execute Systems and Groups](https://youtu.be/6PEdLV61xTs)
+1. [Intro and Initialize Systems](https://youtu.be/0wodRUOoHKg)
+2. [Reactive Systems, Collectors and Filters](https://youtu.be/tbFImOpyZsQ)
+3. [Execute Systems and Groups](https://youtu.be/6PEdLV61xTs)
