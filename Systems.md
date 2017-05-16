@@ -112,7 +112,7 @@ public class MyReactiveSystem : ReactiveSystem<MyContextEntity> {
 }
 ```
 
-To react to changes of entities from multiple contexts you will need to use multi-reactive system. First you need to declare and interface that will combine entities from multiple contexts that have the same components, and you need to implement that interface for the entity classes via partial classes.
+To react to changes of entities from multiple contexts you will need to use multi-reactive system. First you need to declare an interface that will combine entities from multiple contexts that have the same components, and you need to implement that interface for the entity classes via partial classes.
 
 ```csharp
 public interface PositionViewEntity : IEntity, IPosition, IView {}
