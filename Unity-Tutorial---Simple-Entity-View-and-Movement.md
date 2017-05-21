@@ -173,7 +173,7 @@ public class RenderSpriteSystem : ReactiveSystem<GameEntity>
     {
     }
 
-    protected override Collector<GameEntity> GetTrigger(IContext<GameEntity> context)
+    protected override ICollector<GameEntity> GetTrigger(IContext<GameEntity> context)
     {
         return context.CreateCollector(GameMatcher.Sprite);
     }
@@ -211,7 +211,7 @@ public class RenderPositionSystem : ReactiveSystem<GameEntity>
     {
     }
 
-    protected override Collector<GameEntity> GetTrigger(IContext<GameEntity> context)
+    protected override ICollector<GameEntity> GetTrigger(IContext<GameEntity> context)
     {
         return context.CreateCollector(GameMatcher.Position);
     }
@@ -250,7 +250,7 @@ public class RenderDirectionSystem : ReactiveSystem<GameEntity>
         _context = contexts.game;
     }
 
-    protected override Collector<GameEntity> GetTrigger(IContext<GameEntity> context)
+    protected override ICollector<GameEntity> GetTrigger(IContext<GameEntity> context)
     {
         return context.CreateCollector(GameMatcher.Direction);
     }
@@ -455,7 +455,7 @@ public class CreateMoverSystem : ReactiveSystem<InputEntity>
         _gameContext = contexts.game;
     }
 
-    protected override Collector<InputEntity> GetTrigger(IContext<InputEntity> context)
+    protected override ICollector<InputEntity> GetTrigger(IContext<InputEntity> context)
     {
         return context.CreateCollector(InputMatcher.AllOf(InputMatcher.RightMouse, InputMatcher.MouseDown));
     }
@@ -499,7 +499,7 @@ public class CommandMoveSystem : ReactiveSystem<InputEntity>
         _movers = contexts.game.GetGroup(GameMatcher.AllOf(GameMatcher.Mover).NoneOf(GameMatcher.Move));
     }
 
-    protected override Collector<InputEntity> GetTrigger(IContext<InputEntity> context)
+    protected override ICollector<InputEntity> GetTrigger(IContext<InputEntity> context)
     {
         return context.CreateCollector(InputMatcher.AllOf(InputMatcher.LeftMouse, InputMatcher.MouseDown));
     }
