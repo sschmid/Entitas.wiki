@@ -6,9 +6,11 @@ As part of this tutorial you will see how to represent game state in Entitas (as
 
 If you are brand new to Entitas, you should make sure to go over the [Hello World](https://github.com/sschmid/Entitas-CSharp/wiki/Unity-Tutorial-Hello-World) tutorial before you attempt this one.
 
+Step 1 and 2 are basic entitas setup in an empty unity project. For extra detail see [this page](https://github.com/sschmid/Entitas-CSharp/wiki#setup-for-unity-engine).
+
 ## Step 1 - Installation
 
-Start with an empty Unity project (set up for 2D), and add the Entitas library to your assets folder (for organisation, place this in a sub-folder called "Libraries"). Now create a folder called "Generated" for the code Entitas will generate for you and a folder called "Game Code" where you will keep your components and systems. In your Game Code folder, create a folder called "Components" and one called "Systems". 
+Start with an empty Unity project (set up for 2D), and add the Entitas library to your assets folder (for organisation, place this in a sub-folder called "Libraries"). Now create a folder called "Generated" for the code Entitas will generate for you and a folder called "Game Code" where you will keep your components and systems. In your Game Code folder, create a folder called "Components" and one called "Systems".  
 
 ## Step 2 - Entitas preferences and core file generation
 
