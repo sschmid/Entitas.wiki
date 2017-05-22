@@ -1,10 +1,10 @@
 # Overview
 Entitas is fast, light and gets rid of unnecessary complexity. There are less than a handful classes you have to know to rocket start your game or application:
 
-- Entity
-- Context
-- Group
-- Collector
+* [Entity](#Entity)
+* [Context](#Context)
+* [Group](#Group)
+* [Collector](#Collector)
 
 ```
 +------------------+
@@ -33,7 +33,7 @@ Entitas is fast, light and gets rid of unnecessary complexity. There are less th
                  +------------+
 ```
 
-### Entity
+## <a name="Entity"></a>Entity
 An entity is a container holding data to represent certain objects in your application. You can add, replace or remove data from entities in form of `IComponent`. Entities have corresponding events to let you know if components were added, replaced or removed.
 
 Here's how you can interact with an entity. To enjoy a more natural and more readable API, simply use the code generator that comes with Entitas. In this example you can see some generated methods for `PositionComponent`, `HealthComponent`, `MovableComponent`.
@@ -53,7 +53,7 @@ var hasPos = entity.hasPosition;
 var movable = entity.isMovable;
 ```
 
-### Context
+## <a name="Context">Context
 The Context is the factory where you create and destroy entities. Use it to filter entities of interest.
 
 ```csharp
@@ -70,7 +70,7 @@ foreach (var e in entities) {
 }
 ```
 
-### Group
+## <a name="Group">Group
 Groups enable super quick filtering on entities in the context. They are continuously updated when entities change and can return groups of entities instantly. Imagine you have thousands of entities and you only want those who have a `PositionComponent` - just ask the context for this group, it already has the result waiting for you in no time.
 
 ```csharp
@@ -89,7 +89,7 @@ gameContext.GetGroup(GameMatcher.Position).OnEntityAdded += (group, entity, inde
 
 If you want to aggregate and process changes, consider using a Collector.
 
-### Collector
+## <a name="Collector">Collector
 The Collector provides an easy way to react to changes in a group over time. Let's say you want to collect and process all the entities where a `PositionComponent` was added or replaced.
 
 ```csharp
