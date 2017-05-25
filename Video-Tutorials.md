@@ -4,3 +4,4 @@ This is still in progress, expect new videos to be added (full project will be c
 1. [Intro and Initialize Systems](https://youtu.be/0wodRUOoHKg)
 2. [Reactive Systems, Collectors and Filters](https://youtu.be/tbFImOpyZsQ)
 3. [Execute Systems and Groups](https://youtu.be/6PEdLV61xTs)
+4. [Hexagon type components and views](https://youtu.be/oR8Pv7j_x-k)
