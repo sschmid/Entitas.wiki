@@ -60,7 +60,7 @@ public class DebugMessageSystem : ReactiveSystem<GameEntity>
     {
     }
 
-    protected override Collector<GameEntity> GetTrigger(IContext<GameEntity> context)
+    protected override ICollector<GameEntity> GetTrigger(IContext<GameEntity> context)
     {
         // we only care about entities with DebugMessageComponent 
         return context.CreateCollector(GameMatcher.DebugMessage);
