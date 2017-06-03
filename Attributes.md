@@ -73,7 +73,7 @@ Define your component:
 
 ```CSharp
 using Entitas;
-using Entitas.CodeGenerator;
+using Entitas.CodeGenerator.Attributes;
 
 [Core] // Context name
 [Unique]
