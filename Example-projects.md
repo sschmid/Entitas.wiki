@@ -35,12 +35,12 @@ Entitas port of the Official Unity Tanks! Tutorial project.
 
 <img src="https://unity3d.com/sites/default/files/projectbanner.jpg" alt="Entitas-Shmup" height="240">
 
-## [Unity 2d roguelike](https://github.com/JamesMcMahon/entitas-2d-roguelike)
+## [» Unity 2d Roguelike](https://github.com/JamesMcMahon/entitas-2d-roguelike)
 Entitas port of the Official Unity Roguelike Tutorial project.
 
 <img src="https://cloud.githubusercontent.com/assets/916676/9822396/344f58ba-588e-11e5-9798-73d3a65a108c.gif" alt="Entitas-RogueLike" height="240">
 
-## [Pong](https://github.com/RivelloMultimediaConsulting/EntitasPong)
+## [» Pong](https://github.com/RivelloMultimediaConsulting/EntitasPong)
 Pong clone using Entitas.
 
 <img src="https://raw.githubusercontent.com/RivelloMultimediaConsulting/EntitasPong/master/entitas_pong_screenshot.png" alt="Entitas-Shmup" height="240">
