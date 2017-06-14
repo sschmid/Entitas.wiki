@@ -6,7 +6,7 @@ Entitas is a super fast and lightweight Entity-Component-System (ECS) framework 
 Each release of Entitas is published in the [**Releases**](https://github.com/sschmid/Entitas-CSharp/releases) section with zip files which contain all the files you need to get up and running quickly.
 
 ## Unity Project Setup
-Download the latest [**Entitas-Unity.zip**](https://github.com/sschmid/Entitas-CSharp/blob/master/Build/deploy/Entitas-Unity.zip?raw=true) release and copy the contents into the "Assets" folder of an existing or new Unity project. Once importation is complete you will find a new Entitas related section in the menu bar under "Tools".
+Download the latest [**Entitas-Unity.zip**](https://github.com/sschmid/Entitas-CSharp/blob/master/Build/deploy/Entitas-Unity.zip?raw=true) release and copy the contents of the `Entitas` folder into the "Assets" folder of an existing or new Unity project. Once importation is complete you will find a new Entitas related section in the menu bar under "Tools".
 
 ![Entitas menu](https://cloud.githubusercontent.com/assets/7953130/26331658/101c0b8a-3f20-11e7-90e5-32e7517ff8ac.png)
 
