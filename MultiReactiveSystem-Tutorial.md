@@ -106,12 +106,10 @@ public partial class UiEntity : IDestroyEntity { }
 // inherit from MultiReactiveSystem using the IDestroyed interface defined above
 public class MultiDestroySystem : MultiReactiveSystem<IDestroyEntity, Contexts>
 {
-    // base class takes in all contexts, not just one as in normal ReactiveSystems
     public MultiDestroySystem(Contexts contexts) : base(contexts)
     {
     }
 
-    // return an ICollector[] with a collector from each context
     protected override ICollector[] GetTrigger(Contexts contexts)
     {
         return new ICollector[] {
@@ -130,6 +128,7 @@ public class MultiDestroySystem : MultiReactiveSystem<IDestroyEntity, Contexts>
     {
         foreach (var e in entities)
         {
+            // now we can access the ViewComponent and the DestroyedComponent
             if (e.hasView)
             {
                 GameObject go = e.view.gameObject;
@@ -148,9 +147,9 @@ This example shows you how to write interfaces to allow you to access multiple c
 
 Sometimes we must use a specific context in a system - if we need to access a method from it, or to pass a reference of it to another object. When adding a ViewComponent to an entity in Unity for example, it is common to use the EntityLink functionality by calling `gameObject.Link(entity, context)`. In our above examples we do not have a handy reference to the specific context for each entity that enters the system, so we cannot pass it to the link method. Entities do however, carry a `contextInfo` field that we can use to find the context it belongs to.
 
-Through the use of extention methods, it is possible to write functionality to retrieve the context reference using its name. We can use this extention in the multi-reactive systems to get references to the IContext for each entity. Note that IContext does not implement all the methods that each individual context does, but it is sufficient to pass to the link method which we will need to call in the system below.
+Through the use of extention methods, it is possible to write functionality to retrieve the context reference using its name. We can use this extention in the multi-reactive systems to get references to the `IContext` for each entity. Note that `IContext` does not implement all the methods that each individual context does, but it is sufficient to pass to the link method which we will need to call in the system below.
 
-Here is a static class that stores a map from the string name of a context to its IContext reference. The dictionary is filled in lazily (i.e. when it is first required). The extention method for the Contexts class returns the IContext associated with the passed name.
+Here is a static class that stores a map from the string name of a context to its `IContext` reference. The dictionary is filled in lazily (i.e. when it is first required). The extention method for the `Contexts` class returns the `IContext` associated with the passed name.
 
 *ContextExtentions.cs*
 ```csharp
@@ -186,7 +185,7 @@ public class AssignViewComponent
 {
 }
 ```
-Now we can write a MultiReactiveSystem for adding views to entities across any class. As in the [Simple View and Movement](https://github.com/sschmid/Entitas-CSharp/wiki/Unity-Tutorial---Simple-Entity-View-and-Movement) tutorial, we will create parent GameObjects to store the views for organisation within the unity hierarchy. We can use a dictionary to find the appropriate parent for each view.
+Now we can write a MultiReactiveSystem for adding views to entities across any context. As in the [Simple View and Movement](https://github.com/sschmid/Entitas-CSharp/wiki/Unity-Tutorial---Simple-Entity-View-and-Movement) tutorial, we will create parent GameObjects to store the views for organisation within the unity hierarchy. We can use a dictionary to find the appropriate parent for each view.
 
 *MultiAddViewSystem.cs*
 ```csharp
@@ -248,7 +247,7 @@ public class MultiAddViewSystem: MultiReactiveSystem<IViewEntity, Contexts>
     }
 }
 ```
-Here we are using the context name to access two dictionaries, one to provide a reference to IContext that we can pass to the entity link method, the other to find the correct view container to set as the parent of our new view GameObject.
+Here we are using the context name to access two dictionaries, one to provide a reference to `IContext` that we can pass to the entity link method, the other to find the correct view container to set as the parent of our new view GameObject.
 
 # Conclusion
 Multi-reactive systems help eliminate the need for many separate systems with exactly the same code in each. Without them we would need a GameDestroySystem, a UiDestroySystem and an InputDestroySystem - each of which would run exactly the same code inside, but with different context-specific types (GameMatcher, GameContext, GameEntity etc). Thus MultiReactiveSystems help you to [DRY](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself) out your code base.
