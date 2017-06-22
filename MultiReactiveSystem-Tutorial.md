@@ -201,13 +201,13 @@ public partial class GameEntity : IViewEntity {}
 public partial class InputEntity : IViewEntity {}
 public partial class UiEntity : IViewEntity {}
 
-public class AddViewSystem : MultiReactiveSystem<IViewEntity, Contexts>
+public class MultiAddViewSystem: MultiReactiveSystem<IViewEntity, Contexts>
 {
     private readonly Transform _topViewContainer = new GameObject("Views").transform;
     private readonly Dictionary<string, Transform> _viewContainers = new Dictionary<string, Transform>();
     private readonly Contexts _contexts;
 
-    public AddViewSystem(Contexts contexts) : base(contexts)
+    public MultiAddViewSystem(Contexts contexts) : base(contexts)
     {
         _contexts = contexts;
         // create a view container for each context name
