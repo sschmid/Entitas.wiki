@@ -9,6 +9,9 @@ As part of this tutorial you will see how to represent game state in Entitas (as
 ## [Generate your first component](https://github.com/sschmid/Entitas-CSharp/wiki/Generate-your-first-component)
 This simple tutorial shows you how to create a simple component, entity, system and game controller using the Entitas code generator in Unity.
 
+## [Multi Reactive Systems Tutorial - Unity](https://github.com/sschmid/Entitas-CSharp/wiki/MultiReactiveSystem-Tutorial)
+A simple tutorial to show you how to create MultiReactiveSystems - systems that operate over multiple contexts. These are extremely useful for boiler-plate systems that will be required throughout your game, and help eliminate the need for many separate systems that are identical but for the context-specific types declared in the code.
+
 ## [Communication between contexts](https://github.com/sschmid/Entitas-CSharp/wiki/Inter-context-communication-in-Entitas-0.39.0)
 An in depth example of how to create entities in one context that can then trigger behaviours in other contexts. Useful for input systems and networking where inputs are propagated across different players.
 
