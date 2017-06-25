@@ -50,7 +50,7 @@ public class GameController : MonoBehaviour
 }
 ```
 
-To find an entity using its ID, call `context.GetEntityWithId(id);`. If it is null the entitiy was not found.
+To find an entity using its ID, call `context.GetEntityWithId(id);`. If it is null the entity was not found.
 
 
 
