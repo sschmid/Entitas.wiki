@@ -76,10 +76,6 @@ To find an entity using its ID, call `context.GetEntityWithId(id);`. If it is nu
 
 
 # To Do
-
-#### Q: Compiler errors!! Help!
-(Some answers in [#395](https://github.com/sschmid/Entitas-CSharp/issues/395))
-
 ## Unity3D Qs
 
 ### Physics?? FixedUpdate()??
