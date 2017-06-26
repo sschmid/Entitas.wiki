@@ -2,11 +2,11 @@
 Entitas code generation uses reflection, so it requires a solution with no compile errors. Renaming or editing components break links in generated code and cause compile errors, preventing you from regenerating your code.
 
 ## Editing Components Guide
-You **can** rename component fields safely without regeneration as long as you apply rename-refactoring (i.e. you change the name in the rest of you code base at the same time). 
+You **can** rename component fields safely without regeneration as long as you apply rename-refactoring (i.e. you change the name in the rest of your code base at the same time). 
 
 You **cannot** rename components or add/delete fields in components without breaking the generated code. Here is a guide to dealing with this problem:
 
-1. Create a folder called "StreamingAssets" in your assets folder (or just start a create one outside of your unity project where your code won't be compiled.
+1. Create a folder called "StreamingAssets" in your assets folder (or just create a folder outside of your unity project where your code won't be compiled.
 2. Move all your Entitas code (Components/Systems/GameController) into this folder leaving only your "Generated" folder, where entitias generated code is found.
 3. Delete the entire contents of the generated folder, but leave the folder itself in place.
 4. Generate (this will create the contexts and feature classes again.
