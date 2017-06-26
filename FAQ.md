@@ -1,4 +1,4 @@
-# I Edited A Component, Now I Have Compile Errors and I Can't Generate, Help!
+# (Q) I Edited A Component, Now I Have Compile Errors and I Can't Generate, Help!
 Entitas code generation uses reflection, so it requires a solution with no compile errors. Renaming or editing components break links in generated code and cause compile errors, preventing you from regenerating your code.
 
 ## Editing Components Guide
@@ -19,7 +19,7 @@ You **cannot** rename components or add/delete fields in components without brea
 This process is a workaround until we have the Roslyn compiler. It is not ideal, but the whole process only takes a minute or so once you've done it a few times.
 
 
-# Should I store references to entities inside components?
+# (Q) Should I store references to entities inside components?
 No! Storing direct references to other entities is not recommended. Instead make use of the PrimaryEntityIndex along with a unique entity ID generator to create an `IdComponent`. In your game controller you can subscribe to the `OnEntityCreated` event on each of your contexts to invoke your id generator and assign an IdComponent to the newly create entity. Below is an example of such a system using an integer IdComponent which takes its value from a unique integer on each entity (its creationIndex).
 
 *Components.cs*
