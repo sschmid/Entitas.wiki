@@ -16,7 +16,7 @@ You **cannot** rename components or add/delete fields in components without brea
 8. Fix errors in your systems if the changes you made cause any.
 9. Your done!
 
-This process is a workaround until we have the Roslyn compiler. It is not ideal, but the whole process only takes a minute or so once you've done it a few times.
+This process is a workaround until we have the Roslyn compiler. It is not ideal, but the whole process only takes a minute or so once you've done it a few times. See also: [Code Generator - Compile Errors](https://github.com/sschmid/Entitas-CSharp/wiki/Code-Generator#fixing-compilation-errors)
 
 
 # (Q) Should I store references to entities inside components?
