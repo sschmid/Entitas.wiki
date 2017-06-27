@@ -20,7 +20,7 @@ This process is a workaround until we have the Roslyn compiler. It is not ideal,
 
 
 # (Q) Should I store references to entities inside components?
-No! Storing direct references to other entities is not recommended. Instead make use of the PrimaryEntityIndex along with a unique entity ID generator to create an `IdComponent`. In your game controller you can subscribe to the `OnEntityCreated` event on each of your contexts to invoke your id generator and assign an IdComponent to the newly create entity. Below is an example of such a system using an integer IdComponent which takes its value from a unique integer on each entity (its creationIndex).
+Storing direct references to other entities is not recommended ([why?](https://medium.com/@icex33/let-s-talk-about-relationships-in-entitas-csharp-2aee8efda8b6)). Instead make use of the PrimaryEntityIndex along with a unique entity ID generator to create an `IdComponent`. In your game controller you can subscribe to the `OnEntityCreated` event on each of your contexts to invoke your id generator and assign an IdComponent to the newly create entity. Below is an example of such a system using an integer IdComponent which takes its value from a unique integer on each entity (its creationIndex).
 
 *Components.cs*
 ```csharp
