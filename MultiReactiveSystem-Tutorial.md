@@ -215,7 +215,7 @@ public class MultiAddViewSystem: MultiReactiveSystem<IViewEntity, Contexts>
         foreach (var context in contexts.allContexts)
         {
             string contextName = context.contextInfo.name;
-            GameObject contextViewContainer = new GameObject(contextName + " Views").transform;
+            Transform contextViewContainer = new GameObject(contextName + " Views").transform;
             contextViewContainer.SetParent(_topViewContainer);
             _viewContainers.Add(contextName, contextViewContainer);
         }
