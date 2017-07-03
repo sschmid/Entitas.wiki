@@ -24,7 +24,7 @@ Storing direct references to other entities is not recommended ([why?](https://m
 
 *Components.cs*
 ```csharp
-[Game, Input, Ui] 
+[Game, Input, Ui]  // all contexts here
 public class IdComponent {
     [PrimaryEntityIndex]
     public int value;
@@ -35,12 +35,6 @@ To auto-assign ids on entity creation do the following
 
 *Game Controller.cs*
 ```csharp
-// define an interface for an entity with an Id
-public interface IdEntity : IEntity, IId {}
-// declare that your various entities implement the interface
-public partial class GameEntity : IIdEntity {}
-public partial class InputEntity : IIdEntity {}
-public partial class UiEntity : IIdEntity {}
 
 public class GameController : MonoBehaviour
 {
@@ -49,24 +43,18 @@ public class GameController : MonoBehaviour
     void Start()
     {
         Contexts contexts = Contexts.sharedInstance;
-        foreach (var context in contexts.allContexts)
-        {
-            context.OnEntityCreated += AddId;
-        }
+	foreach (var context in contexts.allContexts)
+	{
+	    context.OnEntityCreated += AddId;
+	}
 
         // ... systems init
     }
 
-    // systems update
-
     // add an id to every entity as it's created
     private void AddId(IContext context, IEntity entity)
     {
-        IIdEntity e = entity as IIdEntity;
-        if (entity != null)
-        {
-            e.AddId(entity.creationIndex);
-        }
+        ( entity as IId ).AddId(entity.creationIndex);
     }
 }
 ```
