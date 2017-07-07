@@ -7,3 +7,4 @@ This is still in progress, expect new videos to be added (full project will be c
 4. [Hexagon type components and views](https://youtu.be/oR8Pv7j_x-k)
 5. [Mouse click input changing hexagon type](https://youtu.be/zF28dre11vQ)
 6. [Right / Left clicks, rotating hexagons](https://youtu.be/rYkjVuSewvE)
+7. [Right way to destroy entities](https://youtu.be/7CG9ZundBhM)
