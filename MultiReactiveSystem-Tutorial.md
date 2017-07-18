@@ -183,7 +183,7 @@ For this example we will use need one more Component. A simple flag that indicat
 *Components.cs (contd.)*
 ```csharp
 [Game, Input, Ui]
-public class AssignViewComponent 
+public class AssignViewComponent : IComponent
 {
 }
 ```
