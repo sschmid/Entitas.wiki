@@ -8,3 +8,4 @@ This is still in progress, expect new videos to be added (full project will be c
 5. [Mouse click input changing hexagon type](https://youtu.be/zF28dre11vQ)
 6. [Right / Left clicks, rotating hexagons](https://youtu.be/rYkjVuSewvE)
 7. [Correct way of destroying entities](https://youtu.be/7CG9ZundBhM)
+8. [Global tick timer](https://youtu.be/dz_sB89jFlE)
