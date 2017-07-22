@@ -24,7 +24,7 @@ Storing direct references to other entities is not recommended ([why?](https://m
 
 *Components.cs*
 ```csharp
-[Game, Input, Ui]  // all contexts here
+[Game, Input, Ui]  // contexts here
 public class IdComponent {
     [PrimaryEntityIndex]
     public int value;
@@ -45,7 +45,10 @@ public class GameController : MonoBehaviour
         Contexts contexts = Contexts.sharedInstance;
 	foreach (var context in contexts.allContexts)
 	{
-	    context.OnEntityCreated += AddId;
+            if (context.contextInfo.componentTypes.Contains(typeof(IdComponent)))
+            {
+	        context.OnEntityCreated += AddId;
+            }
 	}
 
         // ... systems init
@@ -54,7 +57,7 @@ public class GameController : MonoBehaviour
     // add an id to every entity as it's created
     private void AddId(IContext context, IEntity entity)
     {
-        ( entity as IId ).AddId(entity.creationIndex);
+        (entity as IId).AddId(entity.creationIndex);
     }
 }
 ```
