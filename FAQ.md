@@ -19,6 +19,8 @@ You **cannot** rename components or add/delete fields in components without brea
 This process is a workaround until we have the Roslyn code generator. It is not ideal, but the whole process only takes a minute or so once you've done it a few times. See also: [Code Generator - Compile Errors](https://github.com/sschmid/Entitas-CSharp/wiki/Code-Generator#fixing-compilation-errors)
 
 
+***
+
 # (Q) Should I store references to entities inside components?
 Storing direct references to other entities is not recommended ([why?](https://medium.com/@icex33/let-s-talk-about-relationships-in-entitas-csharp-2aee8efda8b6)). Instead make use of the PrimaryEntityIndex along with a unique entity ID generator to create an `IdComponent`. In your game controller you can subscribe to the `OnEntityCreated` event on each of your contexts to invoke your id generator and assign an IdComponent to the newly created entity. Below is an example of such a system using an integer IdComponent which takes its value from a unique integer on each entity (its creationIndex).
 
@@ -65,6 +67,15 @@ public class GameController : MonoBehaviour
 To find an entity using its ID, call `context.GetEntityWithId(id);`. If it is null the entity was not found.
 
 
+
+***
+
+# (Q) Unity 2017.2+ : I created specific assemblies (xx.assembly.json) and now Entitas isn't generating any components.
+
+In *Tools -> Entitas -> Preferences*, make sure you add your newly generated assembly files to the *assemblies* field (separated by a comma)
+
+
+***
 
 # To Do
 ## Unity3D Qs
