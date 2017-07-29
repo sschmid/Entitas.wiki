@@ -1,15 +1,12 @@
-# Blueprints (Beta)
+## Deprecation Notice
+ 
+Blueprints are no longer supported or included with the most recent releases of Entitas ([#380](https://github.com/sschmid/Entitas-CSharp/issues/390)) and remain in a beta state that is not ready for production use. They currently use binary serialization as a proof-of-concept. Migrating existing binary blueprints to a new version of Entitas can be difficult. Alternative data formats like Json are easier to migrate ([#267](https://github.com/sschmid/Entitas-CSharp/issues/267)). 
 
-## Beta Note
-Blueprints are currently in beta and not ready for production. They use binary serialization as a proof of concept. Migrating existing binary blueprints to a new version of Entitas can be difficult. Alternative data formats like Json are easier to migrate (see [#267](https://github.com/sschmid/Entitas-CSharp/issues/267)). Blueprints are currently not actively developed. Use at your own risk ;)
+***
 
----
-
-Blueprints for Entitas let you predefine entities similar to Unity's prefabs. You can add multiple components and set initial values.
+Blueprints for Entitas let you create reconfigured entities right in the Unity editor in a similar manner to Unity's own prefabs. You can add multiple components and set initial values. The goal of blueprint is to allow anyone on a team to create and configure entities without needing to write any code to do so.
 
 ![BlueprintInspector](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Blueprints/BlueprintInspector.png)
-
-The idea is that everyone in the team can configure entities with blueprints, not only the developers. Blueprints are considered configuration. They are serialized and can be exchanged to balance your game even if it is already deployed.
 
 # Current limitations:
 This first implementation uses the C# [BinaryFormatter](https://msdn.microsoft.com/en-us/library/system.runtime.serialization.formatters.binary.binaryformatter(v=vs.110).aspx) to serialize Blueprints. Feel free to contribute other formatters like Json, Xml, Yaml, etc.
