@@ -41,7 +41,7 @@ A: You'll receive this error when either the file doesn't exist or the path to t
 
 You should now no longer receive that error message when generating code with Entitas. However, if you continue to receive the error or this is not a new Unity project and the file already exist, then insure the file path is correctly set under "Assemblies" in the Entitas preferences settings.
 
-![Entitas preferences assemblies path](https://user-images.githubusercontent.com/7953130/28747709-2c3106f8-7473-11e7-8211-331619bb1763.png)
+![code_generator_first_setup_highlight2](https://user-images.githubusercontent.com/7953130/28749961-287099e6-74a7-11e7-886a-027fb1889c5f.png)
 
 
 
@@ -96,9 +96,9 @@ To find an entity using its ID, call `context.GetEntityWithId(id);`. If it is nu
 
 ## <a name="assemblies-no-components">Q: I created specific assemblies (xx.assembly.json) and now components aren't being generated.
 
-A: Entitas doesn't know about your assemblies. In *Tools -> Entitas -> Preferences*, make sure you add your newly generated assembly files paths to the *assemblies* field (separated by a comma)
+A: Entitas doesn't know about your assemblies. In *Tools -> Entitas -> Preferences*, make sure you add your newly generated assembly files paths to the "Assemblies" field (separated by a comma)
 
-![Entitas preferences assemblies path](https://user-images.githubusercontent.com/7953130/28747709-2c3106f8-7473-11e7-8211-331619bb1763.png)
+![code_generator_first_setup_highlight2](https://user-images.githubusercontent.com/7953130/28749961-287099e6-74a7-11e7-886a-027fb1889c5f.png)
 
 ***
 
