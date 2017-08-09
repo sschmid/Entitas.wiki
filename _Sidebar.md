@@ -4,6 +4,7 @@
 - [[Introduction|Introduction to Entitas]]
 - [[Showcase|#madeWithEntitas]]
 - [[Tutorials|Tutorials]]
+- [[FAQ|FAQ]]
 - [[Example Projects|Example-projects]]
 - [[Add-ons|Tools-and-Extensions]]
 - [[Development Roadmap|Roadmap]]
@@ -15,4 +16,3 @@
 - [[Attributes|Attributes]]
 - [[Code Generator|Code-Generator]]
 - [[Unity integration|Unity-integration]]
-- [[FAQ|FAQ]]
