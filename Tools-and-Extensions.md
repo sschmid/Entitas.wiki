@@ -1,7 +1,7 @@
 ## [Entitas Templates](https://github.com/RivelloMultimediaConsulting/EntitasTemplate)
 Simple templates, designed as a starting point for new Entitas projects. By [Rivello Multimedia Consulting](http://www.rivellomultimediaconsulting.com/unity/)
 
-## [Entitas-Lang](https://github.com/mzaks/ECS-Lang)
+## [Entitas-Lang](https://github.com/mzaks/Entitas-Lang)
 Entitas language by [Maxim Zaks](https://github.com/mzaks). This project explores the possibility of a entity-component-system language designed for use with Entitas.
 
 ## [Wrapper Component](https://github.com/sschmid/Entitas-CSharp/pull/88)
