@@ -6,6 +6,7 @@
 * [How do I fix "Could not load file or assembly" error?](#assembly-file-error)
 * [Should I store references to entities inside components?](#component-reference-entity)
 * [I created specific assemblies and now components aren't being generated](#assemblies-no-components)
+* [How to create custom CodeGenerator?](#custom-codegenerator)
 
 ***
 
@@ -99,6 +100,16 @@ To find an entity using its ID, call `context.GetEntityWithId(id);`. If it is nu
 A: Entitas doesn't know about your assemblies. In *Tools -> Entitas -> Preferences*, make sure you add your newly generated assembly files paths to the "Assemblies" field (separated by a comma)
 
 ![code_generator_first_setup_highlight2](https://user-images.githubusercontent.com/7953130/28749961-287099e6-74a7-11e7-886a-027fb1889c5f.png)
+
+***
+
+## <a name="custom-codegenerator">Q: How to create custom CodeGenerator?
+
+A: Create a new class implementing ICodeGenerator inside an Editor folder. This means your code generator is part of Assembly-CSharp-Editor.dll.
+
+Make sure you specify this dll in the Entitas.properties file under the key Entitas.CodeGeneration.CodeGenerator.Plugins. Since this dll depends on other dlls like UnityEditor.dll etc, make sure the Entitas.CodeGeneration.CodeGenerator.SearchPaths contain the folder where your Unity dlls are located (example: [Match-One - Entitas.properties](https://github.com/sschmid/Match-One/blob/master/Entitas.properties#L1))
+
+Now the code generator will find your custom ICodeGenerator and will display in the drop down.
 
 ***
 
