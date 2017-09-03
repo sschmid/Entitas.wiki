@@ -105,11 +105,13 @@ A: Entitas doesn't know about your assemblies. In *Tools -> Entitas -> Preferenc
 
 ## <a name="custom-codegenerator">Q: How to create custom CodeGenerator?
 
-A: Create a new class implementing ICodeGenerator inside an Editor folder. This means your code generator is part of Assembly-CSharp-Editor.dll.
-
-Make sure you specify this dll in the Entitas.properties file under the key Entitas.CodeGeneration.CodeGenerator.Plugins. Since this dll depends on other dlls like UnityEditor.dll etc, make sure the Entitas.CodeGeneration.CodeGenerator.SearchPaths contain the folder where your Unity dlls are located (example: [Match-One - Entitas.properties](https://github.com/sschmid/Match-One/blob/master/Entitas.properties#L1))
+1. Create a class inside any subfolder of the `Editor` folder in Unity ([Unity Manual - Special Folder Names](https://docs.unity3d.com/Manual/SpecialFolders.html))
+2. Add a `using Entitas.CodeGeneration;` statement and implement an `ICodeGenerator` interface
+3. Open `Entitas.properties` file (located at the root of the project) and add your `Assembly-CSharp-Editor.dll` full path to the `Entitas.CodeGeneration.CodeGenerator.Plugins` key. Usually this assembly is located at `Library/ScriptAssemblies/Assembly-CSharp-Editor.dll`. This is needed for the Code Generation system to be able to find your custom generator implementations (so it appears inside Entitas properties window)
+4. Make sure to add a folder path of other Unity dlls (`Assembly-CSharp.dll` and `Assembly-CSharp-firstpass.dll`) to the `Entitas.CodeGeneration.CodeGenerator.SearchPaths` key (example: [Match-One - Entitas.properties](https://github.com/sschmid/Match-One/blob/master/Entitas.properties#L1))
 
 Now the code generator will find your custom ICodeGenerator and will display in the drop down.
+Steps 3 and 4 can be executed once in a project's lifetime. All key-values stay the same if you continue adding new generators to the Editor scripts folder
 
 ***
 
