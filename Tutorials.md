@@ -14,14 +14,6 @@ alt="" width="400" border="10" /></a>
 
 Official followup talk on Entitas at Unite Europe 2016 by [Simon Schmid](https://github.com/sschmid) and [Maxim Zaks](https://github.com/mzaks) from Wooga. Further explaining how to make Entitas work nicely with existing Unity systems such as the input system, physX, UGUI and more.
 
-### [Introduction to Entitas](https://www.youtube.com/watch?v=p8nDrNTP_g8&list=PL4pK6pSyCCvS3rLYUvm9_MQYX6QNkSc4a)
-
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=p8nDrNTP_g8
-" target="_blank"><img src="http://img.youtube.com/vi/p8nDrNTP_g8/0.jpg" 
-alt="" width="400" border="10" /></a>
-
-Step-by-step video series by Cyrill Nadezhdin showing how to download, install, setup and start using Entitas in the Unity engine.
-
 ### [ECS In Unity](https://youtu.be/jQEXETwgPDs)
 
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=jQEXETwgPDs
