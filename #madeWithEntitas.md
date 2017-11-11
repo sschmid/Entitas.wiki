@@ -4,7 +4,7 @@
 
 ## A collection of games and applications made with Entitas
 
-Use [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas) in your Tweets to share what you've created with with the community and [contact me](https://gitter.im/sschmid/Entitas-CSharp) or edit this page yourself to add your own creations to the list so everyone can see the awesome stuff being made with Entitas!
+Use [#madeWithEntitas](https://twitter.com/hashtag/madeWithEntitas) in your Tweets to share what you've created with the community and [contact me](https://gitter.im/sschmid/Entitas-CSharp) or edit this page yourself to add your own creations to the list so everyone can see the awesome stuff being made with Entitas!
 
 # Mobile
 
