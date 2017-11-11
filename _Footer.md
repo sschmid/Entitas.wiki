@@ -11,7 +11,7 @@ guidelines before reporting a new [issue](https://github.com/sschmid/Entitas-CSh
 
 ***
 ### IMPORTANT UPGRADE NOTICE
-Starting with Entitas [v0.36.0](https://github.com/sschmid/Entitas-CSharp/releases/tag/0.36.0) `Pool` has been renamed to `Context` So all references to the "Pool/Pools" in older documentation or tutorials should now be interpreted as the "Context/Contexts" in Entitas 0.36.0 and higher.
+Starting with Entitas [v0.36.0](https://github.com/sschmid/Entitas-CSharp/releases/tag/0.36.0) `Pool` has been renamed to `Context` So all references to the "Pool" in older documentation or tutorials should now be interpreted as the "Context" in Entitas 0.36.0 and higher.
 ***
 
 <p align="center">
