@@ -5,9 +5,10 @@
 - [[Showcase|#madeWithEntitas]]
 - [[Tutorials|Tutorials]]
 - [[FAQ|FAQ]]
-- [[Example Projects|Example-projects]]
+- [[Cookbook|https://github.com/mzaks/EntitasCookBook]]
+- [[Examples|Example-projects]]
 - [[Add-ons|Tools-and-Extensions]]
-- [[Development Roadmap|Roadmap]]
+- [[Roadmap|Roadmap]]
 
 ### Manual
 
