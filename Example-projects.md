@@ -1,6 +1,6 @@
 On this page you will find a collection of example projects built with Entitas and the [Unity engine](https://unity3d.com/) to help you get started and learn the basics.
 
-## [» Match One (Entitas 0.43.0)](https://github.com/sschmid/Match-One)
+## [» Match One (Entitas 0.45.1)](https://github.com/sschmid/Match-One)
 <img align="right" src="https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Match-One.png" alt="Entitas-Match-One" height="240"> 
 
 Simple CandyCrush-like game, except it's a match one. For an in-depth walk-through of the project watch the [Unite Europe 2015 talk](https://www.youtube.com/watch?v=1wvMXur19M4) this project was built for, but please be aware that recent versions of Entitas have renamed `Pool` to `Context`. So all references in the video to the _pool_ now actually refer to the _context_.
