@@ -21,6 +21,14 @@ Before you create any components or systems you must point Entitas to the folder
 
 It's also time to define our contexts. In this example we will only use the Game context, but it is okay to keep the default GameState and Input contexts as they are. set Data Providers, Code Generators, and Post Processors to "Everything". Click Generate. You should now have some new folders and files in your generated folder and a message in the console letting you know what's been done. Now we have what we need to start writing components.
 
+## Troubleshooting Preferences
+
+In the Entitas preferences, if you cannot select "Everything" you can try clicking "Auto Import".
+
+When you click Generate, if you get an error that the `.csproj` was not found, you can try a couple things:
+1. Open the project in Visual Studio or MonoDevelop.  This may regenerate the `.csproj`, which could be missing if it was created on a different computer and ignored by git.
+1. If you find the `.csproj` has different name, which might happen on Windows, you can rename the preferences to match the file that you actually have and click Generate again.
+
 ![Folder Structure](http://i.imgur.com/ltUYXcU.png)
 
 *The desired folder structure after code generation*
