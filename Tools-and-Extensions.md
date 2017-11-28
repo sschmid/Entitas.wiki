@@ -11,7 +11,7 @@ Entitas language by [Maxim Zaks](https://github.com/mzaks). This project explore
 Abstract WrapperComponent class to allow users to create single value components, including the implicit conversion operator, in a single line of code. By [Linus van Elswijk](https://github.com/LinusVanElswijk)
 
 ## [Gentitas](https://github.com/vladpazych/Gentitas)
-Code generator by [Vlad Pazych](https://github.com/vladpazych). Gentitas is a fast and easy to extend code generator, that takes data created by your TypeScript code, and generates C# API source code and API Reference Documentation as static HTML.
+Code generator by [Vlad Pazych](https://github.com/vladpazych). Gentitas is a fast code generator for Entitas projects in Unity3D. It parses `.gentitas.cs` files in your Assets folder and uses customizable Handlebars templates to generate Entitas API from them.
 
 ## [[Entitas Blueprints (deprecated)|Entitas Blueprints]]
 Originally created by [Nick Pruehs](https://github.com/npruehs/Entitas-Blueprints-CSharp), blueprints allow developers to create entities in Unity in a very similar manner to prefabs, instead of through pure code. Unfortunately the current implementation has many drawbacks and this has caused [Simon Schmid](https://github.com/sschmid) to deprecate the feature for now ([#390](https://github.com/sschmid/Entitas-CSharp/issues/390)).
