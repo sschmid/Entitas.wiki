@@ -3,7 +3,7 @@
 The code generator currently supports the following attributes to be used with classes, interfaces and structs :
 - **[Context]**: You can use this attribute to make a component be available only in the specified context(s); e.g., `[MyContextName]`, `[Enemies]`, `[UI]`, etc. Improves memory footprint. It can also create components.
 - **[Unique]**: The code generator will provide additional methods to ensure that up to a maximum of one entity with this component exists.
-- **[CustomPrefix]**: Can be used to support custom prefixes for flag components only.
+- **[UniquePrefix]**: Can be used to support custom prefixes for flag components only.
 - **[CustomComponentName]**: Generates multiple components with different names for one class or interface.
 - **[DontGenerate]**: The code generator will not process components with this attribute.
 
@@ -95,7 +95,7 @@ context.ReplaceUser("Max", 24);
 context.RemoveUser();
 ```
 
-## CustomPrefix
+## UniquePrefix
 
 Works only with components that act as flags. Flag components are empty classes, therefore have no fields and act as a form of boolean flag for entities. If this attribute is used in a component with public fields it will silently fail and no custom prefix will be generated.
 
@@ -106,7 +106,7 @@ Create a flag component:
 using Entitas;
 using Entitas.CodeGenerator;
 
-[CustomPrefix("flag")]
+[UniquePrefix("flag")]
 public class DestroyComponent : IComponent {
 }
 ```
@@ -114,7 +114,7 @@ What the code generator would normally provide without the attribute:
 ```CSharp
 entity.isDestroy = true;
 ```
-With the `[CustomPrefix]` attribute:
+With the `[UniquePrefix]` attribute:
 ```CSharp
 entity.flagDestroy = true;
 ```
