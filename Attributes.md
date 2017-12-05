@@ -22,13 +22,13 @@ If you would like to use a custom context, first you must define it in the [Enti
 
 Add some custom contexts in the Entitas preference window and click on "Generate":
 
-![Entitas.Unity.CodeGenerator](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity.VisualDebugging-Preferences.png)
+![Entitas.Unity.CodeGeneration](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Entitas.Unity.VisualDebugging-Preferences.png)
 
 You can now use the newly generated contexts attributes in your components:
 
 ```CSharp
 using Entitas;
-using Entitas.CodeGenerator;
+using Entitas.CodeGeneration;
 
 [Game, Ui]
 public class SceneComponent : IComponent
@@ -73,7 +73,7 @@ Define your component:
 
 ```CSharp
 using Entitas;
-using Entitas.CodeGenerator.Attributes;
+using Entitas.CodeGeneration.Attributes;
 
 [Core] // Context name
 [Unique]
@@ -104,7 +104,7 @@ Works only with components that act as flags. Flag components are empty classes,
 Create a flag component:
 ```CSharp
 using Entitas;
-using Entitas.CodeGenerator;
+using Entitas.CodeGeneration;
 
 [UniquePrefix("flag")]
 public class DestroyComponent : IComponent {
@@ -141,7 +141,7 @@ This attribute is self-explanatory, any component with this attribute will be sk
 ### Example
 ```CSharp
 using Entitas;
-using Entitas.CodeGenerator;
+using Entitas.CodeGeneration;
 
 [DontGenerate]
 public class FutureFeatureComponent : IComponent {
