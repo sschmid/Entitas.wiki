@@ -24,6 +24,10 @@ To represent entity position in space we'll need a `PositionComponent` (we're in
 
 *Components.cs*
 ```csharp
+using Entitas;
+using Entitas.CodeGeneration.Attributes;
+using UnityEngine;
+
 [Game]
 public class PositionComponent : IComponent
 {
