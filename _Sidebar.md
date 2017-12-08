@@ -16,4 +16,5 @@
 - [[Systems|Systems]]
 - [[Attributes|Attributes]]
 - [[Code Generator|Code-Generator]]
+- [[Unity Setup Guide|Using-Entitas-with-Unity]]
 - [[Unity integration|Unity-integration]]
