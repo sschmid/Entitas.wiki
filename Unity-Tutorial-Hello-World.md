@@ -222,7 +222,7 @@ public class CleanupDebugMessageSystem : ICleanupSystem
         // group.GetEntities() always gives us an up to date list
         foreach (var e in _debugMessages.GetEntities())
         {
-            _context.DestroyEntity(e);
+           e.Destroy();
         }
     }
 }
