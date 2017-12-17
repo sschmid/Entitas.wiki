@@ -11,7 +11,7 @@ Simple CandyCrush-like game, except it's a match one. For an in-depth walk-throu
 - Usage of EntityIndex for super fast entity access.
 - How to use multiple contexts to reduce the memory footprint of each entity.
 
-## [» Shmup (Entitas 0.34.0)](https://github.com/sschmid/Entitas-Shmup)
+## [» Shmup (Entitas 0.35.0)](https://github.com/sschmid/Entitas-Shmup)
 <img align="right" src="https://github.com/sschmid/Entitas-CSharp/raw/develop/Readme/Images/Entitas-Shmup.png" alt="Entitas-Shmup" height="320">
 
 A basic Shoot 'Em Up done with Entitas. Watch the [Unite Europe 2016 talk](https://www.youtube.com/watch?v=lNTaC-JWmdI) for this project to get an in-depth walk-through, but please be aware that recent versions of Entitas have renamed `Pool` to `Context`. So all references in the video to the _pool_ now actually refer to the _context_.
