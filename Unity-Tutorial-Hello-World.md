@@ -30,7 +30,7 @@ In the Entitas preferences, if you cannot select "Everything" you can try clicki
 When you click Generate, if you get an error that the `.csproj` was not found, you can try a couple things:
 1. Open the project in Visual Studio or MonoDevelop.  This may regenerate the `.csproj`, which could be missing if it was created on a different computer and ignored by git. If the 
 2. If you find the `.csproj` has different name, which might happen on Windows, you can rename the preferences to match the file that you actually have and click Generate again.
-3. If you are using Visual Studio,try temporarily changing your default External Script Editor by navigating to Edit->Preferences->External Tools. Change the default tool from Visual Studio to Mono Develop, create a script and open it from inside the project view. The .csproj file should now be generated/ You can change the default External Editing tool back to Visual Studio.
+3. If you are using Visual Studio,try temporarily changing your default External Script Editor by navigating to Edit->Preferences->External Tools. Change the default external scripting tool from Visual Studio to Mono Develop, create a script and open it from inside the project view (or open an already existing one). The .csproj file should now be generated. You can now change the default External Editing tool back to Visual Studio.
 # Step 3 - Create your first component
 
 For this example we will only need one component. It's going to store the message we want to print to the console. Let's create create a new folder inside "Source" called "Components". Create a new C# script called DebugMessageComponent and clear the code Unity has generated for you.
