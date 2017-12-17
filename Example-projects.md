@@ -30,10 +30,10 @@ A basic Shoot 'Em Up done with Entitas. Watch the [Unite Europe 2016 talk](https
 | [Entitas Tanks](https://github.com/cloudjubei/EntitasTanks) | [Entitas CSharp Example](https://github.com/sschmid/Entitas-CSharp-Example) | [Entitas 2D Roguelike](https://github.com/JamesMcMahon/entitas-2d-roguelike) | [Entitas Pong](https://github.com/RivelloMultimediaConsulting/EntitasPong) |
 |:--------:|:------------:|:--------:|:------------:|
 | <img src="https://d2ujflorbtfzji.cloudfront.net/package-screenshot/90d74963-c307-4b95-9f96-f3c3dc1faf6a_scaled.jpg" width="245"> | <img src="https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/ExampleProject.png" width="245"> | <img src="https://github.com/JamesMcMahon/entitas-2d-roguelike/blob/master/screenshot.gif" width="245"> | <img src="https://github.com/RivelloMultimediaConsulting/EntitasPong/raw/master/entitas_pong_screenshot.png" width="245"> |
-| Entitas version? | Entitas 0.37.0 | Entitas version? | Entitas version? |
+| Entitas 0.31.1 | Entitas 0.37.0 | Entitas 0.42.3 | Entitas 0.31.1 |
 
 
 | [Entitasteroids](https://github.com/mikecann/Entitasteroids) | [A Maze Boss](https://github.com/SvDvorak/AMazeBoss) | [Shmup AAA+](https://judelco.itch.io/shmup-aaa-plus) | [Match One Multiplayer](https://github.com/esterlus/Match-One-Multiplayer) |
 |:---:|:---:|:---:|:---:|
 | <img src="https://camo.githubusercontent.com/13ee108b44b988975f2758f28835f0aecea0aa20/687474703a2f2f7777772e6d696b6563616e6e2e636f2e756b2f77702d636f6e74656e742f75706c6f6164732f323031352f31312f323031352d31312d30395f30392d32322d35362e676966" width="245"> | <img src="https://thumbs.gfycat.com/NeglectedPhonyEnglishpointer-poster.jpg" alt="AMazeBoss" width="245"> | <img src="https://camo.githubusercontent.com/e6844dde1fc94fa3b3923276b4a050dafb7d0911/687474703a2f2f692e696d6775722e636f6d2f765a3164306c342e706e67" alt="Shmup AAA+" width="245"> | <img src="https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Match-One.png" alt="Match One Multiplayer" width="245"> |
-| Entitas version? | Entitas version? | Entitas 0.21.0 | Entitas version? |
+| Entitas 0.24.2 | Entitas 0.28.2 | Entitas 0.21.0 | Entitas 0.17.0 |
