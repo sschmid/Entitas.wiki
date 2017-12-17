@@ -11,13 +11,11 @@ The finished unity project can be downloaded from github [here](https://github.c
 
 1. Create a new Unity Project.
 2. Download [**Entitas-Unity.zip**](https://github.com/sschmid/Entitas-CSharp/blob/master/Build/deploy/Entitas-Unity.zip?raw=true). 
-3. Unzip and move the `Entitas` folder into your project's Assets folder. Feel free to drop them in a sub folder to keep your project organised. 
-4. Create a folder for your game's source code (e.g. "Source").
-5. Create a folder called "Generated" inside the folder you just created.
+3. Unzip and move the `Entitas` folder the  into your project's Assets folder. Feel free to drop them in a sub folder to keep your project organised. (Keep in mind that other folders like 'Documents', 'Migration', 'CodeGenerator' and '.md' files are not to be imported.)
 
 # Step 2 - Generate Contexts
 
-Before you create any components or systems you must point Entitas to the folder you where you want your generated code to go. Open the menu Entitas->Preferences and browse to the folder we just created for Generated code. 
+Before you create any components or systems you must open the menu Tools->Entitas->Preferences and click Auto Import in the Entitas window. Entitas will create the default folder system for the generated code. You can find it under 'Sources/Generated'.
 
 It's also time to define our contexts. In this example we will only use the Game context, but it is okay to keep the default GameState and Input contexts as they are. set Data Providers, Code Generators, and Post Processors to "Everything". Click Generate. You should now have some new folders and files in your generated folder and a message in the console letting you know what's been done. Now we have what we need to start writing components.
 
@@ -30,9 +28,9 @@ It's also time to define our contexts. In this example we will only use the Game
 In the Entitas preferences, if you cannot select "Everything" you can try clicking "Auto Import".
 
 When you click Generate, if you get an error that the `.csproj` was not found, you can try a couple things:
-1. Open the project in Visual Studio or MonoDevelop.  This may regenerate the `.csproj`, which could be missing if it was created on a different computer and ignored by git.
-1. If you find the `.csproj` has different name, which might happen on Windows, you can rename the preferences to match the file that you actually have and click Generate again.
-
+1. Open the project in Visual Studio or MonoDevelop.  This may regenerate the `.csproj`, which could be missing if it was created on a different computer and ignored by git. If the 
+2. If you find the `.csproj` has different name, which might happen on Windows, you can rename the preferences to match the file that you actually have and click Generate again.
+3. If you are using Visual Studio,try temporarily changing your default External Script Editor by navigating to Edit->Preferences->External Tools. Change the default tool from Visual Studio to Mono Develop, create a script and open it from inside the project view. The .csproj file should now be generated/ You can change the default External Editing tool back to Visual Studio.
 # Step 3 - Create your first component
 
 For this example we will only need one component. It's going to store the message we want to print to the console. Let's create create a new folder inside "Source" called "Components". Create a new C# script called DebugMessageComponent and clear the code Unity has generated for you.
