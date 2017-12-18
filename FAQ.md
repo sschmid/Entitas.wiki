@@ -2,6 +2,7 @@
 
 ***
 
+* [How do I fix .csproj file not found error?](#csproj-missing)
 * [How do I regenerate code when there are compile errors?](#generate-errors)
 * [How do I fix "Could not load file or assembly" error?](#assembly-file-error)
 * [Should I store references to entities inside components?](#component-reference-entity)
@@ -9,6 +10,13 @@
 * [How to create custom CodeGenerator?](#custom-codegenerator)
 
 ***
+
+## <a name="csproj-missing">Q: How do I fix .csproj file not found error?
+When you click Generate, if you get an error that the `.csproj` was not found, you can try a couple things:
+1. Open the project in Visual Studio or MonoDevelop.  This may regenerate the `.csproj`, which could be missing if it was created on a different computer and ignored by git.
+
+2. If you find the `.csproj` has different name, which might happen on Windows, you can rename the preferences to match the file that you actually have and click Generate again.
+3. If you are using Visual Studio,try temporarily changing your default External Script Editor by navigating to Edit->Preferences->External Tools. Change the default external scripting tool from Visual Studio to Mono Develop, create a script and open it from inside the project view (or open an already existing one). The .csproj file should now be generated. You can now change the default External Editing tool back to Visual Studio.
 
 ## <a name="generate-errors">Q: How do I regenerate code when there are compile errors?
 A: Entitas code generation uses reflection, so it requires a solution with no compile errors. Renaming or editing components break links in generated code and cause compile errors, preventing you from regenerating your code. So you will have to first fix any compile errors before you will be able to regenerate your code.
