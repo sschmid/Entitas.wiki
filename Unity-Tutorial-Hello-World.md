@@ -1,31 +1,21 @@
 # Introduction
 
-This tutorial will teach how to create a simple "Hello World!" program in Unity with Entitas. The aim is to familiarize you with the different pieces that make up an Entitas program, how they interact with eachother and how to structure your code for an Entitas project. This should help you get more out of the various [Example Projects](https://github.com/sschmid/Entitas-CSharp/wiki/Example-projects). 
+This tutorial will teach how to create a simple "Hello World!" program in Unity with Entitas. The aim is to familiarize you with the different pieces that make up an Entitas program, how they interact with eachother and how to best structure your code.
 
-This will seem like an awful lot of work for such a simple program, but my intention is to show you the "Entitas Way". The benefit of doing things this way may not be obvious at first, but a little imagination should allow you to see how structuring your code like this can allow you to add and remove functionality from your game with relatively little pain. To this end I've included some bonus steps that extend the functionality slightly. You should be able to see how easy it is to plug them into our existing game once we've done the initial legwork to set up the project.
+This will seem like an awful lot of work for such a simple program, but my intention is to show you the "Entitas Way". The benefit of doing things this way may not be obvious at first, but a little imagination should allow you to see how structuring your code like this can allow you to add and remove functionality from your game with relatively little pain. 
 
-### Unity Project Files
+To this end I've included some bonus steps that extend the functionality slightly. You should be able to see how easy it is to plug them into our existing game once we've done the initial legwork to set up the project.
+
+### Project Files
 The finished unity project can be downloaded from github [here](https://github.com/FNGgames/Entitas-Hello-World-Unity-Example)
 
-# Step 1 - Install Entitas
+# Prerequisite
 
-1. Create a new Unity Project.
-2. Download [**Entitas-Unity.zip**](https://github.com/sschmid/Entitas-CSharp/blob/master/Build/deploy/Entitas-Unity.zip?raw=true). 
-3. Unzip and move the `Entitas` folder the  into your project's Assets folder. Feel free to drop them in a sub folder to keep your project organised. (Keep in mind that other folders like 'Documents', 'Migration', 'CodeGenerator' and '.md' files are not to be imported.)
+Before we can begin we will need to have a new empty Unity project with the latest version of Entitas installed. Check out the [[step-by-step guide|Using-Entitas-with-Unity]] if you need help with that.
 
-# Step 2 - Generate Contexts
+# Step 1 - Create your first component
 
-Before you create any components or systems you must open the menu Tools->Entitas->Preferences and click Auto Import in the Entitas window. Entitas will create the default folder system for the generated code. You can find it under 'Sources/Generated'.
-
-It's also time to define our contexts. In this example we will only use the Game context, but it is okay to keep the default GameState and Input contexts as they are. set Data Providers, Code Generators, and Post Processors to "Everything". Click Generate. You should now have some new folders and files in your generated folder and a message in the console letting you know what's been done. Now we have what we need to start writing components.
-
-![Folder Structure](http://i.imgur.com/ltUYXcU.png)
-
-*The desired folder structure after code generation*
-
-# Step 3 - Create your first component
-
-For this example we will only need one component. It's going to store the message we want to print to the console. Let's create create a new folder inside "Source" called "Components". Create a new C# script called DebugMessageComponent and clear the code Unity has generated for you.
+For this example we will only need one component. It's going to store the message we want to print to the console. Let's create create a new folder inside _Sources_ called "Components" and inside this new folder create a new C# script called "DebugMessageComponent".
 
 **DebugMessageComponent.cs**
 ```csharp
@@ -40,7 +30,7 @@ public class DebugMessageComponent : IComponent
 
 Save your file, go back to Unity, wait for the compiler to complete, then click Generate again. You should now have a file inside your generated folder called GameDebugMessageComponent.cs (in Generated -> Game -> Components).  
 
-# Step 4 - Create your first System
+# Step 2 - Create your first System
 
 We need a system to listen out for entities with this component added. We don't need it to update every frame, and we only care when an entity has been added - after that we can forget about it. ReactiveSystems are perfect for this.
 
@@ -84,7 +74,7 @@ public class DebugMessageSystem : ReactiveSystem<GameEntity>
 }
 ```
 
-# Step 5 - Create a "Hello World!" System
+# Step 3 - Create a "Hello World!" System
 
 We now have a component to hold the message data and a system to print the message whenever that component is added to an entity. We now need to create a system to generate the "Hello World!" message. We'll use an Initialize System since we want it to be created at the start of our program.
 
@@ -113,7 +103,7 @@ public class HelloWorldSystem : IInitializeSystem
 }
 ```
 
-# Step 6 - Bring your systems together into a Feature
+# Step 4 - Bring your systems together into a Feature
 
 Features are there to keep your systems organised. They also provide neat visual debugging tools for your systems and keep them visually separated for inspection in your Unity hierarchy. Let's put our two systems together into a feature now. The order in which we add them will define the order in which they get executed when the program runs. Features require that you implement a constructor, where you can use the `Add()` method to add your systems.
 
@@ -131,9 +121,9 @@ public class TutorialSystems : Feature
 }
 ```
 
-# Step 7 - Putting it all together
+# Step 5 - Putting it all together
 
-To make all this code actually execute we need to create a `MonoBehaviour` that we can add to an object in our Unity hierarchy. In your Source folder, create a new C# script and name it `GameController.cs`. This is our point of entry. It's responsible for creating, initializing and executing the systems. 
+To make all this code actually execute we need to create a `MonoBehaviour` that we can add to an object in our Unity hierarchy. In your Sources folder, create a new C# script and name it `GameController.cs`. This is our point of entry. It's responsible for creating, initializing and executing the systems. 
 
 **GameController.cs**
 ```csharp
