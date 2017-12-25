@@ -98,6 +98,7 @@ public class GameController : MonoBehaviour
     }
 }
 ```
+**Note:** The IId interface will only be generated if the component has multiple contexts, such as `[Game, Input, Ui]` in the example.  If it is only in a single context, EG `[Game]` it will not generate the Interface.
 
 To find an entity using its ID, call `context.GetEntityWithId(id);`. If it is null the entity was not found.
 
