@@ -15,3 +15,6 @@ Code generator by [Vlad Pazych](https://github.com/vladpazych). Gentitas is a fa
 
 ## [[Entitas Blueprints (deprecated)|Entitas Blueprints]]
 Originally created by [Nick Pruehs](https://github.com/npruehs/Entitas-Blueprints-CSharp), blueprints allow developers to create entities in Unity in a very similar manner to prefabs, instead of through pure code. Unfortunately the current implementation has many drawbacks and this has caused [Simon Schmid](https://github.com/sschmid) to deprecate the feature for now ([#390](https://github.com/sschmid/Entitas-CSharp/issues/390)).
+
+## [Entitas VS](https://marketplace.visualstudio.com/items?itemName=nbreum.entitas-vs)
+Extension for Visual Studio that makes code generation with Entitas smoother. Code generation runs when files in a specified folder has been saved. Useful if you do not want to manually type in a command or press a key to generate files for Entitas. **Note: recommended is to use the Roslyn generator.**
