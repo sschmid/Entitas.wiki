@@ -34,11 +34,11 @@ alt="" width="300" border="10" />
 ## ["Hello, World!"](https://github.com/sschmid/Entitas-CSharp/wiki/Unity-Tutorial-Hello-World)
 This tutorial will teach how to create a simple "Hello World!" program in the Unity game engine with Entitas. The aim is to familiarize you with the different pieces that make up the Entitas framework, how they interact with each other, and how to structure your code inside an Entitas project. Best place to start if you're an experienced Unity developer that's new to Entitas.
 
-## [Generate Your First Component](https://github.com/sschmid/Entitas-CSharp/wiki/Generate-your-first-component)
-This simple tutorial shows you how to create a simple component, entity, system and game controller using the Entitas code generator in Unity.
-
 ## [Simple View and Movement](https://github.com/sschmid/Entitas-CSharp/wiki/Unity-Tutorial---Simple-Entity-View-and-Movement) 
 As part of this tutorial you will see how to represent game state in Entitas (as components) and how to render that game state using Unity functionality (via systems). You'll also see how to pass Unity user-input into components that other systems can react to and carry out related game logic. Finally you'll implement a very simple AI system that allows entities to carry out movement commands issued by mouse clicks.
+
+## [Generate Your First Component](https://github.com/sschmid/Entitas-CSharp/wiki/Generate-your-first-component)
+This simple tutorial shows you how to create a simple component, entity, system and game controller using the Entitas code generator in Unity.
 
 ## [MultiReactiveSystems](https://github.com/sschmid/Entitas-CSharp/wiki/MultiReactiveSystem-Tutorial)
 A simple tutorial to show you how to create MultiReactiveSystems - systems that operate over multiple contexts. These are extremely useful for boiler-plate systems that will be required throughout your game, and help eliminate the need for many separate systems that are identical but for the context-specific types declared in the code.
