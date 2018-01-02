@@ -56,7 +56,7 @@ Create some Systems. Passing your contexts into these systems when you create th
 Create a GameController script and attach it to an empty GameObject in your scene
 
 ```csharp
-public class GameController : Monobehaivour {
+public class GameController : MonoBehaviour{
 
     void Start() {
         var contexts = Contexts.sharedInstance;    
