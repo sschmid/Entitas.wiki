@@ -170,7 +170,6 @@ With the `GameObject`s in place, we can handle the sprites. This system reacts t
 ```csharp
 using System.Collections.Generic;
 using Entitas;
-using Entitas.Unity;
 using UnityEngine;
 
 public class RenderSpriteSystem : ReactiveSystem<GameEntity>
