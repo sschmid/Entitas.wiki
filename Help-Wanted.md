@@ -3,3 +3,4 @@ This is a list of wiki pages that have become inaccurate or obsolete due to rece
 ## Pages Needing Work
 * [[Unity integration|Unity-integration]]
 * [[Generate your first component|Generate-your-first-component]]
+* [[Code Generator|Code-Generator]]
