@@ -8,7 +8,6 @@
 - [[Cookbook|https://github.com/mzaks/EntitasCookBook]]
 - [[Examples|Example-projects]]
 - [[Add-ons|Tools-and-Extensions]]
-- [[Roadmap|Roadmap]]
 
 ### Manual
 
@@ -17,4 +16,7 @@
 - [[Attributes|Attributes]]
 - [[Code Generator|Code-Generator]]
 - [[Unity Setup Guide|Using-Entitas-with-Unity]]
-- [[Unity integration|Unity-integration]]
+
+### Other
+- [[Roadmap|Roadmap]]
+- [[Wiki Help Needed|Help-Wanted]]
