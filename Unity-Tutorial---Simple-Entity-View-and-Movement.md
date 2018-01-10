@@ -12,7 +12,7 @@ To start we will need to have a new empty Unity project setup for 2D with the la
 
 # Step 1 - Setup Folders
 
-Create a new folder called "Game Code" and inside it create two additional folders called "Components" and "Systems". This is where we will store our created Entitas components and systems reflectively. 
+Create a new folder called "Game Code" and inside it create two additional folders called "Components" and "Systems". This is where we will store our created components and systems respectively.
 
 # Step 2 - Components
 
