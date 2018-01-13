@@ -1,6 +1,12 @@
-On this page you will find a collection of example projects built with Entitas and the [Unity engine](https://unity3d.com/) to help you get started and learn the basics.
+On this page you will find a collection of example projects built with Entitas and the [Unity engine](https://unity3d.com/) to help you learn how to create games and applications with Entitas. 
 
-## [» Match One (Entitas 0.45.1)](https://github.com/sschmid/Match-One)
+## Notice
+Many of these examples were created with older versions of Entitas and may require extensive refactoring to get running with the most recent version of Entitas. Please consult the [upgrade guide](https://github.com/sschmid/Entitas-CSharp/blob/master/EntitasUpgradeGuide.md) for help with this and to see what's changed. It's also recommended to upgrade projects incrementally to avoid major compatibility problems.
+
+## [» RTS Template (Entitas 0.46.3)](https://github.com/ShadeSlider/Entitas-RTS-Template)
+This project illustrates basic configuration management. Saving and loading configuration data through JSON. User input processing. Initializing entities from GameObjects in the scene, and much more!
+
+## [» Match One (Entitas 0.47.0)](https://github.com/sschmid/Match-One)
 <img align="right" src="https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Match-One.png" alt="Entitas-Match-One" height="240"> 
 
 Simple CandyCrush-like game, except it's a match one. For an in-depth walk-through of the project watch the [Unite Europe 2015 talk](https://www.youtube.com/watch?v=1wvMXur19M4) this project was built for, but please be aware that recent versions of Entitas have renamed `Pool` to `Context`. So all references in the video to the _pool_ now actually refer to the _context_.
