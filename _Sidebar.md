@@ -1,13 +1,15 @@
-### Getting Started
+### Main
 
 - [[Home|Home]]
 - [[Introduction|Introduction to Entitas]]
-- [[Showcase|#madeWithEntitas]]
+- [[Showcase|Made-With-Entitas]]
+- [[Installation|Unity-Installation-Guide]]
 - [[Tutorials|Tutorials]]
+- [[Examples|Example-projects]]
 - [[FAQ|FAQ]]
 - [[Cookbook|https://github.com/mzaks/EntitasCookBook]]
-- [[Examples|Example-projects]]
-- [[Add-ons|Tools-and-Extensions]]
+- [[Extensions|Tools-and-Extensions]]
+- [[Roadmap|https://waffle.io/sschmid/Entitas-CSharp]]
 
 ### Manual
 
@@ -15,8 +17,6 @@
 - [[Systems|Systems]]
 - [[Attributes|Attributes]]
 - [[Code Generator|Code-Generator]]
-- [[Unity Setup Guide|Using-Entitas-with-Unity]]
 
 ### Other
-- [[Roadmap|Roadmap]]
 - [[Wiki Help Needed|Help-Wanted]]
