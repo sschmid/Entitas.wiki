@@ -10,13 +10,11 @@ Next create a new folder in the root of your Unity project to hold the Entitas a
 ![Libraries folder](https://user-images.githubusercontent.com/7953130/33789197-de74aab6-dc44-11e7-8867-f57928810040.png)
 
 # Step 2 - Import and Setup Entitas
-Download the latest release of [Entitas-Unity](https://github.com/sschmid/Entitas-CSharp/blob/master/Build/deploy/Entitas-Unity.zip?raw=true). Open the zip file and drag and drop the folder named **Entitas** into the folder in your Unity project you created earlier. This is the only folder we need to import into Unity. The other files and folders are not for use inside Unity and might even cause errors if imported!
-
-![Entitas zip folders](https://user-images.githubusercontent.com/7953130/33789205-e9997e3a-dc44-11e7-8938-22fdc9f1c84e.png)
+Download the latest **Entitas.zip** from the [releases](https://github.com/sschmid/Entitas-CSharp/releases) section. Open the file and drag and drop the folder named `Entitas` (located under Assets/Entitas) into the folder in your Unity you created earlier.
 
 ![Unity folders after import](https://user-images.githubusercontent.com/7953130/33789199-e1e9bce0-dc44-11e7-933d-6a5a0b006a77.png)
 
-Now go to the toolbar and select **Tools>Entitas>Preferences** to open the Entitas preferences window.
+Wait for Unity to recompile and you should now see a new section on the toolbar titled **Tools**, select that and choose **Entitas>Preferences** to open the Entitas preferences window.
 
 ![Entitas menu](https://user-images.githubusercontent.com/7953130/34133684-2c3360a8-e424-11e7-80fc-5eae8e743ba9.png)
 
