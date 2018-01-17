@@ -38,7 +38,7 @@ See also: [Code Generator](https://github.com/sschmid/Entitas-CSharp/wiki/Code-G
 ## <a name="csproj-missing">Q: How do I fix "Could Not Find .csproj" error message?
 A: This error message means that either the project path is incorrect or the file doesn't exist.
 
-First insure that a project file does exist by going to the toolbar and selecting **Assets>Open C# Project**. Doing this will generate a new file if one doesn't already exist. Then right-click on the **Assets** folder in the Unity project window and select **Show in Explorer** and insure that the file found there ends with `.csproj` actually matches the file name set in the Entitas project path.
+First ensure that a project file does exist by going to the toolbar and selecting **Assets>Open C# Project**. Doing this will generate a new file if one doesn't already exist. Then right-click on the **Assets** folder in the Unity project window and select **Show in Explorer** and insure that the file found there ends with `.csproj` actually matches the file name set in the Entitas project path.
  
 <img src="https://user-images.githubusercontent.com/7953130/34135325-fb44caea-e42d-11e7-89e9-c6690d149b9a.png"/>
 
