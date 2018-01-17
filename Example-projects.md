@@ -1,10 +1,7 @@
 On this page you will find a collection of example projects built with Entitas and the [Unity engine](https://unity3d.com/) to help you learn how to create games and applications with Entitas. 
 
 ## Notice
-Many of these examples were created with older versions of Entitas and may require extensive refactoring to get running with the most recent version of Entitas. Please consult the [upgrade guide](https://github.com/sschmid/Entitas-CSharp/blob/master/EntitasUpgradeGuide.md) for help with this and to see what's changed. It's also recommended to upgrade projects incrementally to avoid major compatibility problems.
-
-## [» RTS Template (Entitas 0.46.3)](https://github.com/ShadeSlider/Entitas-RTS-Template)
-This project illustrates basic configuration management. Saving and loading configuration data through JSON. User input processing. Initializing entities from GameObjects in the scene, and much more!
+The Match One example is regularly updated when a new Entitas version is released and is always up-to-date. Many of these examples were created with older versions of Entitas and may require extensive refactoring to get running with the most recent version of Entitas. Please consult the [upgrade guide](https://github.com/sschmid/Entitas-CSharp/blob/master/EntitasUpgradeGuide.md) for help with this and to see what's changed. It's also recommended to upgrade projects incrementally to avoid major compatibility problems.
 
 ## [» Match One (Entitas 0.47.0)](https://github.com/sschmid/Match-One)
 <img align="right" src="https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Match-One.png" alt="Entitas-Match-One" height="240"> 
@@ -16,6 +13,9 @@ Simple CandyCrush-like game, except it's a match one. For an in-depth walk-throu
 - How to use reactive systems to only process changed entities.
 - Usage of EntityIndex for super fast entity access.
 - How to use multiple contexts to reduce the memory footprint of each entity.
+
+## [» RTS Template (Entitas 0.46.3)](https://github.com/ShadeSlider/Entitas-RTS-Template)
+This project illustrates basic configuration management. Saving and loading configuration data through JSON. User input processing. Initializing entities from GameObjects in the scene, and much more!
 
 ## [» Shmup (Entitas 0.35.0)](https://github.com/sschmid/Entitas-Shmup)
 <img align="right" src="https://github.com/sschmid/Entitas-CSharp/raw/develop/Readme/Images/Entitas-Shmup.png" alt="Entitas-Shmup" height="320">
