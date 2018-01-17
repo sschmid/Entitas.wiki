@@ -4,6 +4,7 @@ The code generator currently supports the following attributes to be used with c
 - **[Context]**: You can use this attribute to make a component be available only in the specified context(s); e.g., `[MyContextName]`, `[Enemies]`, `[UI]`, etc. Improves memory footprint. It can also create components.
 - **[Unique]**: The code generator will provide additional methods to ensure that up to a maximum of one entity with this component exists.
 - **[UniquePrefix]**: Can be used to support custom prefixes for flag components only.
+- **[PrimaryEntityIndex]**: Can be used to limit entities to a unique component value.
 - **[CustomComponentName]**: Generates multiple components with different names for one class or interface.
 - **[DontGenerate]**: The code generator will not process components with this attribute.
 
@@ -117,6 +118,25 @@ entity.isDestroy = true;
 With the `[UniquePrefix]` attribute:
 ```CSharp
 entity.flagDestroy = true;
+```
+## PrimaryEntityIndex
+
+Using this attribute on a component value will prevent duplicates of that value being used when adding that component to an entity.  In addition, an accessor function will be added to the appropriate context to allow you to quickly find an entity with a value you are looking for.
+
+### Example
+
+```CSharp
+using Entitas;
+using Entitas.CodeGeneration.Attributes;
+
+// Core component to provide a name.  Will only allow a single entity with that name.
+[Game]
+public class NameComponent : IComponent {
+    [PrimaryEntityIndex]
+    public string value;
+}
+
+// Can use Game.GetEntityWithName(string);
 ```
 
 ## CustomComponentName
