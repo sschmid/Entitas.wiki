@@ -3,7 +3,7 @@
 ***
 
 * [How do I regenerate code when there are compile errors?](#generate-errors)
-* [How do I fix .csproj file not found error message?](#csproj-missing)
+* [How do I fix "Could Not Find .csproj" error message?](#csproj-missing)
 * [How do I fix "Could not load file or assembly" error?](#assembly-file-error)
 * [Should I store references to entities inside components?](#component-reference-entity)
 * [I created specific assemblies and now components aren't being generated](#assemblies-no-components)
@@ -35,7 +35,7 @@ See also: [Code Generator](https://github.com/sschmid/Entitas-CSharp/wiki/Code-G
 
 ***
 
-## <a name="csproj-missing">Q: How do I fix .csproj file not found error?
+## <a name="csproj-missing">Q: How do I fix "Could Not Find .csproj" error message?
 A: This error message means that either the project path is incorrect or the file doesn't exist.
 
 First insure that a project file does exist by going to the toolbar and selecting **Assets>Open C# Project**. Doing this will generate a new file if one doesn't already exist. Then right-click on the **Assets** folder in the Unity project window and select **Show in Explorer** and insure that the file found there ends with `.csproj` actually matches the file name set in the Entitas project path.
