@@ -1,40 +1,32 @@
 This page contains detailed step-by-step instructions on setting up Entitas with the Unity game engine. If you still have questions after reading through this then please check out the [[FAQ]], ask for help in the [chat](https://gitter.im/sschmid/Entitas-CSharp), or crate a new issue.
 
 # Step 1 - Prepare New Unity Project
-First create a new empty Unity project and open it. Now we need to generate some additional Unity files that are necessary before Entitas can function properly. Go to the toolbar and select **Assets>Open C# Project**. This will generate a new solution file and some script assemblies for Unity (these are hidden form the Unity editor) as well as open the default script editor (Visual Studio, MonoDevelop, etc.). You can then close or minimize the script editor after it opens, since we will not need it during setup.
+Create and open a new Unity project. Then go to the Unity toolbar and select **Assets>Open C# Project**. This will open the default code editor associated with Unity and generate script assemblies needed by Entitas. You can then close or minimize the editor since we won't need it during setup.
 
 ![Open C# Project Menu](https://user-images.githubusercontent.com/7953130/34133645-f4da0058-e423-11e7-848c-0b1353c7fa10.png)
 
-Next create a new folder in the root of your Unity project to hold the Entitas add-on. This is commonly named "Libraries" in most examples, but you can name it anything you want.
+### Optional
+Create a new folder in the root of your Unity project to hold the Entitas add-on. This is commonly named "Libraries" in most examples, but you can name it anything you want.
 
 ![Libraries folder](https://user-images.githubusercontent.com/7953130/33789197-de74aab6-dc44-11e7-8867-f57928810040.png)
 
 # Step 2 - Import and Setup Entitas
-Download the latest **Entitas.zip** from the [releases](https://github.com/sschmid/Entitas-CSharp/releases) section. Open the file and drag and drop the folder named `Entitas` (located under Assets/Entitas) into the folder in your Unity you created earlier.
+Download the latest **Entitas.zip** found in [Releases](https://github.com/sschmid/Entitas-CSharp/releases) then open it and drag and drop the folder named `Entitas` (located under Assets/Entitas) into the folder you created earlier or into the root of your Unity project.
 
 ![Unity folders after import](https://user-images.githubusercontent.com/7953130/33789199-e1e9bce0-dc44-11e7-933d-6a5a0b006a77.png)
 
-Wait for Unity to recompile and you should now see a new section on the toolbar titled **Tools**, select that and choose **Entitas>Preferences** to open the Entitas preferences window.
+Wait for Unity to reload and you should now see a new section on the toolbar titled **Tools**, select that and choose **Entitas>Preferences** to open the Entitas preferences window.
 
 ![Entitas menu](https://user-images.githubusercontent.com/7953130/34133684-2c3360a8-e424-11e7-80fc-5eae8e743ba9.png)
 
-In the Entitas preferences window press the button labeled **Auto Import**, you will then see a warning message, just select **Continue and overwrite** and all fields in the preferences window should now be setup for you.
+In the Entitas preferences window press the button labeled **Auto Import**. You will then see a warning message, just select **Continue and overwrite** and all settings in the preferences window should now be automatically setup for you.
 
 <img src="https://user-images.githubusercontent.com/233700/32833491-5381fc6c-c9ff-11e7-99ac-cccc60957596.png" width="450" />
 
-# Step 3 - Verify Project Path
-At this point it's very important that we make sure the project path in Entitas preferences is setup correctly or Entitas will not function in the next step. 
+# Step 3 - Test Code Generator
+Press the big green button labeled **Generate** in the preferences window or use the hotkey **Shift+Ctrl+G** to verify that everything is setup correctly and to generate your first code. 
 
-The default project path is set to **Assembly-CSharp.csproj**. However, if you are using Visual Studio or some other IDE the actual project file will most likely be named after the Unity project itself. You can verify the actual `.csproj` file name by right-clicking on the `Assets` folder in the Unity project window and selecting **Show in Explorer**. Then just insure that the project file name you see in that folder actual matches the file name in the Entitas project path. 
-
-<img src="https://user-images.githubusercontent.com/7953130/34135325-fb44caea-e42d-11e7-89e9-c6690d149b9a.png"/>
-
-If this path is not set correctly you will get a **file not found** error message in the next step.
-
-# Step 4 - Test Code Generator
-Press the big green button labeled **Generate** in the preferences window or use the hotkey **Shift+Ctrl+G** to verify that the code generator is setup correctly and to generate the core files Entitas needs to function. 
-
-If everything was setup correctly you will see a log message in the console and a new generated folder inside your Unity project containing all the Entitas generated files. By default this is located at **Sources/Generated**.
+If everything is working you should see a message in the console and a new folder inside your Unity project containing all generated files. By default this is located at **Sources/Generated**. If you get an error message instead, please read the [[FAQ|FAQ]] for solutions to common issues.
 
 ![Generated Code folder](https://user-images.githubusercontent.com/7953130/33789463-885bc158-dc46-11e7-8eb1-7e1cea83f38c.png)
 
