@@ -2,8 +2,8 @@
 
 ***
 
-* [How do I fix .csproj file not found error?](#csproj-missing)
 * [How do I regenerate code when there are compile errors?](#generate-errors)
+* [How do I fix .csproj file not found error message?](#csproj-missing)
 * [How do I fix "Could not load file or assembly" error?](#assembly-file-error)
 * [Should I store references to entities inside components?](#component-reference-entity)
 * [I created specific assemblies and now components aren't being generated](#assemblies-no-components)
@@ -11,34 +11,36 @@
 
 ***
 
-## <a name="csproj-missing">Q: How do I fix .csproj file not found error?
-When you click Generate, if you get an error that the `.csproj` was not found, you can try a couple things:
-1. Open the project in Visual Studio or MonoDevelop.  This may regenerate the `.csproj`, which could be missing if it was created on a different computer and ignored by git.
-
-2. If you find the `.csproj` has different name, which might happen on Windows, you can rename the preferences to match the file that you actually have and click Generate again.
-3. If you are using Visual Studio,try temporarily changing your default External Script Editor by navigating to Edit->Preferences->External Tools. Change the default external scripting tool from Visual Studio to Mono Develop, create a script and open it from inside the project view (or open an already existing one). The .csproj file should now be generated. You can now change the default External Editing tool back to Visual Studio.
-
 ## <a name="generate-errors">Q: How do I regenerate code when there are compile errors?
 A: Entitas code generation uses reflection, so it requires a solution with no compile errors. Renaming or editing components break links in generated code and cause compile errors, preventing you from regenerating your code. So you will have to first fix any compile errors before you will be able to regenerate your code.
 
 ### Component Editing Guide
-You **can** rename component fields safely without regeneration as long as you apply rename-refactoring (i.e. you change the name in the rest of your code base at the same time). 
+You _can_ rename component fields safely without regeneration as long as you apply rename-refactoring (i.e. you change the name in the rest of your code base at the same time). 
 
-You **cannot** rename components or add/delete fields in components without breaking the generated code. Here is a guide to dealing with this problem:
+You _cannot_ rename components or add/delete fields in components without breaking the generated code. Here is a guide to dealing with this problem:
 
-1. Create a folder called "StreamingAssets" in your assets folder (or just create a folder outside of your unity project where your code won't be compiled).
-2. Move all your Entitas code (Components/Systems/GameController) into this folder leaving only your "Generated" folder, where entitias generated code is found.
-3. Delete the entire contents of the generated folder, but leave the folder itself in place.
-4. Generate (this will create the contexts and feature classes again.
-5. Move your components back to their original location and perform your renaming and refactoring.
-6. Generate again (this creates all the component files)
-7. Move the rest of your code (Systems/GameController) back into your project.
+1. Create a new folder and name it **StreamingAssets** (anything placed in this folder wont compile).
+2. Move all non-generated code into this new folder (e.g. custom components, systems, GameController, etc.).
+3. Delete the entire contents of the generated folder. 
+4. Generate new code (this will create new contexts and features).
+5. Move your components back to their original location and perform refactoring.
+6. Generate code again (this will create new component files).
+7. Move the rest of your code back into your project.
 8. Fix errors in your systems if the changes you made cause any.
 9. Your done!
 
-This process is a workaround until we have the Roslyn code generator. It is not ideal, but the whole process only takes a minute or so once you've done it a few times. See also: [Code Generator - Compile Errors](https://github.com/sschmid/Entitas-CSharp/wiki/Code-Generator#fixing-compilation-errors)
+Alternatively, you can eliminate these steps and the issue itself entirely when refactoring by using the new Roslyn code generator available on the [Asset Store](http://u3d.as/NuJ).
+
+See also: [Code Generator](https://github.com/sschmid/Entitas-CSharp/wiki/Code-Generator#fixing-compilation-errors)
 
 ***
+
+## <a name="csproj-missing">Q: How do I fix .csproj file not found error?
+A: This error message means that either the project path is incorrect or the file doesn't exist.
+
+First insure that a project file does exist by going to the toolbar and selecting **Assets>Open C# Project**. Doing this will generate a new file if one doesn't already exist. Then right-click on the **Assets** folder in the Unity project window and select **Show in Explorer** and insure that the file found there ends with `.csproj` actually matches the file name set in the Entitas project path.
+ 
+<img src="https://user-images.githubusercontent.com/7953130/34135325-fb44caea-e42d-11e7-89e9-c6690d149b9a.png"/>
 
 ## <a name="assembly-file-error">Q: How do I fix "Could not load file or assembly" error?
 
@@ -106,7 +108,7 @@ To find an entity using its ID, call `context.GetEntityWithId(id);`. If it is nu
 
 ## <a name="assemblies-no-components">Q: I created specific assemblies (xx.assembly.json) and now components aren't being generated.
 
-A: Entitas doesn't know about your assemblies. In *Tools -> Entitas -> Preferences*, make sure you add your newly generated assembly files paths to the "Assemblies" field (separated by a comma)
+A: Entitas doesn't know about your assemblies. Go to **Tools>Entitas>Preferences** and make sure you add your newly generated assembly files path to the assemblies field (separated by a comma)
 
 ![code_generator_first_setup_highlight2](https://user-images.githubusercontent.com/7953130/28749961-287099e6-74a7-11e7-886a-027fb1889c5f.png)
 
