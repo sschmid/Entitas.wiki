@@ -5,6 +5,7 @@ The code generator currently supports the following attributes to be used with c
 - **[Unique]**: The code generator will provide additional methods to ensure that up to a maximum of one entity with this component exists.
 - **[UniquePrefix]**: Can be used to support custom prefixes for flag components only.
 - **[PrimaryEntityIndex]**: Can be used to limit entities to a unique component value.
+- **[EntityIndex]**: Can be used to search for entities with a component value.
 - **[CustomComponentName]**: Generates multiple components with different names for one class or interface.
 - **[DontGenerate]**: The code generator will not process components with this attribute.
 
@@ -136,7 +137,22 @@ public class NameComponent : IComponent {
     public string value;
 }
 
-// Can use Game.GetEntityWithName(string);
+// Can use Game.GetEntityWithName("Foo");
+```
+
+## EntityIndex
+
+Using this attribute on a component value will allow you to search the context for all entities with the component attached and specific values.
+
+### Example
+
+```Csharp
+[Game]
+public class FactionComponent : IComponent {
+    [EntityIndex]
+    public string name;
+}
+// Can now use Game.GetEntitiesWithFaction("Player");
 ```
 
 ## CustomComponentName
