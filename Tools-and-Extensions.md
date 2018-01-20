@@ -15,3 +15,5 @@
 * [**Unity Project Template**](https://github.com/RivelloMultimediaConsulting/EntitasTemplate) - Simple Unity project template, designed as a starting point for new Entitas projects
 
 * **[[Entitas Blueprints|Entitas Blueprints]]** - Build entities in the Unity editor instead of through code, just like prefabs.
+
+* [**EntProto**](https://github.com/c0ffeeartc/EntProto) - Alternative to Entitas Blueprints
