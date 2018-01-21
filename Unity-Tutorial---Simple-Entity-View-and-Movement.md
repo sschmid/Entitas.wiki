@@ -420,7 +420,7 @@ public class EmitInputSystem : IInitializeSystem, IExecuteSystem
             _leftMouseEntity.ReplaceMouseUp(mousePosition);
         
 
-        // left mouse button
+        // right mouse button
         if (Input.GetMouseButtonDown(1))
             _rightMouseEntity.ReplaceMouseDown(mousePosition);
         
