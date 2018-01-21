@@ -357,8 +357,6 @@ The feature that holds the above system will be called "MovementSystems":
 
 *MovementSystems.cs* (feature)
 ```csharp
-using Entitas;
-
 public class MovementSystems : Feature
 {
     public MovementSystems(Contexts contexts) : base("Movement Systems")
