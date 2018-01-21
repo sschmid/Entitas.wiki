@@ -351,7 +351,7 @@ public class MoveSystem : IExecuteSystem, ICleanupSystem
 }
 ```
 
-## MovementtSystems (feature)
+## MovementSystems (feature)
 
 The feature that holds the above system will be called "MovementSystems":
 
