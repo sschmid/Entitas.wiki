@@ -20,7 +20,7 @@ You _can_ rename component fields safely without regeneration as long as you app
 You _cannot_ rename components or add/delete fields in components without breaking the generated code. Here is a guide to dealing with this problem:
 
 1. Create a new folder and name it **StreamingAssets** (anything placed in this folder wont compile).
-2. Move all non-generated code into this new folder (e.g. custom components, systems, GameController, etc.).
+2. Move all non-generated code into this new folder (e.g. Components, Systems, GameController, etc.).
 3. Delete the entire contents of the generated folder. 
 4. Generate new code (this will create new contexts and features).
 5. Move your components back to their original location and perform refactoring.
@@ -38,7 +38,7 @@ See also: [Code Generator](https://github.com/sschmid/Entitas-CSharp/wiki/Code-G
 ## <a name="csproj-missing">Q: How do I fix "Could Not Find .csproj" error message?
 A: This error message means that either the project path is incorrect or the file doesn't exist.
 
-First ensure that a project file does exist by going to the toolbar and selecting **Assets>Open C# Project**. Doing this will generate a new file if one doesn't already exist. Then right-click on the **Assets** folder in the Unity project window and select **Show in Explorer** and ensure that the file found there ends with `.csproj` actually matches the file name set in the Entitas project path.
+First ensure that a project file already exist by selecting **Assets>Open C# Project** from the toolbar. Doing this will generate a new project file if one doesn't already exist. Then right-click on the **Assets** folder in the Unity project window and select **Show in Explorer** and ensure that the file found there that ends with `.csproj` matches the file name set in the Entitas project path (e.g. "Assembly-CSharp.csproj").
  
 <img src="https://user-images.githubusercontent.com/7953130/34135325-fb44caea-e42d-11e7-89e9-c6690d149b9a.png"/>
 
