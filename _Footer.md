@@ -1,18 +1,8 @@
-**New to Entitas?** Check out the [[Introduction to Entitas|Introduction to Entitas]].
+**Guides:** 
+[[Introduction|Introduction to Entitas]] - [[Installation|Unity Installation Guide]] - [Upgrading](https://github.com/sschmid/Entitas-CSharp/blob/master/EntitasUpgradeGuide.md)  - [[FAQ|FAQ]] - [Cookbook](https://github.com/mzaks/EntitasCookBook) - [Contributing](https://github.com/sschmid/Entitas-CSharp/blob/master/CONTRIBUTING.md) 
 
-**Need help?** Read the [[FAQ|FAQ]] for answers to common question, [chat](https://gitter.im/sschmid/Entitas-CSharp) with the community or open an [issue](https://github.com/sschmid/Entitas-CSharp/issues)!
-
-All releases of Entitas with download links can be found in the [release](https://github.com/sschmid/Entitas-CSharp/releases) section.
-
-Please carefully read and follow the [EntitasUpgradeGuide](https://github.com/sschmid/Entitas-CSharp/blob/master/EntitasUpgradeGuide.md) before upgrading from an older version of Entitas.
-
-Be sure to read the [CONTRIBUTING](https://github.com/sschmid/Entitas-CSharp/blob/master/CONTRIBUTING.md)
-guidelines before reporting a new [issue](https://github.com/sschmid/Entitas-CSharp/issues) or opening a [pull request](https://github.com/sschmid/Entitas-CSharp/pulls).
-
-***
-### IMPORTANT UPGRADE NOTICE
-Starting with Entitas [v0.36.0](https://github.com/sschmid/Entitas-CSharp/releases/tag/0.36.0) `Pool` has been renamed to `Context` So all references to the "Pool" in older documentation or tutorials should now be interpreted as the "Context" in Entitas 0.36.0 and higher.
-***
+**Need Help?** 
+[Ask a question](https://gitter.im/sschmid/Entitas-CSharp) or [create an issue](https://github.com/sschmid/Entitas-CSharp/issues).
 
 <p align="center">
     <a href="https://gitter.im/sschmid/Entitas-CSharp?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge">
