@@ -1,4 +1,4 @@
-On this page you will find a collection of example projects built with Entitas and the [Unity engine](https://unity3d.com/) to show you how games and applications can be made with created. 
+On this page you will find a collection of example projects built with Entitas and the [Unity](https://unity3d.com/). 
 
 ***
 ### Notice!
