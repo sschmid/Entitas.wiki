@@ -24,7 +24,12 @@ Setup Jenny as described in this [video](https://www.youtube.com/watch?v=L-18XRT
 * Use the visual studio output window instead of opening a cmd window
 	* Check `Use Output window`
 
-#### 1.2 External tool number
+#### 1.2 Apply
+* Press the `Apply` button
+* A dialog might pop up stating 'The command is not a valid executable. Would you like to change the command?`
+	* Press the `No` button
+
+#### 1.3 External tool number
 Note the number of you external tool entry. This is not explicitly displayed - you have to count the entries from top to bottom. You will need the number in **Step 2**.
 
 Close the external tools window.
