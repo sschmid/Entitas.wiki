@@ -26,7 +26,7 @@ Setup Jenny as described in this [video](https://www.youtube.com/watch?v=L-18XRT
 
 #### 1.2 Apply
 * Press the `Apply` button
-* A dialog might pop up stating 'The command is not a valid executable. Would you like to change the command?`
+* A dialog might pop up stating `The command is not a valid executable. Would you like to change the command?`
 	* Press the `No` button
 
 #### 1.3 External tool number
