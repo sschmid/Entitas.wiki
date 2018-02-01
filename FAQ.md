@@ -62,7 +62,7 @@ A: Storing direct references to other entities is not recommended ([why?](https:
 *Components.cs*
 ```csharp
 [Game, Input, Ui]  // contexts here
-public class IdComponent {
+public class IdComponent :IComponent {
     [PrimaryEntityIndex]
     public int value;
 }
