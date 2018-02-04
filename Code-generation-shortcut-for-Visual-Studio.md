@@ -16,7 +16,7 @@ Setup Jenny as described in this [video](https://www.youtube.com/watch?v=L-18XRT
 	* `client gen -v` (verbose log mode) or 
 	* `client gen -s` (silent log mode)
 * Enter inital directory:
-	* `$(SolutionDir)\`
+	* `$(SolutionDir)`
 
 ###### Optional:
 * Name the external tool:
