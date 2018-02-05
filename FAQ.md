@@ -8,6 +8,7 @@
 * [Should I store references to entities inside components?](#component-reference-entity)
 * [I created specific assemblies and now components aren't being generated](#assemblies-no-components)
 * [How to create custom CodeGenerator?](#custom-codegenerator)
+* [Entity gets destroyed in one system and further systems can't react to it](#destroy-flag-component)
 
 ***
 
@@ -121,6 +122,12 @@ A: Entitas doesn't know about your assemblies. Go to **Tools>Entitas>Preferences
 
 Now the code generator will find your custom ICodeGenerator and will display in the drop down.
 Steps 3 and 4 can be executed once in a project's lifetime. All key-values stay the same if you continue adding new generators to the Editor scripts folder
+
+***
+
+## <a name="destroy-flag-component">Q: Entity gets destroyed in one system and further systems can't react to it.
+
+One way to prevent this is creating destroy flag component. See [DestroyComponent](https://github.com/sschmid/Match-One/blob/master/Assets/Sources/Components/DestroyedComponent.cs), [DestroySystem](https://github.com/sschmid/Match-One/blob/master/Assets/Sources/Logic/DestroySystem.cs)
 
 ***
 
