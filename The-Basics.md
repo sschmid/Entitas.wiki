@@ -8,8 +8,10 @@ var context = contexts.game;
 var movables = context.GetGroup(GameMatcher.Movable);
 var count = movables.count; // count is 0, the group is empty
 
-var entity1 = context.CreateEntity().IsMovable(true);
-var entity2 = context.CreateEntity().IsMovable(true);
+var entity1 = context.CreateEntity();
+entity1.isMovable = true;
+var entity2 = context.CreateEntity();
+entity2.IsMovable = true;
 
 count = movables.count; // count is 2, the group contains the entity1 and entity2
 
@@ -19,8 +21,8 @@ foreach (var e in movableEntities) {
     // Do sth
 }
 
-context.DestroyEntity(entity1);
-context.DestroyEntity(entity2);
+entity1.Destroy();
+entity2.Destroy();
 
 count = movables.count; // count is 0, the group is empty
 ```
