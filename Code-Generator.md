@@ -5,7 +5,7 @@ The Code Generator is flexible and can be customized to fit your needs. See the 
 
 
 ## Customizing and extending the Code Generator
-You can easily implement your own generators by implementing one of the available `ICodeGeneratorInterface`s:
+You can easily implement your own generators by implementing one of the available `ICodeGeneratorInterfaces`:
 
 - **ICodeGeneratorDataProvider:** Returns `CodeGeneratorData[]` to provide information for CodeGenerators
 - **ICodeGenerator:** Takes `CodeGeneratorData` and returns `CodeGenFile[]` that contain all generated file contents
@@ -138,6 +138,11 @@ context.RemoveUser();
 [TODO]
 
 ## Adding your own Generator
+  1. Create a new class that implements e.g. `ICodeGenerator` and save it in an **Editor** folder
+  2. Your **Assembly-CSharp-Editor.dll** can now be considered a plugin, because it contains your new generator
+  3. Add `Assembly-CSharp-Editor` to `Jenny.Plugins` field in **Preferences.properties** file
+  4. Add **Assembly-CSharp-Editor.dll** folder path to `Jenny.SearchPaths`. This is usually `Library/ScriptAssemblies`
+  5. Entitas preferences window will contain name of your custom code generator in one of the generator dropdowns. Enable it and generate.
 
 ## Fixing compilation errors
 The Code Generator is based on runtime reflection. The project has to compile before you can generate.
