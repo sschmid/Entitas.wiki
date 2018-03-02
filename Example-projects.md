@@ -5,7 +5,7 @@ On this page you will find a collection of example projects built with Entitas a
 The Match One example is regularly updated when a new Entitas version is released and is always up-to-date, but many of the other examples on this page were created with old versions of Entitas and may require extensive refactoring to get running with the most recent version of Entitas. Please consult the [upgrade guide](https://github.com/sschmid/Entitas-CSharp/blob/master/EntitasUpgradeGuide.md) for help with this. It's also recommended to upgrade projects incrementally to avoid major compatibility problems.
 ***
 
-## [» Match One](https://github.com/sschmid/Match-One)
+## [» Match One (Entitas 1.4.1)](https://github.com/sschmid/Match-One)
 <img align="right" src="https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Match-One.png" alt="Entitas-Match-One" height="240"> 
 
 Simple CandyCrush-like game, except it's a match one. For an in-depth walkthrough of the project watch the [Unite Europe 2015 talk](https://www.youtube.com/watch?v=1wvMXur19M4), but please be aware that starting with Entitas [0.36](https://github.com/sschmid/Entitas-CSharp/releases/tag/0.36.0), **Pool** has been renamed to **Context**. So all mentions of the Pool in the video should now be interpreted as the Context when looking at the latest source code.
