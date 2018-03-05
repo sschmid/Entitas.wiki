@@ -79,9 +79,11 @@ This approach will be sufficient for some users, especially in smaller projects 
 
 While this is no problem in the case of `Debug.Log()`, which is one line of code, what if part of your logging involved parsing a json file or sending the message over a network? Now you have lots of implentation-specific boiler-plate code in your systems. You also have a ton of dependencies and `using` statements all over the place (UnityEngine / JSON library / Networking Library etc). The code is more difficult to read and more resistant and error prone with respect to changes to your toolset. God forbid you ever have to change engine, that's now a complete re-write of your game code.
 
-**Interfaces**
+## Interfaces by example
 
-The way to solve these dependency and clarity problems in C# is through the use of interfaces. An interface is a like a contract. By telling the compiler you class implements an interface, you are saying "this class has the same public API as this interface". It is easier to see with an example:
+The way to solve these dependency and clarity problems in C# is through the use of interfaces. An interface is a like a contract. By telling the compiler you class implements an interface, you are saying "this class has the same public API as this interface". 
+
+When i write interfaces I am thinking "what information or functionality does my game need from this thing?", then I try to come up with a descriptive, simple API for it. For a logging service we might only want one method, a simple `LogMessage(string message)`. This looks like this:
 
 ```csharp
 // the interface itself
@@ -90,6 +92,7 @@ public interface ILogService {
 }
 
 // a class that implements the interface
+using UnityEngine;
 public class UnityDebugLogService : ILogService {
     public void LogMessage(string message) {
         Debug.Log(message);
@@ -97,6 +100,7 @@ public class UnityDebugLogService : ILogService {
 }
 
 // another class that does things differently but still implents the interface
+using SomeJsonLib;
 public class JsonLogService : ILogService {
     string filepath;
     string filename;
@@ -111,7 +115,7 @@ public class JsonLogService : ILogService {
 }
 ```
 
-There is no inheritance or class heirarchy here. Implementing an interface is different from inheriting from a base class. A class can implement as many interfaces as it likes. By saying your class implements `ILogService` you are guaranteeing to the compiler that it has the method `void LogMessage(string message)`. This means you can use it in the reactive system as before. This system only sees the interface `ILogService`. If we pass in a `JsonLogService` to the system, we will get a json file with our log messages in it, but we won't be able to access the public string fields of the `JsonLogService` class since they're not included in the interface. Note that now we have pass in an instance of `ILogService` in the contructor. I'll return to this later.
+By saying your class implements `ILogService` you are guaranteeing to the compiler that it has the method `void LogMessage(string message)`. This means you can use it in the reactive system as before. This system only sees the interface `ILogService`. If we pass in a `JsonLogService` to the system, we will get a json file with our log messages in it, but we won't be able to access the public string fields of the `JsonLogService` class since they're not included in the interface. Note that now we have pass in an instance of `ILogService` to the system's constructor. I'll return to this later.
 
 ```csharp
 // the previous reactive system becomes 
@@ -135,6 +139,66 @@ public class HandleDebugLogMessageSystem : ReactiveSystem<DebugEntity> {
     }
 }
 ```
+
+A more complex example from my projects is `IInputService`. Again, I am thinking, what do i need to know about the user input? Can i define a simple set of properties and methods that would get me what i need? Here is part of my interface:
+
+```csharp
+// interface
+public interface IInputService {
+    Vector2D leftStick {get;}
+    Vector2D rightStick {get;}
+    bool action1WasPressed {get;}
+    bool action1IsPressed {get;}
+    bool action1WasReleased {get;}
+    float action1PressedTime {get;}
+    // ... and a bunch more
+}
+
+// (partial) unity implentation
+using UnityEngine;
+public class UnityInputService : IInputService {
+   // thank god we can hide this ugly unity api in here
+   Vector2D leftStick {get {return new Vector2D(Input.GetAxis('horizontal'), Input.GetAxis('Vertical'));} }
+}
+```
+
+Now my emit input system is a set of queries and a bit of logic that converts the raw input into components that live on an entity in the InputContext. Now it is game data that can be reacted on to do other things.
+
+```csharp
+public class EmitInputSystem : IInitalizeSystem, IExecuteSystem {    
+    Contexts _contexts;
+    IInputService _inputService; 
+    InputEntity _inputEntity;
+    
+    // contructor needs a new argument to get a reference to the log service
+    public EmitInputSystem (Contexts contexts, IInputService inputService) {
+        _contexts = contexts;
+        _inputService= inputService;
+    }
+
+    public void Initialize() {
+        // use unique flag component to create an entity to store input components        
+        _contexts.input.isInputManger = true;
+        _inputEntity = _contexts.input.inputEntity;
+    }
+
+    // clean simple api, 
+    // descriptive, 
+    // obvious what it does
+    // resistant to change
+    // no using statements
+    public void Execute () {
+        inputEntity.isButtonAInput = _inputService.button1Pressed;
+        inputEntity.ReplaceLeftStickInput(_inputService.leftStick);
+    }
+}
+```
+
+## View Layer Abstraction
+
+We've looked at the service intefaces from left of the diagram, now let's take a look at the View interfaces. As we've  said, the View layer is the stuff concerned with displaying the game state to the player - animations, sounds, sprites, meshes, renderers etc.
+
+
 
 
 
