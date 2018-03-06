@@ -499,7 +499,7 @@ If we add this script to a prefab the gameobject transform will stay perfectly i
 
 This pattern of loading assets through a service also gives us the ability to control the initialization of and information flow to our views. You could add as many as you like (IAudioPlayer, IAnimator, ICollider etc) and pass each of them references to the contexts and / or the entity they are associated with. You control the order and timing of the initialization (no more wondering when Start() and Update() will get called by Unity, no need to null check everywhere in case Start() got called too early).
 
-Now you can have views handle things on their own - view controllers become simple event listeners, reacting to changes in components of interest, but with no need to ever send information back to the simulation layer (except perhaps to hang an eventlistenercomponent on an entity during intialization). You can implement an entire animation system in Unity through monobehaviour event listeners without having any reference to it in your simulation layers. The same goes with audio, particles, funky shaders etc. 
+Now you can have views handle things on their own - view controllers become simple event listeners, reacting to changes in components of interest, but with no need to ever send information back to the simulation layer (except perhaps to hang an xxxListenerComponent on an entity during intialization). You can implement an entire animation system in Unity through monobehaviour event listeners without having any reference to it in your simulation layers. The same goes with audio, particles, funky shaders etc. 
 
 
 ## Summing up
@@ -514,7 +514,7 @@ We have one place at the top of our application where we decide which implentati
 
 Our simulation layer is fully decoupled from the view layer, and once we've got events up and running we have a code base that doesn't event know it's being drawn. The entire simulation could run happily on a headless server, leaving the view code to run on the client machines.  
 
-Finally, when we look at our game logic, it is clean and easy to read. Complex implentation is hidden away and replaced with simple calls to descripively named methods and properties. We can design our interfaces to only contain fields of interest, we no longer have to see huge intellisense dropdowns filled with irrelevant information. We will only have access to what we need because that's how we wrote the interfaces.
+Finally, when we look at our game logic, it is clean and easy to read. Complex implementation is hidden away and replaced with simple calls to descripively named methods and properties. We can design our interfaces to only contain fields of interest, we no longer have to see huge intelli-sense dropdowns filled with irrelevant information. We will only have access to what we need.
 
 
 
