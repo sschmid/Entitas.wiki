@@ -1,12 +1,22 @@
 # This post is unfinished #
 
+This post is an explainer for how I structure my projects using Entitas. It assumes a decent undestanding of how entitas works, it is *not* inteded as a tutorial for any particular feature of Entitas. Instead it's meant to explain how one can structure code using Entitas to maximise clarity, stability and flexibility, especially in larger projects. I certainly do not claim this to be authoratative, it just the way I have learned to do things over my first few projects with Entitas. As always, YMMV.
+
+I'm going to try to cover the following topics. I will use Unity to illustrate the concept of views and view controllers, but this way of thinking should apply regardless of the engine you're using.
+
+* Defining Data, Logic and View layers
+* Maintaining separation between them
+* Abstraction via Interfaces
+* Inversion of Control
+* View layer abstraction (views and view controllers)
+
 ## Definitions
 
-**Data**: The game *state*. Data such as health, inventory, experience, enemy type, ai state, movement speed etc.
+**Data**: The game *state*. Data such as health, inventory, experience, enemy type, ai state, movement speed etc. In Entitas these data live in *Components*.
 
-**Logic**: The rules for how the data can be transformed. PlaceInInventory(), BuildItem(), FireWeapon() etc.
+**Logic**: The rules for how the data can be transformed. PlaceInInventory(), BuildItem(), FireWeapon() etc. In Entitas these are *Systems*.
 
-**View**: The code responsible for displaying the game state to the player, rendering, animation, audio, ui widget etc.
+**View**: The code responsible for displaying the game state to the player, rendering, animation, audio, ui widget etc. In my examples these will be *MonoBehaviours* living on *GameObjects*.
 
 **Services**: Outside sources and sinks for information e.g. Pathfinding, Leaderboards, Anti-Cheat, Social, Physics, even the game engine itself. 
  
@@ -198,9 +208,12 @@ public class EmitInputSystem : IInitalizeSystem, IExecuteSystem {
 }
 ```
 
+By now I hope you can see what I mean when I say "abstraction". I am *abstracting* the logic from the implentation, the *what* from the *how*. For the input service I am saying that all I care about is that I can query whether the user has pressed ButtonA, i dont care whether this comes from a keyboard or a mouse or a smartphone through a network connection. None of that matters to the part of my game where I'm actually reading the input. For the time service I am say "give me the time delta", i dont need to know if it was Unity or XNA or Unreal that provided it, i just need to know what it is so i can figure out how much to move this guy around on the screen.
+
+
 ## Inversion of control
 
-The major problem here is that now we have to get an reference to an instance of the service interface into the system somehow. In the above examples I've passed it in via the constructor, but this would lead to lots of systems with different constructors. What we'd like is to have our service instances to be globally accessible. We'd also like to have only one place in our code base, somewhere near application start, where we decide *which* implementations of these interfaces we will use. From there we need to create instances of them and make them globally accessible so they can be queried in systems without having to pass them into every individual constructor.
+We have introduced one complication into our code which we didn't have before: now we have to get a reference to an instance of the service interface into the system somehow. In the above examples I've passed it in via the constructor, but this would lead to lots of systems with different constructors. What we'd like is to have our service instances to be globally accessible. We'd also like to have only one place in our code base, somewhere near application start, where we decide *which* implementations of these interfaces we will use. From there we need to create instances of them and make them globally accessible so they can be queried in systems without having to pass them into every individual constructor. Luckily this is super-easy to do with Entitas.
 
 My approach to this is to first create a helper class that has a reference to each service in it:
 
@@ -245,7 +258,7 @@ var _services = new Services(
     new UnityTimeService(), // gives .deltaTime, .fixedDeltaTime etc
     new InControlInputService(), // provides user input
     // next two are monobehaviours attached to gamecontroller
-    GetComponent<UnityAiService>(), // async steering calculations
+    GetComponent<UnityAiService>(), // async steering calculations on MB
     GetComponent<UnityConfigurationService>(), // editor accessable global config
     new UnityCameraService(), // camera bounds, zoom, fov, orthsize etc
     new UnityPhysicsService() // raycast, checkcircle, checksphere etc.
@@ -261,7 +274,7 @@ public sealed class TimeServiceComponent : IComponent {
 }
 ```
 
-Finally I have a Feature, the very first to run in my systems heirarchy, called `ServiceRegistrationSystems`. This takes in an extra `Services` argument in its constructor, then passes the services down to initialize systems. These systems simple assign the instances in `Services` to the unique components in the meta context. 
+Finally I have a `Feature`, the very first to run in my systems heirarchy, called `ServiceRegistrationSystems`. This takes in an extra `Services` argument in its constructor, then passes the services down to initialize systems. These systems simple assign the instances in `Services` to the unique components in the meta context. 
 
 *ServiceRegistrationSystems.cs*
 ```csharp
@@ -302,12 +315,124 @@ public class RegisterTimeServiceSystem : IInitializeSystem
 }
 ```
 
-The result is we now have global access to the service instances through the Contexts instance (`_contexts.meta.timeService.instance`). We also created all of them in one place, so it is trivial to go back, change implentation or mock up dummy implentations for tests. You could also easily use compiler directives to give you platform specific, or debug-build specific implentations. 
+The result is we now have global access to the service instances through the Contexts instance (`_contexts.meta.timeService.instance`). We also created all of them in one place, so it is trivial to go back, change implentation or mock up dummy implentations for tests. You could also easily use compiler directives to give you platform specific, or debug-build specific implentations. We have "inverted control" of dependency resolution, from deep within our systems classes to right at the top of our applciation.
 
 
 ## View Layer Abstraction
 
-We've looked at the service intefaces from left of the diagram, now let's take a look at the View interfaces. As we've  said, the View layer is the stuff concerned with displaying the game state to the player - animations, sounds, sprites, meshes, renderers etc.
+So far, we've looked at the service interfaces from left of the diagram, now let's take a look at the View interfaces from the right hand side. The work in much the same way. As we've  said, the View layer is the stuff concerned with displaying the game state to the player - animations, sounds, sprites, meshes, renderers etc. The goal here is again to remove concrete dependencies on a particular game engine or 3rd party library, and also to have clean, descriptive code inside our systems without any nitty-gritty implentation details.
+
+A naive approach would be to have a `ViewComponent` with a reference to a gameobject on it. Then perhaps a simple flag component `AssignViewComponent` to indicate we need to create a new gameobject to act as the view for this entity. To use this you'd write a reactive system that reacts on `AssignView` and filters for `!entity.hasView` to ensure we don't add a view where it's not needed. In this system you'd have to use the unity API directly inside your system code and even inside your components. This of course fails to acheive all the goals we have set for ourselves.
+
+Here we can make use of the service patten described above, along with a further set of abstractions for the views. Again, think about what data and functionality you actually need from your views, and write an interface for it. This will be how your systems code sets or gets data from your views. I call this a "ViewController" - that is the piece of code that controls the View objects directly. Typically this will contain tranform information (position / scale / rotation) as well as things like tags, layers, names, enable / disable status.
+
+The view, by its nature, is bound to an entity, and it may need to do work with information from both that entity and other parts of your game state. For this I want to pass in references to the entity and the Contexts instance when i set up the view. I will also want the ability to destroy the view from inside my entitas code. Here is a simple example:
+
+```csharp
+public interface IViewController {
+    Vector2D Position {get; set;}
+    Vector2D Scale {get; set;}
+    bool Active {get; set;}
+    string Name {get; set;}
+    void InitializeView(Contexts contexts, IEntity Entity);
+    void DestroyView();
+}
+``` 
+
+Here is an implentation of this interface for Unity:
+
+```csharp
+public class UnityGameView : Monobehaviour, IViewController {
+
+    protected Contexts _contexts;
+    protected GameEntity _entity;
+
+    public Vector2D Position {
+        get {return transform.position.ToVector2D();} 
+        set {transform.position = value.ToVector2();}
+    }
+
+    public Vector2D Scale // as above but with tranform.localScale
+
+    public bool Active {get {return gameObject.activeSelf;} set {gameObject.SetActive(value);} }
+
+    public void InitializeView(Contexts contexts, IEntity Entity) {
+        _contexts = contexts;
+        _entity = (GameEntity)entity;
+    }
+
+    public void DestroyView() {
+        Object.Destroy(this);
+    }
+}
+```
+
+We will need a service to create these views and return them to our systems so we can bind them to entities. This is my `IViewService` and its implentation for Unity.
+
+```csharp
+
+// two things i need to be able to ask this service for
+public interface IViewService {
+    // create an empty view
+    IViewController CreateView();    
+    // create a view from a premade asset (e.g. a prefab)
+    IViewController LoadAsset(string name);
+}
+
+// a component to hold the view controller
+[Game]
+public sealed class ViewComponent : IComponent {
+    public IViewController instance;
+}
+
+// an AssignViewSystem to create an empty view and bind it to an entity
+public class AssignGameViewSystem : ReactiveSystem<GameEntity>, IInitializeSystem {
+
+    readonly Contexts _contexts;
+    readonly IViewService _viewService;
+
+    // collector: GameMatcher.AssignView
+    // filter: entity.isAssignView && !entity.hasView
+
+    public void Initialize() {    
+        // grab the view service instance from the meta context
+        _viewService = _contexts.meta.viewService.instance;
+    }
+
+    public void Execute(List<GameEntity> entities) {
+        foreach (var e in entities) {
+            var view = _viewService.CreateView(); // call the view service to make a new view
+            view.InitializeView(_contexts, e);
+            e.ReplaceView(view);
+            e.isAssignView = false;
+        }
+    }
+}
+
+// the unity implentation of the view service
+public class UnityViewService : IViewService {
+    
+    readonly Contexts _contexts;
+
+    public UnityViewService (Contexts contexts) {
+        _contexts = contexts;
+    }
+
+    public IViewController CreateView() {
+        var viewGo = new GameObject();
+        return viewGo.AddComponent<UnityViewController>();        
+    }
+
+    public IViewController LoadAsset(string name) {
+        var viewGo = GameObject.Instantiate(Resources.Load<GameObject>("Prefabs/" + name));
+        var viewController = viewGo.GetComponent<UnityViewController>();
+        if (viewController == null)
+    }
+}
+
+
+```
+
 
 
 
