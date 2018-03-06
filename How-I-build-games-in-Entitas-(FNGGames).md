@@ -16,17 +16,17 @@
 
 The core of any game is just a numerical simulation happening in a CPU. Every game is just a collection of data (the game's *state*) undergoing periodic numerical transformations (the game's *logic*). Game *state* includes things like score, health, xp, NPC dialog, inventories etc etc etc. The game's *logic* dictates the rules of the transformations that these data can undergo (calling `PlaceItemInInventory()` alters the game state in a defined manner). The entire simulation can exist without any additional layers.
 
-In general, the difference between a game and a pure simulation is that there is an external user in the loop, with the ability to use the simulation logic to change the game state manually from the outside. With the addition of user, there also comes the requirement of communicating the state of the simulation to her. This is the "View Layer". The part of the code base that is responsible for communicationg the game state by rendering actors to the screen, playing audio, updating UI widgets etc. Without this layer there is no way the user can understand of meaninfully interact with the simulation.
+In general, the difference between a game and a pure simulation is that there is an external user in the loop, with the ability to use the simulation logic to change the game state manually from the outside. With the addition of user, there also comes the requirement of communicating the state of the simulation to her. This is the "View Layer". The part of the code base that is responsible for communicationg the game state by rendering actors to the screen, playing audio, updating UI widgets etc. Without this layer there is no way the user can understand of meaninfully interact with the simulation. 
 
 Most game architectures aim to actively maintain a distinction between the *logic and data* layers and the *view* layer. The idea is that the simulation layers shouldn't care or even know that they are being drawn on a screen. The method that determines how a player's health should change when they take damage should not contain code for rendering a blood effect on the screen or playing a pain sound effect. 
 
-The way I maintain this separation is by structuring my project as follows:
+The way I maintain this separation is by structuring my project following the diagram below. I'll try to describe each part of the diagram and broadly how concepts like abstraction, through the use of interfaces, helps to acheive this.
 
 ![Architecture Diagram](https://i.imgur.com/RDWkaPX.png)
 
 ## Abstraction in action
 
-Abstraction is the process of removing strong coupling between *what* you want to do and *how* you want to do it. As a very simple example, let's imaging a function for writing out debug text somewhere the user can see it. 
+Abstraction (in this specific case) is the process of removing strong coupling between *what* you want to do and *how* you want to do it. As a very simple example, let's imagine a function for writing out debug text somewhere the user can see it. 
 
 **Naive approach**
 
@@ -34,15 +34,15 @@ The most naive approach, which i'm sure most readers will know to avoid already,
 
 **Problems with the naive approach**
 
-What happens when you want to stop using Debug.Log and write a proper log-to-file solution? What about when you get around to adding an in-game debug console and I want to print messages to that as well? With the naive approach you have to go around your entire code base and start adding or replacing these method calls. This is a truly nightmarish problem in even a medium sized project.
+What happens when you want to stop using `Debug.Log` in favour of a proper log-to-file solution? What about when you get around to adding an in-game debug console and I want to print messages to that as well? With the naive approach you have to go around your entire code base and start adding or replacing these method calls. This is a truly nightmarish problem in even a medium sized project.
 
-You also have unreadable, confusing code. There is no separation of responsibilities. If you've ever completed one of Unity's example projects you'll probably have seen this and thought it's ok because Unity do it. I'm here to tell you *it's not ok*. You character controller shouldn't be parsing raw user input, tracking inventory, playing footstep sounds and posting messages on facebook as well as making your character move. It should just be making your character move. *Separate your concerns*.
+You also have unreadable, confusing code. There is no separation of responsibilities. If you've ever completed one of Unity's example projects you'll probably have seen this and thought it's ok because Unity do it. I'm here to tell you *it's not ok*. You character controller shouldn't be parsing raw user input, tracking inventory, playing footstep sounds and posting messages on facebook as well as making your character move. It should just be making your character move. *Separate your concerns*. 
 
 **Decoupled code - the Entitas approach**
 
-Lets face it, you probably came to Entitas in the first place because you're all too familiar with these sorts of problems. So let's do it the Entitas way now to show how much better it is:
+You probably came to Entitas in the first place because you're all too familiar with these sorts of problems. So let's do it the Entitas way now to show how much better it is:
 
-In entitias we might do this by writing a `LogMessageComponent (string message)` and designing a ReactiveSystem that collects these messages and does the actual work of logging the message. With this setup we can easily create an entity, hang the component on it and have it print the message to the console.
+In Entitas we would probably acheive this by creating a `LogMessageComponent (string message)` and designing a `ReactiveSystem` that collects these messages and does the actual work. With this setup we can easily create an entity, hang the component on it and have it print the message to the console.
 
 ```csharp
 using UnityEngine;
@@ -77,16 +77,16 @@ Now whenever something wants to create a log message it just creates an entity a
 
 This approach will be sufficient for some users, especially in smaller projects like MatchOne. But it is not without problems of its own. We have added a strong dependency on UnityEngine because we are using its API inside our system. We have also written our implentation directly into our system. 
 
-While this is no problem in the case of `Debug.Log()`, which is one line of code, what if part of your logging involved parsing a json file or sending the message over a network? Now you have lots of implentation-specific boiler-plate code in your systems. You also have a ton of dependencies and `using` statements all over the place (UnityEngine / JSON library / Networking Library etc). The code is more difficult to read and more resistant and error prone with respect to changes to your toolset. God forbid you ever have to change engine, that's now a complete re-write of your game code.
+While this is no problem in the case of `Debug.Log()`, which is one line of code, what if part of your logging involved parsing a json file or sending the message over a network? Now you have lots of implentation-specific boiler-plate code in your systems. You also have a ton of dependencies and `using` statements all over the place (UnityEngine / JSON library / Networking Library etc). The code is more difficult to read and more resistant and error prone with respect to changes to your toolset. God forbid you ever have to change engine, that's a complete re-write of your game code.
 
 ## Interfaces by example
 
 The way to solve these dependency and clarity problems in C# is through the use of interfaces. An interface is a like a contract. By telling the compiler you class implements an interface, you are saying "this class has the same public API as this interface". 
 
-When i write interfaces I am thinking "what information or functionality does my game need from this thing?", then I try to come up with a descriptive, simple API for it. For a logging service we might only want one method, a simple `LogMessage(string message)`. This looks like this:
+When i write interfaces I am thinking "what information or functionality does my game need from this thing?", then I try to come up with a descriptive, simple API for it. For a logging service we might only want one method, a simple `LogMessage(string message)`. Expressed as an interface that looks like this:
 
 ```csharp
-// the interface itself
+// the interface 
 public interface ILogService {
     void LogMessage(string message);
 }
@@ -99,7 +99,7 @@ public class UnityDebugLogService : ILogService {
     }
 }
 
-// another class that does things differently but still implents the interface
+// another class that does things differently but still implements the interface
 using SomeJsonLib;
 public class JsonLogService : ILogService {
     string filepath;
@@ -125,7 +125,8 @@ public class HandleDebugLogMessageSystem : ReactiveSystem<DebugEntity> {
     
     // contructor needs a new argument to get a reference to the log service
     public HandleDebugLogMessageSystem(Contexts contexts, ILogService logService) {
-        _logService = logService;
+         // could be a UnityDebugLogService or a JsonLogService
+        _logService = logService; 
     }
     
     // collector: Debug.Matcher.DebugLog
@@ -159,10 +160,12 @@ using UnityEngine;
 public class UnityInputService : IInputService {
    // thank god we can hide this ugly unity api in here
    Vector2D leftStick {get {return new Vector2D(Input.GetAxis('horizontal'), Input.GetAxis('Vertical'));} }
+   // you must implement ALL properties from the interface
+   // ... 
 }
 ```
 
-Now my emit input system is a set of queries and a bit of logic that converts the raw input into components that live on an entity in the InputContext. Now it is game data that can be reacted on to do other things.
+I can now write an `EmitInputSystem` to pull the input data into Entitas. Now it is game data that can be reacted on to do other things. The beauty of this approach is that i can swap out my unity implentation for one that uses an asset store solution such as InControl without changing any game code. Notice that in the system below the code only queries the interface.
 
 ```csharp
 public class EmitInputSystem : IInitalizeSystem, IExecuteSystem {    
@@ -190,14 +193,121 @@ public class EmitInputSystem : IInitalizeSystem, IExecuteSystem {
     public void Execute () {
         inputEntity.isButtonAInput = _inputService.button1Pressed;
         inputEntity.ReplaceLeftStickInput(_inputService.leftStick);
+        // ... lots more queries
     }
 }
 ```
 
+## Inversion of control
+
+The major problem here is that now we have to get an reference to an instance of the service interface into the system somehow. In the above examples I've passed it in via the constructor, but this would lead to lots of systems with different constructors. What we'd like is to have our service instances to be globally accessible. We'd also like to have only one place in our code base, somewhere near application start, where we decide *which* implementations of these interfaces we will use. From there we need to create instances of them and make them globally accessible so they can be queried in systems without having to pass them into every individual constructor.
+
+My approach to this is to first create a helper class that has a reference to each service in it:
+
+*Services.cs*
+```csharp
+public class Services
+{
+    public readonly IViewService View;
+    public readonly IApplicationService Application;
+    public readonly ITimeService Time;
+    public readonly IInputService Input;
+    public readonly IAiService Ai;
+    public readonly IConfigurationService Config;
+    public readonly ICameraService Camera;
+    public readonly IPhysicsService Physics;
+
+    public Services(IViewService view, IApplicationService application, ITimeService time, IInputService input, IAiService ai, IConfigurationService config, ICameraService camera, IPhysicsService physics)
+    {
+        View = view;
+        Application = application;
+        Time = time;
+        Input = input;
+        Ai = ai;
+        Config = config;
+        Camera = camera;
+        Physics = physics;
+    }
+
+    public void Update()
+    {
+        Input.Update();
+    }
+}
+```
+
+Now in my game controller I can simply initialise it as follows:
+
+```csharp
+var _services = new Services(
+    new UnityViewService(), // responsible for creating gameobjects for views
+    new UnityApplicationService(), // gives app functionality like .Quit()
+    new UnityTimeService(), // gives .deltaTime, .fixedDeltaTime etc
+    new InControlInputService(), // provides user input
+    // next two are monobehaviours attached to gamecontroller
+    GetComponent<UnityAiService>(), // async steering calculations
+    GetComponent<UnityConfigurationService>(), // editor accessable global config
+    new UnityCameraService(), // camera bounds, zoom, fov, orthsize etc
+    new UnityPhysicsService() // raycast, checkcircle, checksphere etc.
+);
+```
+
+In my `MetaContext` I have a set of unique components that hold instances of these interfaces. For example: 
+
+```csharp
+[Meta, Unique]
+public sealed class TimeServiceComponent : IComponent {
+    public ITimeService instance;
+}
+```
+
+Finally I have a Feature, the very first to run in my systems heirarchy, called `ServiceRegistrationSystems`. This takes in an extra `Services` argument in its constructor, then passes the services down to initialize systems. These systems simple assign the instances in `Services` to the unique components in the meta context. 
+
+*ServiceRegistrationSystems.cs*
+```csharp
+public class ServiceRegistrationSystems : Feature
+{
+    public ServiceRegistrationSystems(Contexts contexts, Services services)
+    {
+        Add(new RegisterViewServiceSystem(contexts, services.View));
+        Add(new RegisterTimeServiceSystem(contexts, services.Time));
+        Add(new RegisterApplicationServiceSystem(contexts, services.Application));
+        Add(new RegisterInputServiceSystem(contexts, services.Input));
+        Add(new RegisterAiServiceSystem(contexts, services.Ai));
+        Add(new RegisterConfigurationServiceSystem(contexts, services.Config));
+        Add(new RegisterCameraServiceSystem(contexts, services.Camera));
+        Add(new RegisterPhysicsServiceSystem(contexts, services.Physics));
+        Add(new ServiceRegistrationCompleteSystem(contexts));
+    }
+}
+```
+
+*Example of one of the registration systems*
+```csharp
+public class RegisterTimeServiceSystem : IInitializeSystem
+{
+    private readonly MetaContext _metaContext;
+    private readonly ITimeService _timeService;
+
+    public RegisterTimeServiceSystem(Contexts contexts, ITimeService timeService)
+    {
+        _metaContext = contexts.meta;
+        _timeService = timeService;
+    }
+
+    public void Initialize()
+    {
+        _metaContext.ReplaceTimeService(_timeService);
+    }
+}
+```
+
+The result is we now have global access to the service instances through the Contexts instance (`_contexts.meta.timeService.instance`). We also created all of them in one place, so it is trivial to go back, change implentation or mock up dummy implentations for tests. You could also easily use compiler directives to give you platform specific, or debug-build specific implentations. 
+
+
 ## View Layer Abstraction
 
 We've looked at the service intefaces from left of the diagram, now let's take a look at the View interfaces. As we've  said, the View layer is the stuff concerned with displaying the game state to the player - animations, sounds, sprites, meshes, renderers etc.
-
 
 
 
