@@ -423,17 +423,17 @@ public class SetViewPositionSystem : ReactiveSystem<GameEntity> {
     // filter: entity.hasPosition && entity.hasView
     public void Execute(List<GameEntity> entities) {
         foreach (var e in entities) {
-            e.view.instance.Position = e.Position.value;
+            e.view.instance.Position = e.position.value;
         }
     }
 }
 ```
 
-There are no dependencies to Unity engine in our code, components and systems reference only the interfaces we've written. There is no detailed implentation in the code (don't have to worry about accessing gameObjhects and trasnforms, we are simply setting a property in an interface). 
+There are no dependencies to Unity engine in our code, components and systems reference only the interfaces we've written. There is no detailed implentation in the code (don't have to worry about accessing gameObjects and trasnforms, we are simply setting a property in an interface). 
 
 *Problems with this approach*
 
-There is one obvious flaw - that you are now writing systems in your game code which are responsible for talking to the view layer - this breaks one of our earlier prinicples - that our simulation should not need to know that it is being drawn. I personally can accept that I'm talking to a view in my systems because I'm only really talking to an interface. It is a safe enough assumption that *something* is rendering my entities, and its nice to have direct control over when and how these entities get rendered, as long as I dont have to care about *how* it's being rendered. There is another way to do this in Entitas that does more to enforce fully decoupled views - that is the Entitas "Events" functionality.
+There is one obvious flaw - that you are now writing systems in your game code which are responsible for talking to the view layer - this breaks one of our earlier prinicples - that our simulation should not need to know that it is being drawn. I personally can accept that I'm talking to a view in my systems because I'm only really talking to an interface. There is another way to do this in Entitas that does more to enforce fully decoupled views - that is the Entitas "Events" functionality.
 
 ## Events
 
@@ -456,31 +456,21 @@ public interface IEventListener {
 }
 ```
 
-We can now change the Position property in the view controller to be readonly, because we will be setting them using events, not setting them directly. Systems will no longer need write access to the property.
-
-```csharp
-public interface IViewController {
-    // as before except we have removed the public setter
-    Vector2D Position {
-        get {return transform.position.ToVector2D();} 
-    }    
-}
-```
-
-We will now have no further need for the view component or the return value from our LoadAsset method in the view service, so we change the IViewSevice method to return void instead of an IViewController. Finally we will add some code to the view service to identify and initialize these event listeners if it finds them on an asset:
+We will now have no further need for the view component or the return value from our LoadAsset method in the view service, so we can remove them. Finally we will add some code to the view service to identify and initialize these event listeners if it finds them on an asset:
 
 ```csharp
 public UnityViewService : IViewService {
 
+    // now returns void instead of IViewController
     public void LoadAsset(Contexts contexts, IEntity entity, string assetName) {
 
-        // as before except we add some lines to find and initialize any event listeners
+        // as before 
         var viewGo = GameObject.Instantiate(Resources.Load<GameObject>("Prefabs/" + name));
         if (viewGo == null) return null;
-
         var viewController = viewGo.GetComponent<IViewController>();
-        if (viewController != null) viewController.InitializeView(contexts, entity);
-      
+        if (viewController != null) viewController.InitializeView(contexts, entity);      
+  
+        // except we add some lines to find and initialize any event listeners
         var eventListeners = viewGo.GetComponents<IEventListener>();
         foreach (var listener in eventListeners) listener.RegisterListeners(contexts, entity); 
     }
@@ -507,9 +497,9 @@ public class PositionListener : Monobehaviour, IEventListener, IPositionListener
 }
 ```
 
-If we add this script to a prefab the gameobject transform will stay perfectly in sync with the entity's PositionComponent without any help from systems. The view's position is fully decoupled from the entity's position in the simulation layer. You can easily add events to any component you like, recreating all the functionality you had in the original IViewController interface, eventually getting rid of it alltogether in favour of event listeners.
+If we add this script to a prefab the gameobject transform will stay perfectly in sync with the entity's PositionComponent without any help from systems. The view's position is fully decoupled from the entity's position in the simulation layer. You can easily add events to any component you like, recreating all the functionality you had in the original IViewController interface, getting rid of it all together in favour of event listeners.
 
-This pattern of loading assets through a service also gives us the ability to control the initialization of and information flow to our views. You could add as many as you like (IAudioPlayer, IAnimator, ICollider etc) and pass each of them references to the contexts and the entity they are associated with. You control the order and timing of the initialization (no more wondering when the hell Start() and Update() will get called by Unity, no need to null check everywhere in case Start() got called too early).
+This pattern of loading assets through a service also gives us the ability to control the initialization of and information flow to our views. You could add as many as you like (IAudioPlayer, IAnimator, ICollider etc) and pass each of them references to the contexts and the entity they are associated with. You control the order and timing of the initialization (no more wondering when Start() and Update() will get called by Unity, no need to null check everywhere in case Start() got called too early).
 
 Now you can have views handle things on their own - animation controllers become simple event listeners, reacting to changes in components of interest, but the have full, safe access to all of the game state via the Contexts instance that you passed during initialization. You can implement your entire animation system in Unity through monobehaviours without having any reference to it in systems or components.
 
