@@ -369,30 +369,43 @@ public class UnityGameView : Monobehaviour, IViewController {
 
 We will need a service to create these views and return them to our systems so we can bind them to entities. This is my `IViewService` and its implentation for Unity.
 
+A component to hold the view controller
 ```csharp
-
-// two things i need to be able to ask this service for
-public interface IViewService {
-    // create an empty view
-    IViewController CreateView();    
-    // create a view from a premade asset (e.g. a prefab)
-    IViewController LoadAsset(string name);
-}
-
-// a component to hold the view controller
 [Game]
 public sealed class ViewComponent : IComponent {
     public IViewController instance;
 }
+```
 
-// an AssignViewSystem to create an empty view and bind it to an entity
-public class AssignGameViewSystem : ReactiveSystem<GameEntity>, IInitializeSystem {
+An interface to define the two things i need to be able to ask the view service for
+```csharp
+public interface IViewService {   
+    // create a view from a premade asset (e.g. a prefab)
+    IViewController LoadAsset(Contexts contexts, IEntity entity, string assetName);
+}
+```
 
+A Unity implentation of the view service:
+```csharp
+public class UnityViewService : IViewService {
+    public IViewController LoadAsset(string name) {
+        var viewGo = GameObject.Instantiate(Resources.Load<GameObject>("Prefabs/" + name));
+        if (viewGo == null) return null;
+        var viewController = viewGo.GetComponent<IViewController>();
+        if (viewController != null) viewController.InitializeView(contexts, entity);
+        return viewController;
+    }
+}
+```
+
+A LoadAssetSystem that creates a view and binds it to an entity
+```csharp
+public class LoadAssetSystem : ReactiveSystem<GameEntity>, IInitializeSystem {
     readonly Contexts _contexts;
     readonly IViewService _viewService;
 
-    // collector: GameMatcher.AssignView
-    // filter: entity.isAssignView && !entity.hasView
+    // collector: GameMatcher.Asset
+    // filter: entity.hasAsset && !entity.hasView
 
     public void Initialize() {    
         // grab the view service instance from the meta context
@@ -401,37 +414,129 @@ public class AssignGameViewSystem : ReactiveSystem<GameEntity>, IInitializeSyste
 
     public void Execute(List<GameEntity> entities) {
         foreach (var e in entities) {
-            var view = _viewService.CreateView(); // call the view service to make a new view
-            view.InitializeView(_contexts, e);
-            e.ReplaceView(view);
-            e.isAssignView = false;
+            // call the view service to make a new view
+            var view = _viewService.CreateView(_contexts, e, e.asset.name); 
+            if (view != null) e.ReplaceView(view);
         }
     }
 }
+```
 
-// the unity implentation of the view service
-public class UnityViewService : IViewService {
-    
-    readonly Contexts _contexts;
-
-    public UnityViewService (Contexts contexts) {
-        _contexts = contexts;
-    }
-
-    public IViewController CreateView() {
-        var viewGo = new GameObject();
-        return viewGo.AddComponent<UnityViewController>();        
-    }
-
-    public IViewController LoadAsset(string name) {
-        var viewGo = GameObject.Instantiate(Resources.Load<GameObject>("Prefabs/" + name));
-        var viewController = viewGo.GetComponent<UnityViewController>();
-        if (viewController == null)
+An example position system that uses the abstracted view instead of talking directly to Unity.
+```csharp
+public class SetViewPositionSystem : ReactiveSystem<GameEntity> {
+    // collector: GameMatcher.GameMatcher.Position;
+    // filter: entity.hasPosition && entity.hasView
+    public void Execute(List<GameEntity> entities) {
+        foreach (var e in entities) {
+            e.view.instance.Position = e.Position.value;
+        }
     }
 }
-
-
 ```
+
+There are no dependencies to Unity engine in our code, components and systems reference only the interfaces we've written. There is no detailed implentation in the code (don't have to worry about accessing gameObjhects and trasnforms, we are simply setting a property in an interface). 
+
+*Problems with this approach*
+
+There is one obvious flaw - that you are now writing systems in your game code which are responsible for talking to the view layer - this breaks one of our earlier prinicples - that our simulation should not need to know that it is being drawn. I personally can accept that I'm talking to a view in my systems because I'm only really talking to an interface. It is a safe enough assumption that *something* is rendering my entities, and its nice to have direct control over when and how these entities get rendered, as long as I dont have to care about *how* it's being rendered. There is another way to do this in Entitas that does more to enforce fully decoupled views - that is the Entitas "Events" functionality.
+
+## Events
+
+In Match-One, Simon has no ViewComponent. In fact, nothing in the game code even knows it's being drawn at all. Instead his view monobehaviours are just event listeners. I will recreate the above example using events to show how this can simplify your game logic even further and fully decouple the simulation layer from the view layer.
+
+First we need a component tagged with the [Event] attribute to generate the listeners and event systems we'll need. Let's use the Position example again.
+
+```csharp
+[Game, Event(true)] // generates events that are bound to the entities that raise them
+public sealed class PositionComponent : IComponent {
+    public Vector2D value;
+}
+```
+
+The new attribute will generate a `PositionListenerComponent` and an `IPositionListener` interface. Now I will write another interface that will apply to all event listeners:
+
+```csharp
+public interface IEventListener {
+    void RegisterListeners(Contexts context, IEntity entity);
+}
+```
+
+We can now change the Position property in the view controller to be readonly, because we will be setting them using events, not setting them directly. Systems will no longer need write access to the property.
+
+```csharp
+public interface IViewController {
+    // as before except we have removed the public setter
+    Vector2D Position {
+        get {return transform.position.ToVector2D();} 
+    }    
+}
+```
+
+We will now have no further need for the view component or the return value from our LoadAsset method in the view service, so we change the IViewSevice method to return void instead of an IViewController. Finally we will add some code to the view service to identify and initialize these event listeners if it finds them on an asset:
+
+```csharp
+public UnityViewService : IViewService {
+
+    public void LoadAsset(Contexts contexts, IEntity entity, string assetName) {
+
+        // as before except we add some lines to find and initialize any event listeners
+        var viewGo = GameObject.Instantiate(Resources.Load<GameObject>("Prefabs/" + name));
+        if (viewGo == null) return null;
+
+        var viewController = viewGo.GetComponent<IViewController>();
+        if (viewController != null) viewController.InitializeView(contexts, entity);
+      
+        var eventListeners = viewGo.GetComponents<IEventListener>();
+        foreach (var listener in eventListeners) listener.RegisterListeners(contexts, entity); 
+    }
+}
+```
+
+Now we can get rid of all of our `SetViewXXXSystem` classes since we wont be telling the view to do anything. Instead we will be writing monobehaviours that listen for changes in position, such as:
+
+```csharp
+public class PositionListener : Monobehaviour, IEventListener, IPositionListener {
+    
+    GameEntity _entity;
+    Contexts _contexts;
+ 
+    public void RegisterEventListeners(Contexts contexts, IEntity entity) {
+        _contexts = contexts;
+        _entity = (GameEntity)entity;
+        _entity.AddPositionListener(this);
+    }
+
+    public void OnPosition(GameEntity e, Vector2D newPosition) {
+        transform.position = newPosition.ToVector2();
+    }
+}
+```
+
+If we add this script to a prefab the gameobject transform will stay perfectly in sync with the entity's PositionComponent without any help from systems. The view's position is fully decoupled from the entity's position in the simulation layer. You can easily add events to any component you like, recreating all the functionality you had in the original IViewController interface, eventually getting rid of it alltogether in favour of event listeners.
+
+This pattern of loading assets through a service also gives us the ability to control the initialization of and information flow to our views. You could add as many as you like (IAudioPlayer, IAnimator, ICollider etc) and pass each of them references to the contexts and the entity they are associated with. You control the order and timing of the initialization (no more wondering when the hell Start() and Update() will get called by Unity, no need to null check everywhere in case Start() got called too early).
+
+Now you can have views handle things on their own - animation controllers become simple event listeners, reacting to changes in components of interest, but the have full, safe access to all of the game state via the Contexts instance that you passed during initialization. You can implement your entire animation system in Unity through monobehaviours without having any reference to it in systems or components.
+
+
+## Summing up
+
+This is ideal. We have now acheived all the goals we set out at the start. 
+
+We have fully decoupled our entitias code from our game engine and any 3rd party libraries we've got lying around. 
+
+We have a simulation layer (data in components and logic in systems) that is completely engine agnostic. There is now just one folder in our project containing the actual Unity implentations of our various interfaces. This is the only folder we will have to touch if we decide to move everything out of Unity to XNA tomorrow. 
+
+We have one place at the top of our application where we decide which implentations we will will use. We can use this to mock up test situations, try out new 3rd party solutions, or simply change our minds about how things should work, without touch the game logic in any way.
+
+Our simulation layer is fully decoupled from the view layer, and once we've got events up and running we have a code base that doesn't event know it's being drawn. The entire simulation could run happily on a headless server, leaving the view code to run on the client machines.  
+
+Finally, when we look at our game logic, it is clean and easy to read. Complex implentation is hidden away and replaced with simple calls to descripively named methods and properties. We can design our interfaces to only contain fields of interest, we no longer have to see huge intellisense dropdowns filled with irrelevant information. We will only have access to what we need because that's how we wrote the interfaces.
+
+
+
+
 
 
 
