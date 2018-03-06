@@ -1,5 +1,3 @@
-# This post is unfinished #
-
 This post is an explainer for how I structure my projects using Entitas. It assumes a decent undestanding of how entitas works, it is *not* inteded as a tutorial for any particular feature of Entitas. Instead it's meant to explain how one can structure code using Entitas to maximise clarity, stability and flexibility, especially in larger projects. I certainly do not claim this to be authoratative, it just the way I have learned to do things over my first few projects with Entitas. As always, YMMV.
 
 I'm going to try to cover the following topics. I will use Unity to illustrate the concept of views and view controllers, but this way of thinking should apply regardless of the engine you're using.
