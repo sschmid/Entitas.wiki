@@ -452,7 +452,7 @@ The new attribute will generate a `PositionListenerComponent` and an `IPositionL
 
 ```csharp
 public interface IEventListener {
-    void RegisterListeners(Contexts context, IEntity entity);
+    void RegisterListeners(IEntity entity);
 }
 ```
 
@@ -472,7 +472,7 @@ public UnityViewService : IViewService {
   
         // except we add some lines to find and initialize any event listeners
         var eventListeners = viewGo.GetComponents<IEventListener>();
-        foreach (var listener in eventListeners) listener.RegisterListeners(contexts, entity); 
+        foreach (var listener in eventListeners) listener.RegisterListeners(entity); 
     }
 }
 ```
@@ -483,10 +483,8 @@ Now we can get rid of all of our `SetViewXXXSystem` classes since we wont be tel
 public class PositionListener : Monobehaviour, IEventListener, IPositionListener {
     
     GameEntity _entity;
-    Contexts _contexts;
  
-    public void RegisterEventListeners(Contexts contexts, IEntity entity) {
-        _contexts = contexts;
+    public void RegisterEventListeners(IEntity entity) {
         _entity = (GameEntity)entity;
         _entity.AddPositionListener(this);
     }
@@ -499,9 +497,9 @@ public class PositionListener : Monobehaviour, IEventListener, IPositionListener
 
 If we add this script to a prefab the gameobject transform will stay perfectly in sync with the entity's PositionComponent without any help from systems. The view's position is fully decoupled from the entity's position in the simulation layer. You can easily add events to any component you like, recreating all the functionality you had in the original IViewController interface, getting rid of it all together in favour of event listeners.
 
-This pattern of loading assets through a service also gives us the ability to control the initialization of and information flow to our views. You could add as many as you like (IAudioPlayer, IAnimator, ICollider etc) and pass each of them references to the contexts and the entity they are associated with. You control the order and timing of the initialization (no more wondering when Start() and Update() will get called by Unity, no need to null check everywhere in case Start() got called too early).
+This pattern of loading assets through a service also gives us the ability to control the initialization of and information flow to our views. You could add as many as you like (IAudioPlayer, IAnimator, ICollider etc) and pass each of them references to the contexts and / or the entity they are associated with. You control the order and timing of the initialization (no more wondering when Start() and Update() will get called by Unity, no need to null check everywhere in case Start() got called too early).
 
-Now you can have views handle things on their own - animation controllers become simple event listeners, reacting to changes in components of interest, but the have full, safe access to all of the game state via the Contexts instance that you passed during initialization. You can implement your entire animation system in Unity through monobehaviours without having any reference to it in systems or components.
+Now you can have views handle things on their own - view controllers become simple event listeners, reacting to changes in components of interest, but with no need to ever send information back to the simulation layer (except perhaps to hang an eventlistenercomponent on an entity during intialization). You can implement an entire animation system in Unity through monobehaviour event listeners without having any reference to it in your simulation layers. The same goes with audio, particles, funky shaders etc. 
 
 
 ## Summing up
