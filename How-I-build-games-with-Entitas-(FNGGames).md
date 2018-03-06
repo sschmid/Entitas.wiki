@@ -431,13 +431,13 @@ public class SetViewPositionSystem : ReactiveSystem<GameEntity> {
 
 There are no dependencies to Unity engine in our code, components and systems reference only the interfaces we've written. There is no detailed implentation in the code (don't have to worry about accessing gameObjects and trasnforms, we are simply setting a property in an interface). 
 
-*Problems with this approach*
+**Problems with this approach**
 
-There is one obvious flaw - that you are now writing systems in your game code which are responsible for talking to the view layer - this breaks one of our earlier prinicples - that our simulation should not need to know that it is being drawn. I personally can accept that I'm talking to a view in my systems because I'm only really talking to an interface. There is another way to do this in Entitas that does more to enforce fully decoupled views - that is the Entitas "Events" functionality.
+There is one obvious flaw - that you are now writing systems in your game code which are responsible for talking to the view layer - this breaks one of our earlier prinicples - that our simulation should not need to know that it is being drawn. There is another way to do set things up in Entitas that does more to enforce fully decoupled views - that is the Entitas "Events" functionality.
 
 ## Events
 
-In Match-One, Simon has no ViewComponent. In fact, nothing in the game code even knows it's being drawn at all. Instead his view monobehaviours are just event listeners. I will recreate the above example using events to show how this can simplify your game logic even further and fully decouple the simulation layer from the view layer.
+In Match-One, Simon has no ViewComponent. In fact, nothing in the game code even knows it's being drawn at all. Instead his View MonoBehaviours are just event listeners. I will recreate the above example using events to show how this can simplify your game logic even further and fully decouple the simulation layer from the view layer.
 
 First we need a component tagged with the [Event] attribute to generate the listeners and event systems we'll need. Let's use the Position example again.
 
@@ -448,7 +448,7 @@ public sealed class PositionComponent : IComponent {
 }
 ```
 
-The new attribute will generate a `PositionListenerComponent` and an `IPositionListener` interface. Now I will write another interface that will apply to all event listeners:
+The new attribute will generate a `PositionListenerComponent` and an `IPositionListener` interface. Now I will write another interface that will apply to *all* event listeners so that i can safely intialize them when they're created:
 
 ```csharp
 public interface IEventListener {
