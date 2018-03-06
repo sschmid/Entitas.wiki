@@ -49,3 +49,6 @@ An in depth example of how to create entities in one context that can then trigg
 
 ## [Entitas-lang](https://github.com/sschmid/Entitas-CSharp/wiki/Tutorial-%E2%80%90-Entitas%E2%80%90lang)
 This tutorial provides a brief introduction to using Entitas-lang with Entitas. In it you will learn how to install Entatas-lang and all required dependencies, then create a simple combat system with Entitas-lang where a player can attack enemies in the game by pressing the space bar.
+
+## [Game Architecture With Entitias](https://github.com/sschmid/Entitas-CSharp/wiki/How-I-build-games-with-Entitas-%28FNGGames%29) 
+This is a blog by FNGGames discussing the way his projects are structured. Hopefully it provides some insight into broader architectural patterns for entitas-powered games.
