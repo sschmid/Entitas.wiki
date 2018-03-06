@@ -24,7 +24,7 @@ I'm going to try to cover the following topics. I will use Unity to illustrate t
 
 The core of any game is just a numerical simulation happening in a CPU. Every game is just a collection of data (the game's *state*) undergoing periodic numerical transformations (the game's *logic*). Game *state* includes things like score, health, xp, NPC dialog, inventories etc etc etc. The game's *logic* dictates the rules of the transformations that these data can undergo (calling `PlaceItemInInventory()` alters the game state in a defined manner). The entire simulation can exist without any additional layers.
 
-In general, the difference between a game and a pure simulation is that there is an external user in the loop, with the ability to use the simulation logic to change the game state manually from the outside. With the addition of user, there also comes the requirement of communicating the state of the simulation to her. This is the "View Layer". The part of the code base that is responsible for communicationg the game state by rendering actors to the screen, playing audio, updating UI widgets etc. Without this layer there is no way the user can understand of meaninfully interact with the simulation. 
+In general, the difference between a game and a pure simulation is that there is an external user in the loop, with the ability to use the simulation logic to change the game state manually from the outside. With the addition of user, there also comes the requirement of communicating the state of the simulation to her. This is the "View Layer". The part of the code base that is responsible for communicationg the game state by rendering actors to the screen, playing audio, updating UI widgets etc. Without this layer there is no way the user can understand or meaninfully interact with the simulation. 
 
 Most game architectures aim to actively maintain a distinction between the *logic and data* layers and the *view* layer. The idea is that the simulation layers shouldn't care or even know that they are being drawn on a screen. The method that determines how a player's health should change when they take damage should not contain code for rendering a blood effect on the screen or playing a pain sound effect. 
 
@@ -206,7 +206,9 @@ public class EmitInputSystem : IInitalizeSystem, IExecuteSystem {
 }
 ```
 
-By now I hope you can see what I mean when I say "abstraction". I am *abstracting* the logic from the implentation, the *what* from the *how*. For the input service I am saying that all I care about is that I can query whether the user has pressed ButtonA, i dont care whether this comes from a keyboard or a mouse or a smartphone through a network connection. None of that matters to the part of my game where I'm actually reading the input. For the time service I am say "give me the time delta", i dont need to know if it was Unity or XNA or Unreal that provided it, i just need to know what it is so i can figure out how much to move this guy around on the screen.
+By now I hope you can see what I mean when I say "abstraction". I am *abstracting* the logic from the implentation, the *what* from the *how*. For the input service I am saying that all I care about is that I can query whether the user has pressed ButtonA, i dont care whether this comes from a keyboard or a mouse or a smartphone through a network connection. None of that matters to the part of my game where I'm actually reading the input. 
+
+For the time service I am saying "give me the time delta", i dont need to know if it was Unity or XNA or Unreal that provided it, i just need to know what it is so i can figure out how much to move this guy around on the screen.
 
 
 ## Inversion of control
@@ -238,11 +240,6 @@ public class Services
         Config = config;
         Camera = camera;
         Physics = physics;
-    }
-
-    public void Update()
-    {
-        Input.Update();
     }
 }
 ```
@@ -331,7 +328,6 @@ public interface IViewController {
     Vector2D Position {get; set;}
     Vector2D Scale {get; set;}
     bool Active {get; set;}
-    string Name {get; set;}
     void InitializeView(Contexts contexts, IEntity Entity);
     void DestroyView();
 }
@@ -365,7 +361,7 @@ public class UnityGameView : Monobehaviour, IViewController {
 }
 ```
 
-We will need a service to create these views and return them to our systems so we can bind them to entities. This is my `IViewService` and its implentation for Unity.
+We will need a service to create these views and binds them to entities. This is my `IViewService` and its implentation for Unity.
 
 A component to hold the view controller
 ```csharp
@@ -383,11 +379,11 @@ public interface IViewService {
 }
 ```
 
-A Unity implentation of the view service:
+A Unity implementation of the view service:
 ```csharp
 public class UnityViewService : IViewService {
-    public IViewController LoadAsset(string name) {
-        var viewGo = GameObject.Instantiate(Resources.Load<GameObject>("Prefabs/" + name));
+    public IViewController LoadAsset(Contexts contexts, IEntity entity, string assetName) {
+        var viewGo = GameObject.Instantiate(Resources.Load<GameObject>("Prefabs/" + assetName));
         if (viewGo == null) return null;
         var viewController = viewGo.GetComponent<IViewController>();
         if (viewController != null) viewController.InitializeView(contexts, entity);
@@ -396,7 +392,7 @@ public class UnityViewService : IViewService {
 }
 ```
 
-A LoadAssetSystem that creates a view and binds it to an entity
+A LoadAssetSystem that loads the asset and binds the view
 ```csharp
 public class LoadAssetSystem : ReactiveSystem<GameEntity>, IInitializeSystem {
     readonly Contexts _contexts;
@@ -413,7 +409,7 @@ public class LoadAssetSystem : ReactiveSystem<GameEntity>, IInitializeSystem {
     public void Execute(List<GameEntity> entities) {
         foreach (var e in entities) {
             // call the view service to make a new view
-            var view = _viewService.CreateView(_contexts, e, e.asset.name); 
+            var view = _viewService.LoadAsset(_contexts, e, e.asset.name); 
             if (view != null) e.ReplaceView(view);
         }
     }
@@ -423,7 +419,7 @@ public class LoadAssetSystem : ReactiveSystem<GameEntity>, IInitializeSystem {
 An example position system that uses the abstracted view instead of talking directly to Unity.
 ```csharp
 public class SetViewPositionSystem : ReactiveSystem<GameEntity> {
-    // collector: GameMatcher.GameMatcher.Position;
+    // collector: GameMatcher.Position;
     // filter: entity.hasPosition && entity.hasView
     public void Execute(List<GameEntity> entities) {
         foreach (var e in entities) {
