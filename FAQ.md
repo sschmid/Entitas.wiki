@@ -95,11 +95,11 @@ public class GameController : MonoBehaviour
     // add an id to every entity as it's created
     private void AddId(IContext context, IEntity entity)
     {
-        (entity as IId).AddId(entity.creationIndex);
+        (entity as IIdEntity).AddId(entity.creationIndex);
     }
 }
 ```
-**Note:** The IId interface will only be generated if the component has multiple contexts, such as `[Game, Input, Ui]` in the example.  If it is only in a single context, EG `[Game]` it will not generate the Interface.
+**Note:** The IIdEntity interface will only be generated if the component has multiple contexts, such as `[Game, Input, Ui]` in the example.  If it is only in a single context, EG `[Game]` it will not generate the Interface.
 
 To find an entity using its ID, call `context.GetEntityWithId(id);`. If it is null the entity was not found.
 
