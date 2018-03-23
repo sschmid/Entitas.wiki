@@ -510,7 +510,7 @@ We have fully decoupled our entitias code from our game engine and any 3rd party
 
 We have a simulation layer (data in components and logic in systems) that is completely engine agnostic. There is now just one folder in our project containing the actual Unity implentations of our various interfaces. This is the only folder we will have to touch if we decide to move everything out of Unity to XNA tomorrow. 
 
-We have one place at the top of our application where we decide which implentations we will will use. We can use this to mock up test situations, try out new 3rd party solutions, or simply change our minds about how things should work, without touch the game logic in any way.
+We have one place at the top of our application where we decide which implentations we will use. We can use this to mock up test situations, try out new 3rd party solutions, or simply change our minds about how things should work, without touch the game logic in any way.
 
 Our simulation layer is fully decoupled from the view layer, and once we've got events up and running we have a code base that doesn't event know it's being drawn. The entire simulation could run happily on a headless server, leaving the view code to run on the client machines.  
 
