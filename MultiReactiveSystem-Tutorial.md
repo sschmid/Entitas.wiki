@@ -7,7 +7,7 @@ Create a new unity project and add the entitas library to your assets folder. Us
 This tutorial assumes you know how to create a GameController to actually run the systems you create. If you are unfamiliar with this take another look at the [Hello World!](https://github.com/sschmid/Entitas-CSharp/wiki/Unity-Tutorial-Hello-World) or [Simple View and Movement](https://github.com/sschmid/Entitas-CSharp/wiki/Unity-Tutorial---Simple-Entity-View-and-Movement) tutorials
 
 # Simple MultiDestroySystem
-The first example we will cover will be a DestroySystem that operates over all three of our contexts. First we need a component defined in each of the contexts. This is a simple flag component. 
+The first example we will cover will be a DestroySystem that operates over all three of our contexts. First we need a component defined in each of the contexts. This is a simple flag component. If the UiAttribute is missing, you can add the Ui context through the Entitas preferences.
 
 *Components.cs*
 ```csharp
