@@ -396,7 +396,7 @@ public class EmitInputSystem : IInitializeSystem, IExecuteSystem
 
     public void Initialize()
     {
-        // initialise the unique entities that will hold the mousee button data
+        // initialize the unique entities that will hold the mouse button data
         _context.isLeftMouse = true;
         _leftMouseEntity = _context.leftMouseEntity;
 
