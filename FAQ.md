@@ -2,6 +2,7 @@
 
 ***
 
+* [Latest Unity also has ECS, should i learn Unity's ECS first or Entitas?](#unity-ecs-or-entitas)
 * [How do I regenerate code when there are compile errors?](#generate-errors)
 * [How do I fix "Could Not Find .csproj" error message?](#csproj-missing)
 * [How do I fix "Could not load file or assembly" error?](#assembly-file-error)
@@ -9,6 +10,21 @@
 * [I created specific assemblies and now components aren't being generated](#assemblies-no-components)
 * [How to create custom CodeGenerator?](#custom-codegenerator)
 * [Entity gets destroyed in one system and further systems can't react to it](#destroy-flag-component)
+
+***
+
+## <a name="#unity-ecs-or-entitas">Q: Latest Unity also has ECS, should i learn Unity's ECS first or Entitas?
+A: Answer from [#695](https://github.com/sschmid/Entitas-CSharp/issues/695)
+
+Entitas and Unity ECS are both implementations of Entity Component System Architecture. They share a lot of the same concepts, the implementation is different though.
+
+As you might have seen from the YouTube videos, we introduced Entitas back in 2015 already. My advise that I can give you on what to learn first strongly depends on your goals. If you want to build and release a game this year, I recommend using Entitas. It's production ready, has been around for some years and is battle tested on multiple platforms like PC, mobile, VR, etc. There's a healthy community which can help and answer questions. There are also a bunch of helpful features that are not available in Unity ECS, like Reactive Systems and Entitas Events. We developed a lot of conventions and guidelines to solve most of the problems already, which is a huge benefit in my opinion.
+
+Unity stresses that their ECS is not production ready, but if you want to learn ECS I think it's worth checking out. Also, if you know that your game will require heavy multithreading, Unity ECS will be a great option because of their tight integration with the C# Job System. Keep in mind that apis might change in the future and that best practises will develop over time.
+
+@mzaks wrote a blog post about features that you find in Entitas which he misses in Unity ECS
+
+https://medium.com/@icex33/my-wish-list-for-unity3d-ecs-1f3985bbe308
 
 ***
 
