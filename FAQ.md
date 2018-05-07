@@ -159,7 +159,7 @@ A: Check if you did all steps for creating an event:
   1. Get entity for entity event or create new entity for a context event, add listener to this entity
   1. If your listener is MonoBehaviour add it to your GameObject/prefab
 
-After making these steps events should trigger reactively in listeners
+After making these steps adding/replacing component should reactively trigger listeners
 
 **To Do:** Make separate wiki page with event feature description
  
