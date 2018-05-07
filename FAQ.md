@@ -10,6 +10,7 @@
 * [I created specific assemblies and now components aren't being generated](#assemblies-no-components)
 * [How to create custom CodeGenerator?](#custom-codegenerator)
 * [Entity gets destroyed in one system and further systems can't react to it](#destroy-flag-component)
+* [Events feature does not trigger](#events-feature-does-not-trigger)
 
 ***
 
@@ -145,6 +146,23 @@ Steps 3 and 4 can be executed once in a project's lifetime. All key-values stay 
 
 One way to prevent this is creating destroy flag component. See [DestroyComponent](https://github.com/sschmid/Match-One/blob/master/Assets/Sources/Components/DestroyedComponent.cs), [DestroySystem](https://github.com/sschmid/Match-One/blob/master/Assets/Sources/Logic/DestroySystem.cs)
 
+***
+
+## <a name="events-feature-does-not-trigger">Q: Events feature does not trigger
+
+A: Check if you did all steps for creating an event:
+
+  1. Add `[Event(false)]` or `[Event(true)]` attribute to a component class
+  1. Generate
+  1. Add event systems to Systems per context
+  1. Implement event listener interface
+  1. Get entity for entity event or create new entity for a context event, add listener to this entity
+  1. If your listener is MonoBehaviour add it to your GameObject/prefab
+
+After making these steps events should trigger reactively in listeners
+
+**To Do:** Make separate wiki page with event feature description
+ 
 ***
 
 # To Do
