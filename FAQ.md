@@ -154,7 +154,7 @@ A: Check if you did all steps for creating an event:
 
   1. Add `[Event(false)]` or `[Event(true)]` attribute to a component class
   1. Generate
-  1. Add event systems to Systems per context
+  1. Add event systems to Systems per context, somewhere in the end after all modifying systems
   1. Implement event listener interface
   1. Get entity for entity event or create new entity for a context event, add listener to this entity
   1. If your listener is MonoBehaviour add it to your GameObject/prefab
