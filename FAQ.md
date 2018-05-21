@@ -85,10 +85,31 @@ public class IdComponent :IComponent {
     public int value;
 }
 ```
+*ContextsIdExtensions.cs*
+```csharp
+public static class ContextsIdExtensions
+{
+    public static void SubscribeId (this Contexts contexts)
+    {
+        foreach (var context in contexts.allContexts)
+        {
+            if (Array.FindIndex(context.contextInfo.componentTypes, v => v == typeof(IdComponent)) >= 0)
+            {
+                context.OnEntityCreated += AddId;
+            }
+        }
+    }
+
+    public static void AddId (IContext context, IEntity entity)
+    {
+        (entity as IIdEntity).ReplaceId(entity.creationIndex);
+    }
+}
+```
 
 To auto-assign ids on entity creation do the following
 
-*Game Controller.cs*
+*GameController.cs*
 ```csharp
 
 public class GameController : MonoBehaviour
@@ -98,21 +119,9 @@ public class GameController : MonoBehaviour
     void Start()
     {
         Contexts contexts = Contexts.sharedInstance;
-	foreach (var context in contexts.allContexts)
-	{
-            if (context.contextInfo.componentTypes.Contains(typeof(IdComponent)))
-            {
-	        context.OnEntityCreated += AddId;
-            }
-	}
+        contexts.SubscribeId();
 
         // ... systems init
-    }
-
-    // add an id to every entity as it's created
-    private void AddId(IContext context, IEntity entity)
-    {
-        (entity as IIdEntity).AddId(entity.creationIndex);
     }
 }
 ```
