@@ -87,6 +87,9 @@ public class IdComponent :IComponent {
 ```
 *ContextsIdExtensions.cs*
 ```csharp
+using System;
+using Entitas;
+
 public static class ContextsIdExtensions
 {
     public static void SubscribeId (this Contexts contexts)
