@@ -49,4 +49,4 @@ A basic Shoot 'Em Up made with Entitas. Watch the [Unite Europe 2016 talk](https
 | [Match-Line-Entitas-ECS](https://github.com/RomanZhu/Match-Line-Entitas-ECS) |
 |:---:|
 | <img src="https://camo.githubusercontent.com/02c172a35d3d8772ae856e48f51e7ad59f98d3a8/68747470733a2f2f692e696d6775722e636f6d2f5a6b495979475a2e6a7067" height="245"> |
-| Entitas 1.52.0 |
+| Entitas 1.5.2 |
