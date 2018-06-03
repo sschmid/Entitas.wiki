@@ -28,9 +28,14 @@ alt="" width="300" border="10" />
 <img src="http://img.youtube.com/vi/ZolWADNbBNI/0.jpg" 
 alt="" width="300" border="10" />
 
+## [ECS in game development - good software architecture for everyone - DevGAMM 2017 Minks (English captions)](https://www.youtube.com/watch?v=pp5sYybOidg)
+<img src="https://imgur.com/mgRHCKJ.jpg" 
+alt="" width="300" border="10" />
+
 ## [Entitas + Asteroids workshop](https://www.youtube.com/watch?v=1qh6fTHeb5E)
 <img src="http://i.imgur.com/6joscn0.png" 
 alt="" width="300" border="10" />
+
 ***
 
 # Written Tutorials
