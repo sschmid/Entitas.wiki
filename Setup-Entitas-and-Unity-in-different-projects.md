@@ -103,6 +103,7 @@ Test that everything works by running "Jenny Client Gen" again and make sure you
 
 ## Overview
 Folder structure should look like:
+```
 projects\
 --MyProject\                   <-- Solution root, .sln file, 
 ----MyProject\                 <-- Components, Systems, Services, etc.
@@ -110,4 +111,4 @@ projects\
 ----MyProject.UnityClient\     <-- The unity project
 ----Jenny\                     <-- The generator, needs to be outside of the Entitas folder to avoid errors in Unity
 ----Entitas\                   <-- The Entitas asset moved to the solution root
-
+```
