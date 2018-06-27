@@ -110,7 +110,7 @@ public class MouseUpComponent : IComponent
 
 You can save all of these Component definitions in a single file to keep the project simple and organized. In the finished project it is called `Components.cs`. Return to Unity and allow the code to compile. When compiled, hit **Generate** to generate the supporting files for your components. Now we can begin to use those components in our systems.
 
-# Step 4 - View Systems
+# Step 3 - View Systems
 
 We need to communicate the game state to the player. We will do this through a series of **ReactiveSystems** that serve to bridge the gap between the underlying state and the visual representation in Unity. **SpriteComponents** provide us a link to a particular asset to render to the screen. We will render it using Unity's **SpriteRenderer** class. This requires that we also generate **GameObjects** to hold the SpriteRenderers. This brings us to our first two systems:
 
@@ -292,7 +292,7 @@ public class ViewSystems : Feature
 }
 ```
 
-# Step 5 - Movement Systems
+# Step 4 - Movement Systems
 
 We will now write a simple system to get AI entities to move to supplied target locations automatically. The desired behaviour is that the entity will turn to face the supplied movement target and then move towards it at a constant speed. When it reaches the target it should stop, and it's movement order should be removed.
 
@@ -366,7 +366,7 @@ public class MovementSystems : Feature
 }
 ```
 
-# Step 6 - Input Systems
+# Step 5 - Input Systems
 
 Our goal is to allow the user to create AI agents with a right mouse click and command them to move using the left mouse click. We're going to introduce a way to push mouse input from unity into Entitas in a flexible way that allows multiple systems to interact with the mouse input in different ways. Unity provides three distinct mouse button states for each button (i.e. `GetMouseButtonDown()`, `GetMouseButtonUp()` and `GetMouseButton()`). We have defined components for each of these events `MouseDownComponent`, `MouseUpComponent`, and `MousePositionComponent`. Our goal is to push data from Unity to our components so we can use them with Entitas systems.
 
@@ -539,7 +539,7 @@ public class InputSystems : Feature
 }
 ```
 
-# Step 7 - Game Controller
+# Step 6 - Game Controller
 
 Now we need to create the game controller to initialise and activate the game. The concept of the GameController should be familiar to you by now, but if not please re-visit [Hello World](https://github.com/sschmid/Entitas-CSharp/wiki/Unity-Tutorial-Hello-World) to get a description. Once this script has been saved, create an empty game object in your unity heirarchy and attach this script to it. 
 
@@ -578,6 +578,6 @@ public class GameController : MonoBehaviour
 }
 ```
 
-# Step 8 - Run the game
+# Step 7 - Run the game
 
 Save, compile and run your game from the Unity editor. Right-clicking on the screen should create objects displaying your sprite at the position on the screen which you clicked. Left clicking should send them moving towards the position on the screen which you clicked. Notice their direction updating to aim them towards their target point. When they reach the target position they will stop moving and again become available for movement assignments.
