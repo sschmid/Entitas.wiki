@@ -19,7 +19,7 @@ public class DestroyedComponent : IComponent
 {
 }
 ```
-The first step when creating the multi-reactive system is to define an interface that allows us to call the generated methods without knowing which context the entity has come from. The Entitas code generator will find all components with multiple context tags and generate an interface for each. From our component above, the generator will create an `IDestroyed` interface. `IDestroyed` objects implement the `isDestroyed` property. 
+The first step when creating the multi-reactive system is to define an interface that allows us to call the generated methods without knowing which context the entity has come from. The Entitas code generator will find all components with multiple context tags and generate an interface for each. From our component above, the generator will create an `IDestroyedEntity` interface. Classes which implement `IDestroyedEntity` must have the `.isDestroyed` property. 
 
 From here we can define an interface that says "I'm an Entity, I can have a DestroyedComponent". The multi-reactive system operates on this interface rather than on the GameEntity, UiEntity or InputEntity directly.
 
@@ -33,15 +33,15 @@ using Entitas.Unity;
 using UnityEngine;
 
 // IDestroyed: "I'm an Entity, I can have a DestroyedComponent"
-public interface IDestroyEntity : IEntity, IDestroyed { }
+public interface IDestroyableEntity : IEntity, IDestroyedEntity { }
 
 // tell the compiler that our context-specific entities implement IDestroyed
-public partial class GameEntity : IDestroyEntity { }
-public partial class InputEntity : IDestroyEntity { }
-public partial class UiEntity : IDestroyEntity { }
+public partial class GameEntity : IDestroyableEntity { }
+public partial class InputEntity : IDestroyableEntity { }
+public partial class UiEntity : IDestroyableEntity { }
 
 // inherit from MultiReactiveSystem using the IDestroyed interface defined above
-public class MultiDestroySystem : MultiReactiveSystem<IDestroyEntity, Contexts>
+public class MultiDestroySystem : MultiReactiveSystem<IDestroyableEntity , Contexts>
 {
     // base class takes in all contexts, not just one as in normal ReactiveSystems
     public MultiDestroySystem(Contexts contexts) : base(contexts)
@@ -58,12 +58,12 @@ public class MultiDestroySystem : MultiReactiveSystem<IDestroyEntity, Contexts>
         };
     }
 
-    protected override bool Filter(IDestroyEntity entity)
+    protected override bool Filter(IDestroyableEntity entity)
     {
         return entity.isDestroyed;
     }
 
-    protected override void Execute(List<IDestroyEntity> entities)
+    protected override void Execute(List<IDestroyableEntity > entities)
     {
         foreach (var e in entities)
         {
@@ -88,7 +88,7 @@ public class ViewComponent : IComponent
 }
 ```
 
-To perform operations on the Views we need our `IDestroyed` interface to implement `IView` as well as `IDestroyed`. `IView` entities implement the properties `hasView` and `view`, and the "Add", "Remove" and "Replace" methods we use to manipulate it. We will add this to the interface definition. 
+To perform operations on the Views we need our `IDestroyableEntity` interface to implement `IViewEntity` as well as `IDestroyedEntity`. `IView` entities implement the properties `hasView` and `view`, and the "Add", "Remove" and "Replace" methods we use to manipulate it. We will add this to the interface definition. 
 
 *MultiDestroySystem.cs*
 ```csharp
@@ -98,15 +98,15 @@ using Entitas.Unity;
 using UnityEngine;
 
 // IDestroyed: "I'm an Entity, I can have a DestroyedComponent AND I can have a ViewComponent"
-public interface IDestroyEntity : IEntity, IDestroyed, IView { }
+public interface IDestroyableEntity : IEntity, IDestroyedEntity, IViewEntity { }
 
 // tell the compiler that our context-specific entities implement IDestroyed
-public partial class GameEntity : IDestroyEntity { }
-public partial class InputEntity : IDestroyEntity { }
-public partial class UiEntity : IDestroyEntity { }
+public partial class GameEntity : IDestroyableEntity { }
+public partial class InputEntity : IDestroyableEntity { }
+public partial class UiEntity : IDestroyableEntity { }
 
 // inherit from MultiReactiveSystem using the IDestroyed interface defined above
-public class MultiDestroySystem : MultiReactiveSystem<IDestroyEntity, Contexts>
+public class MultiDestroySystem : MultiReactiveSystem<IDestroyableEntity , Contexts>
 {
     public MultiDestroySystem(Contexts contexts) : base(contexts)
     {
@@ -121,12 +121,12 @@ public class MultiDestroySystem : MultiReactiveSystem<IDestroyEntity, Contexts>
         };
     }
 
-    protected override bool Filter(IDestroyEntity entity)
+    protected override bool Filter(IDestroyableEntity entity)
     {
         return entity.isDestroyed;
     }
 
-    protected override void Execute(List<IDestroyEntity> entities)
+    protected override void Execute(List<IDestroyableEntity > entities)
     {
         foreach (var e in entities)
         {
@@ -143,7 +143,7 @@ public class MultiDestroySystem : MultiReactiveSystem<IDestroyEntity, Contexts>
     }
 }
 ```
-This example shows you how to write interfaces to allow you to access multiple components from within multi-reactive systems. Please note that these components must be defined on the same contexts for you to use them in multi-systems. If we only defined the View component in [Game] and [Ui] for example, `InputEntity` would not be able to implement `IView` because it would not implement the generated methods associated with the view component.
+This example shows you how to write interfaces to allow you to access multiple components from within multi-reactive systems. Please note that these components must be defined on the same contexts for you to use them in multi-systems. If we only defined the View component in [Game] and [Ui] for example, `InputEntity` would not be able to implement `IViewEntity` because it would not implement the generated methods associated with the view component.
 
 # Performing context-specific actions in multi-reactive systems
 
@@ -197,12 +197,12 @@ using Entitas.Unity;
 using UnityEngine;
 
 // IViewEntity: "I am an Entity, I can have an AssignViewComponent and a ViewComponent"
-public interface IViewEntity : IAssignView, IView, IEntity {}
-public partial class GameEntity : IViewEntity {}
-public partial class InputEntity : IViewEntity {}
-public partial class UiEntity : IViewEntity {}
+public interface IViewableEntity : IAssignViewEntity, IViewEntity, IEntity {}
+public partial class GameEntity : IViewableEntity {}
+public partial class InputEntity : IViewableEntity {}
+public partial class UiEntity : IViewableEntity {}
 
-public class MultiAddViewSystem: MultiReactiveSystem<IViewEntity, Contexts>
+public class MultiAddViewSystem: MultiReactiveSystem<IViewableEntity, Contexts>
 {
     private readonly Transform _topViewContainer = new GameObject("Views").transform;
     private readonly Dictionary<string, Transform> _viewContainers = new Dictionary<string, Transform>();
@@ -230,12 +230,12 @@ public class MultiAddViewSystem: MultiReactiveSystem<IViewEntity, Contexts>
         };
     }
 
-    protected override bool Filter(IViewEntity entity)
+    protected override bool Filter(IViewableEntityentity)
     {
         return entity.isAssignView && !entity.hasView;
     }
 
-    protected override void Execute(List<IViewEntity> entities)
+    protected override void Execute(List<IViewableEntity> entities)
     {
         foreach (var e in entities)
         {
