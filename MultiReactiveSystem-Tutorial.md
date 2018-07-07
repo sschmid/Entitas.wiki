@@ -41,7 +41,7 @@ public partial class InputEntity : IDestroyableEntity { }
 public partial class UiEntity : IDestroyableEntity { }
 
 // inherit from MultiReactiveSystem using the IDestroyed interface defined above
-public class MultiDestroySystem : MultiReactiveSystem<IDestroyableEntity , Contexts>
+public class MultiDestroySystem : MultiReactiveSystem<IDestroyableEntity, Contexts>
 {
     // base class takes in all contexts, not just one as in normal ReactiveSystems
     public MultiDestroySystem(Contexts contexts) : base(contexts)
@@ -63,7 +63,7 @@ public class MultiDestroySystem : MultiReactiveSystem<IDestroyableEntity , Conte
         return entity.isDestroyed;
     }
 
-    protected override void Execute(List<IDestroyableEntity > entities)
+    protected override void Execute(List<IDestroyableEntity> entities)
     {
         foreach (var e in entities)
         {
@@ -126,7 +126,7 @@ public class MultiDestroySystem : MultiReactiveSystem<IDestroyableEntity , Conte
         return entity.isDestroyed;
     }
 
-    protected override void Execute(List<IDestroyableEntity > entities)
+    protected override void Execute(List<IDestroyableEntity> entities)
     {
         foreach (var e in entities)
         {
