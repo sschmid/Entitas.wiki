@@ -3,11 +3,12 @@
 The code generator currently supports the following attributes to be used with classes, interfaces and structs :
 - **[Context]**: You can use this attribute to make a component be available only in the specified context(s); e.g., `[MyContextName]`, `[Enemies]`, `[UI]`, etc. Improves memory footprint. It can also create components.
 - **[Unique]**: The code generator will provide additional methods to ensure that up to a maximum of one entity with this component exists.
-- **[UniquePrefix]**: Can be used to support custom prefixes for flag components only.
+- **[FlagPrefix]**: Can be used to support custom prefixes for flag components only.
 - **[PrimaryEntityIndex]**: Can be used to limit entities to a unique component value.
 - **[EntityIndex]**: Can be used to search for entities with a component value.
 - **[CustomComponentName]**: Generates multiple components with different names for one class or interface.
 - **[DontGenerate]**: The code generator will not process components with this attribute.
+- **[Cleanup]**: The code generator will generate systems to remove components or destroy entities.
 
 ## Context
 
@@ -181,5 +182,24 @@ using Entitas.CodeGeneration;
 
 [DontGenerate]
 public class FutureFeatureComponent : IComponent {
+}
+```
+
+## Cleanup (Asset Store only)
+
+There are currently two options:
+- CleanupMode.DestroyEntity
+- CleanupMode.RemoveComponent
+
+`CleanupMode.DestroyEntity` will generate a system that destroys all
+entities which have this component.
+
+`CleanupMode.RemoveComponent` will generate a system that will remove
+this component from all entities which have this component.
+
+### Example
+```CSharp
+[Cleanup(CleanupMode.DestroyEntity)]
+public sealed class DestroyedComponent : IComponent {
 }
 ```
