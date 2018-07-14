@@ -3,6 +3,8 @@ This page contains detailed step-by-step instructions on setting up Entitas with
 # Step 1 - Prepare New Unity Project
 Create and open a new Unity project. Then go to the Unity toolbar and select **Assets>Open C# Project**. This will open the default code editor associated with Unity and generate script assemblies needed by Entitas. You can then close or minimize the editor since we won't need it during setup.
 
+*Note Some external editors do not automatically generate a `.csproj` file (e.g. Visual Studio, emacs, vim). If using one of these editors, ensure that a `.sln` and `.csproj` file have been created. Visual Studio will automatically do this if you have at least 1 C# script in your project.  
+
 ![Open C# Project Menu](https://user-images.githubusercontent.com/7953130/34133645-f4da0058-e423-11e7-848c-0b1353c7fa10.png)
 
 ### Optional
@@ -11,7 +13,7 @@ Create a new folder in the root of your Unity project to hold the Entitas add-on
 ![Libraries folder](https://user-images.githubusercontent.com/7953130/33789197-de74aab6-dc44-11e7-8867-f57928810040.png)
 
 # Step 2 - Import and Setup Entitas
-Download the latest **Entitas.zip** found in [Releases](https://github.com/sschmid/Entitas-CSharp/releases) then open it and drag and drop the folder named `Entitas` (located under Assets/Entitas) into the folder you created earlier or into the root of your Unity project.
+Download the latest **Entitas.zip** found in [Releases](https://github.com/sschmid/Entitas-CSharp/releases) then open it and drag and drop the folder named `Entitas` (located under Assets/Entitas) into the folder you created earlier or into the root of your Unity project. You may also need the folder named `DesperateDevs`. 
 
 ![Unity folders after import](https://user-images.githubusercontent.com/7953130/33789199-e1e9bce0-dc44-11e7-933d-6a5a0b006a77.png)
 
@@ -32,3 +34,6 @@ If everything is working you should see a message in the console and a new folde
 
 ## All done. You're awesome! 🎉😉
 Congratulations! You are now all ready to start creating amazing things with Entitas and Unity! To learn how to start making components, systems and game logic, check out the [[Tutorials]] and [Examples](Example-projects) sections.
+
+## Troubleshooting ##
+If your Tools->Entitas menu shows only `migrate...`, check that you have all the contents of release.zip/Assets/ somewhere inside your assets directory. In version 1.7, not having the `DesperateDevs` folder will cause this problem on Windows. 
