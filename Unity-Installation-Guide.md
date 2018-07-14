@@ -3,7 +3,7 @@ This page contains detailed step-by-step instructions on setting up Entitas with
 # Step 1 - Prepare New Unity Project
 Create and open a new Unity project. Then go to the Unity toolbar and select **Assets>Open C# Project**. This will open the default code editor associated with Unity and generate script assemblies needed by Entitas. You can then close or minimize the editor since we won't need it during setup.
 
-*Note Some external editors do not automatically generate a `.csproj` file (e.g. Visual Studio, emacs, vim). If using one of these editors, ensure that a `.sln` and `.csproj` file have been created. Visual Studio will automatically do this if you have at least 1 C# script in your project.  
+>> Note: Some external editors do not automatically generate a `.csproj` file (e.g. Visual Studio, emacs, vim). If using one of these editors, ensure that a `.sln` and `.csproj` file have been created. Visual Studio will automatically do this if you have at least 1 C# script in your project.  
 
 ![Open C# Project Menu](https://user-images.githubusercontent.com/7953130/34133645-f4da0058-e423-11e7-848c-0b1353c7fa10.png)
 
