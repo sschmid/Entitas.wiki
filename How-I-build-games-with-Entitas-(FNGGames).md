@@ -471,7 +471,7 @@ public interface IViewService {
 }
 ```
 
-Then update our Unity implementatino: UnityViewService. 
+Then update our Unity implementation, UnityViewService. 
 ```csharp
 using UnityEngine;
 using Entitas;
