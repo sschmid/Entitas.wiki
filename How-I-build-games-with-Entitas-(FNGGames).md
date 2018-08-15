@@ -463,10 +463,11 @@ We will now have no further need for the view component or the return value from
 public UnityViewService : IViewService {
 
     // now returns void instead of IViewController
+    // UPDATE IViewService too!
     public void LoadAsset(Contexts contexts, IEntity entity, string assetName) {
 
         // as before 
-        var viewGo = GameObject.Instantiate(Resources.Load<GameObject>("Prefabs/" + name));
+        var viewGo = GameObject.Instantiate(Resources.Load<GameObject>("Prefabs/" + assetName));
         if (viewGo == null) return null;
         var viewController = viewGo.GetComponent<IViewController>();
         if (viewController != null) viewController.InitializeView(contexts, entity);      
