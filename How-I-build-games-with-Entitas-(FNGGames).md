@@ -442,8 +442,8 @@ In Match-One, Simon has no ViewComponent. In fact, nothing in the game code even
 First we need a component tagged with the [Event] attribute to generate the listeners and event systems we'll need. Let's use the Position example again.
 
 ```csharp
-//[Game, Event(true)] (Event(true) DEPRECATED as of 1.6.0) // generates events that are bound to the entities that raise them
-[Game, Event(EventTarget.Self)]
+// [Game, Event(true)] (Event(true) DEPRECATED as of Entitas 1.6.0) 
+[Game, Event(EventTarget.Self)] // generates events that are bound to the entities that raise them
 public sealed class PositionComponent : IComponent {
     public Vector2D value;
 }
