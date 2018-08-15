@@ -459,22 +459,41 @@ public interface IEventListener {
 
 We will now have no further need for the view component or the return value from our LoadAsset method in the view service, so we can remove them. Finally we will add some code to the view service to identify and initialize these event listeners if it finds them on an asset:
 
+First update our IViewService:
 ```csharp
-public UnityViewService : IViewService {
+using Entitas;
+public interface IViewService {
+    // create a view from a premade asset (e.g. a prefab)
+    void LoadAsset(
+        Contexts contexts,
+        IEntity entity,
+        string assetName);
+}
+```
 
+Then update our Unity implementatino: UnityViewService. 
+```csharp
+using UnityEngine;
+using Entitas;
+
+public class UnityViewService : IViewService {
     // now returns void instead of IViewController
-    // UPDATE IViewService too!
     public void LoadAsset(Contexts contexts, IEntity entity, string assetName) {
 
-        // as before 
+        //Similar to before, but now we don't return anything. 
         var viewGo = GameObject.Instantiate(Resources.Load<GameObject>("Prefabs/" + assetName));
-        if (viewGo == null) return null;
-        var viewController = viewGo.GetComponent<IViewController>();
-        if (viewController != null) viewController.InitializeView(contexts, entity);      
-  
-        // except we add some lines to find and initialize any event listeners
-        var eventListeners = viewGo.GetComponents<IEventListener>();
-        foreach (var listener in eventListeners) listener.RegisterListeners(entity); 
+        if (viewGo != null) {
+            var viewController = viewGo.GetComponent<IViewController>();
+            if(viewController != null) {
+                viewController.InitializeView(contexts, entity);
+            }
+
+            // except we add some lines to find and initialize any event listeners
+            var eventListeners = viewGo.GetComponents<IEventListener>();
+            foreach(var listener in eventListeners) {
+                listener.RegisterListeners(entity);
+            }
+        }
     }
 }
 ```
