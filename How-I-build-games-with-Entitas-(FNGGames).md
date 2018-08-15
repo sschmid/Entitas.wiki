@@ -336,7 +336,7 @@ public interface IViewController {
 Here is an implentation of this interface for Unity:
 
 ```csharp
-public class UnityGameView : Monobehaviour, IViewController {
+public class UnityGameView : MonoBehaviour, IViewController {
 
     protected Contexts _contexts;
     protected GameEntity _entity;
@@ -501,7 +501,7 @@ public class UnityViewService : IViewService {
 Now we can get rid of all of our `SetViewXXXSystem` classes since we wont be telling the view to do anything. Instead we will be writing monobehaviours that listen for changes in position, such as:
 
 ```csharp
-public class PositionListener : Monobehaviour, IEventListener, IPositionListener {
+public class PositionListener : MonoBehaviour, IEventListener, IPositionListener {
     
     GameEntity _entity;
  
