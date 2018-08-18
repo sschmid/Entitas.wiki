@@ -16,10 +16,10 @@ var context = Contexts.context;
 ```
 
 ```csharp
-var context = new Context(ComponentIds.TotalComponents, 0, new ContextInfo("Context", ComponentIds.componentNames));
 #if (!ENTITAS_DISABLE_VISUAL_DEBUGGING && UNITY_EDITOR)
-var contextObserver = new ContextObserver(context, ComponentIds.componentTypes);
-Object.DontDestroyOnLoad(contextObserver.entitiesContainer);
+		var context = Contexts.sharedInstance.game;
+		var contextObserver = new Entitas.VisualDebugging.Unity.ContextObserver(context);
+		Object.DontDestroyOnLoad(contextObserver.gameObject);
 #endif
 ```
 
