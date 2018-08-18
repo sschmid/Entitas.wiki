@@ -17,9 +17,11 @@ var context = Contexts.context;
 
 ```csharp
 #if (!ENTITAS_DISABLE_VISUAL_DEBUGGING && UNITY_EDITOR)
-		var context = Contexts.sharedInstance.game;
-		var contextObserver = new Entitas.VisualDebugging.Unity.ContextObserver(context);
-		Object.DontDestroyOnLoad(contextObserver.gameObject);
+
+var context = Contexts.sharedInstance.game;
+var contextObserver = new Entitas.VisualDebugging.Unity.ContextObserver(context);
+Object.DontDestroyOnLoad(contextObserver.gameObject);
+
 #endif
 ```
 
