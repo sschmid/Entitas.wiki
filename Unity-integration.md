@@ -12,10 +12,6 @@ It also plugs into the Entitas preferences, where you can specify the folder pat
 Visual Debugging enables you to actually see and inspect all of your entities in the Unity Editor. Use the generated `Contexts.context` or add `ContextObserver` to your context. That's it!
 
 ```csharp
-var context = Contexts.context;
-```
-
-```csharp
 #if (!ENTITAS_DISABLE_VISUAL_DEBUGGING && UNITY_EDITOR)
 
 var context = Contexts.sharedInstance.game;
