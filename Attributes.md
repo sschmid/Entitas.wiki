@@ -98,7 +98,7 @@ context.ReplaceUser("Max", 24);
 context.RemoveUser();
 ```
 
-## UniquePrefix
+## FlagPrefix
 
 Works only with components that act as flags. Flag components are empty classes, therefore have no fields and act as a form of boolean flag for entities. If this attribute is used in a component with public fields it will silently fail and no custom prefix will be generated.
 
@@ -109,7 +109,7 @@ Create a flag component:
 using Entitas;
 using Entitas.CodeGeneration;
 
-[UniquePrefix("flag")]
+[FlagPrefix("flag")]
 public class DestroyComponent : IComponent {
 }
 ```
@@ -117,7 +117,7 @@ What the code generator would normally provide without the attribute:
 ```CSharp
 entity.isDestroy = true;
 ```
-With the `[UniquePrefix]` attribute:
+With the `[FlagPrefix]` attribute:
 ```CSharp
 entity.flagDestroy = true;
 ```
