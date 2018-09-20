@@ -28,7 +28,7 @@ This Generator provides you with a simple interface for accessing and manipulati
 [Game]
 public class MovableComponent : IComponent {}
 
-[Game, CustomPrefix("flag")]
+[Game, FlagPrefix("flag")]
 public class DestroyComponent : IComponent {}
 ```
 
