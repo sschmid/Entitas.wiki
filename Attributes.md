@@ -192,7 +192,7 @@ public class FutureFeatureComponent : IComponent {
 
 Will generate additional listener interfaces and components that react to component change. Eliminate the need to write `RenderXSystem`s.
 
-### Example:
+### Example
 ```csharp
 [Game, Event(EventTarget.Self)]
 public class PositionComponent : IComponent
