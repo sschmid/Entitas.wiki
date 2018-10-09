@@ -13,6 +13,8 @@
     - Create new Jenny.properties
     - Edit Jenny.properties
 
+<img width="682" alt="entitaspure-jenny" src="https://user-images.githubusercontent.com/233700/46687453-34ed5900-cbfb-11e8-90a4-144ee0162ad2.png">
+
 - Assign the location of Jenny to `Jenny.SearchPaths`
 
 ```
@@ -36,6 +38,9 @@ Jenny.Client.Host = localhost
 - Select
     - Save and continue (auto import)
 - When prompted to resolve plugin collisions, please choose `Entitas.Roslyn...`
+
+<img width="682" alt="entitaspure-gen" src="https://user-images.githubusercontent.com/233700/46687474-42a2de80-cbfb-11e8-8c45-dbd8066b5f60.png">
+
 - Update `Jenny.properties`
 
 ```
@@ -45,6 +50,8 @@ DesperateDevs.CodeGeneration.Plugins.TargetDirectory = .
 
 - You're all setup and you can generate now
 - Run `mono ../Jenny/Jenny.exe gen`
+
+<img width="682" alt="entitaspure-done" src="https://user-images.githubusercontent.com/233700/46687512-53535480-cbfb-11e8-89a0-82d09185245d.png">
 
 - Add your first component and generate
 
@@ -67,4 +74,9 @@ public sealed class HealthComponent : IComponent
 {
     public int value;
 }
+```
+
+<img width="488" alt="entitaspure-folders" src="https://user-images.githubusercontent.com/233700/46687779-fd32e100-cbfb-11e8-96f2-cff1875cac5f.png">
+
+```
 ```
