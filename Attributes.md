@@ -8,6 +8,7 @@ The code generator currently supports the following attributes to be used with c
 - **[EntityIndex]**: Can be used to search for entities with a component value.
 - **[CustomComponentName]**: Generates multiple components with different names for one class or interface.
 - **[DontGenerate]**: The code generator will not process components with this attribute.
+- **[Event]**: The code generator will generate components, systems and interface to support reactive UI.
 - **[Cleanup]**: The code generator will generate systems to remove components or destroy entities.
 
 ## Context
@@ -184,6 +185,68 @@ using Entitas.CodeGeneration;
 public class FutureFeatureComponent : IComponent {
 }
 ```
+
+## Event (aka Reactive-UI)
+
+`[Event({EventTarget}, {EventType}, {priority})]`
+
+Will generate additional listener interfaces and components that react to component change. Eliminate the need to write `RenderXSystem`s.
+
+### Example:
+```csharp
+[Game, Event(EventTarget.Self)]
+public class PositionComponent : IComponent
+{
+  public float x;
+  public float y;
+}
+
+public class GameView: Monobehaviour, IPositionListener
+{
+  // Function to call after adding this View to a GameEntity
+  public void RegisterListeners(Contexts contexts, GameEntity entity)
+  {
+    entity.AddGamePositionListener(this);
+  }
+  
+  public void OnPosition(GameEntity entity, float x, float y)
+  {
+    transform.position = new Vector2(x,y);
+  }
+}
+
+// using the same GameController from HelloWorld tutorial
+public class GameController : MonoBehaviour
+{
+  ...
+  private static Systems CreateSystems(Contexts contexts)
+    {
+      return new Feature("Systems")
+        // Your systems here
+        .Add(new GameEventSystems(contexts));
+    }
+  }
+}
+```
+In the example above, when a `GameEntity`'s position is changed, the generated `GameEventSystems` will call `OnPosition(entity, x, y);` for all subscribed listeners.
+
+### Parameters
+
+Using the `PositionComponent` example for ease of understanding:
+
+**`EventTarget`**
+ - `.Self`: View's `OnPosition` will be called only when the listened `GameEntity`'s position is changed.
+ - `.Any`: View's `OnPosition` will be call when *any* `GameEntity`'s position is changed.
+
+First parameter of `OnPosition` is the entity whose Position has changed.
+
+**`EventType`**
+ - `.Added` (default): Will generate `IPositionListener`.
+ - `.Removed`: Will generate `IPositionRemovedListener`.
+
+**`priority`**
+
+Decide generated systems' execution order.
 
 ## Cleanup (Asset Store only)
 
