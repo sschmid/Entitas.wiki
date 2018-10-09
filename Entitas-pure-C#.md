@@ -79,4 +79,21 @@ public sealed class HealthComponent : IComponent
 <img width="488" alt="entitaspure-folders" src="https://user-images.githubusercontent.com/233700/46687779-fd32e100-cbfb-11e8-96f2-cff1875cac5f.png">
 
 ```
+MyGame
+├── Jenny
+│   └── Plugins
+│       ├── DesperateDevs
+│       ├── Entitas
+│       └── Entitas.Roslyn
+├── Libraries
+│   ├── DesperateDevs.Utils.dll
+│   ├── Entitas.CodeGeneration.Attributes.dll
+│   └── Entitas.dll
+├── MyGame
+│   ├── Generated
+│   ├── Jenny.properties
+│   ├── MyGame.csproj
+│   ├── Program.cs
+│   └── simonschmid.userproperties
+└── MyGame.sln
 ```
