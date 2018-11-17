@@ -10,7 +10,7 @@
 
 * [**Gentitas**](https://github.com/vladpazych/Gentitas) - Fast code generator for Unity that uses customizable Handlebars templates to generate Entitas API.
 
-* [**GenEntitas**](https://github.com/c0ffeeartc/GenEntitas) - Entitas generator using Entitas ECS framework.
+* [**GenEntitas**](https://github.com/c0ffeeartc/GenEntitas) - Entitas generator using Entitas ECS framework and Roslyn.
 
 * [**Entitas-Lang**](https://github.com/mzaks/Entitas-Lang) - Experimental entity-component-system language designed for Entitas.
 
