@@ -28,7 +28,7 @@ alt="" width="300" border="10" />
 <img src="http://img.youtube.com/vi/ZolWADNbBNI/0.jpg" 
 alt="" width="300" border="10" />
 
-## [ECS in game development - good software architecture for everyone - DevGAMM 2017 Minks (English captions)](https://www.youtube.com/watch?v=pp5sYybOidg)
+## [ECS in game development - good software architecture for everyone - DevGAMM 2017 Minsk (English captions)](https://www.youtube.com/watch?v=pp5sYybOidg)
 <img src="https://imgur.com/mgRHCKJ.jpg" 
 alt="" width="300" border="10" />
 
