@@ -138,6 +138,6 @@ systems.Initialize();
 systems.Execute();
 ```
 
-Get inspired by Match-One [GameController.cs](https://github.com/sschmid/Match-One/blob/master/Assets/Scripts/GameController.cs)
+Get inspired by Match-One [GameController.cs](https://github.com/sschmid/Match-One/blob/master/Assets/Features/Game/GameController.cs)
 
 For more detail about systems, including some examples, see [Systems](https://github.com/sschmid/Entitas-CSharp/wiki/Systems)
