@@ -82,7 +82,7 @@ A: Storing direct references to other entities is not recommended ([why?](https:
 [Game, Input, Ui]  // contexts here
 public class IdComponent :IComponent {
     [PrimaryEntityIndex]
-    public int value;
+    public int value; // must be public in order for the index to be generated
 }
 ```
 *ContextsIdExtensions.cs*
