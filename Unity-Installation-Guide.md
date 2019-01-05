@@ -17,13 +17,11 @@ Download the latest **Entitas.zip** found in [Releases](https://github.com/sschm
 
 ![Unity folders after import](https://user-images.githubusercontent.com/7953130/33789199-e1e9bce0-dc44-11e7-933d-6a5a0b006a77.png)
 
-Wait for Unity to reload and you should now see a new section on the toolbar titled **Tools**, select that and choose **Entitas>Preferences** to open the Entitas preferences window.
+Wait for Unity to reload and you should now see a new section on the toolbar titled **Tools**, select that and choose **Jenny > Preferences** to open the preferences window.  This is the preferences window for **Jenny**, the code generator.
 
-![Entitas menu](https://user-images.githubusercontent.com/7953130/34133684-2c3360a8-e424-11e7-80fc-5eae8e743ba9.png)
+In the Jenny preferences window press the button labeled **Auto Import**. You will then see a warning message, just select **Continue and overwrite** and all settings in the preferences window should now be automatically setup for you.
 
-In the Entitas preferences window press the button labeled **Auto Import**. You will then see a warning message, just select **Continue and overwrite** and all settings in the preferences window should now be automatically setup for you.
-
-<img src="https://user-images.githubusercontent.com/233700/32833491-5381fc6c-c9ff-11e7-99ac-cccc60957596.png" width="450" />
+![Jenny menu](https://i.imgur.com/p0OlYcN.png)
 
 # Step 3 - Test Code Generator
 Press the big green button labeled **Generate** in the preferences window or use the hotkey **Shift+Ctrl+G** to verify that everything is setup correctly and to generate your first code. 
