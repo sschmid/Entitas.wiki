@@ -152,11 +152,13 @@ public class AddViewSystem : ReactiveSystem<GameEntity>
             GameObject go = new GameObject("Game View");
             go.transform.SetParent(_viewContainer, false);
             e.AddView(go);
-            go.Link(e, _context);
+            go.Link(e);
         }
     }
 }
 ```
+
+**Note:** Older versions of this tutorial called `go.Link` with `_contexts` as the second argument (i.e. `go.Link(e, _contexts)`).  This is no longer necessary, nor possible.
 
 ## RenderSpriteSystem
 
