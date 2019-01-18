@@ -164,8 +164,8 @@ One way to prevent this is creating destroy flag component. See [DestroyComponen
 
 A: Check if you did all steps for creating an event:
 
-  1. Add `[Event(false)]` or `[Event(true)]` attribute to a component class
-  1. If your component is a flag (has zero public members), in order to track both `true` and `false` states also add "removed" version of event, eg `[Event(true, EventType.Removed)]`
+  1. Add `[Event(EventTarget.Any)]` or `[Event(EventTarget.Self)]` attribute to a component class
+  1. If your component is a flag (has zero public members), in order to track both `true` and `false` states also add "removed" version of event, eg `[Event(EventTarget.Self, EventType.Removed)]`
   1. Generate
   1. Add event systems to Systems per context, somewhere in the end after all modifying systems
   1. Implement event listener interface
