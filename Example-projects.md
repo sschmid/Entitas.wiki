@@ -19,6 +19,9 @@ Simple CandyCrush-like game, except it's a match one. For an in-depth walkthroug
 ## [» RTS Template (Entitas 0.46.3)](https://github.com/ShadeSlider/Entitas-RTS-Template)
 This project illustrates basic configuration management. Saving and loading configuration data through JSON. User input processing. Initializing entities from GameObjects in the scene, and much more!
 
+## [» Network Template (Entitas 1.12.2)](https://github.com/proepkes/UnityLockstep)
+This framework takes input from the network and translates it into commands. Pluggable services allow lots of customization for the simulation driven by Entitas. The core project has no dependencies to Unity. Unity only handles the visualisation part.
+
 ## [» Shmup (Entitas 0.35.0)](https://github.com/sschmid/Entitas-Shmup)
 <img align="right" src="https://github.com/sschmid/Entitas-CSharp/raw/develop/Readme/Images/Entitas-Shmup.png" alt="Entitas-Shmup" height="320">
 
