@@ -1,15 +1,15 @@
 # Overview
 
 The code generator currently supports the following attributes to be used with classes, interfaces and structs :
-- **[Context]**: You can use this attribute to make a component be available only in the specified context(s); e.g., `[MyContextName]`, `[Enemies]`, `[UI]`, etc. Improves memory footprint. It can also create components.
-- **[Unique]**: The code generator will provide additional methods to ensure that up to a maximum of one entity with this component exists.
-- **[FlagPrefix]**: Can be used to support custom prefixes for flag components only.
-- **[PrimaryEntityIndex]**: Can be used to limit entities to a unique component value.
-- **[EntityIndex]**: Can be used to search for entities with a component value.
-- **[CustomComponentName]**: Generates multiple components with different names for one class or interface.
-- **[DontGenerate]**: The code generator will not process components with this attribute.
-- **[Event]**: The code generator will generate components, systems and interface to support reactive UI.
-- **[Cleanup]**: The code generator will generate systems to remove components or destroy entities.
+- [**`[Context]`**](#context): You can use this attribute to make a component be available only in the specified context(s); e.g., `[MyContextName]`, `[Enemies]`, `[UI]`, etc. Improves memory footprint. It can also create components.
+- [**`[Unique]`**](#unique-entities): The code generator will provide additional methods to ensure that up to a maximum of one entity with this component exists.
+- [**`[FlagPrefix]`**](#flagprefix): Can be used to support custom prefixes for flag components only.
+- [**`[PrimaryEntityIndex]`**](#primaryentityindex): Can be used to limit entities to a unique component value.
+- [**`[EntityIndex]`**](#entityindex): Can be used to search for entities with a component value.
+- [**`[CustomComponentName]`**](#customcomponentname): Generates multiple components with different names for one class or interface.
+- [**`[DontGenerate]`**](#dontgenerate): The code generator will not process components with this attribute.
+- [**`[Event]`**](#event-aka-reactive-ui): The code generator will generate components, systems and interface to support reactive UI.
+- [**`[Cleanup]`**](#cleanup-asset-store-only): The code generator will generate systems to remove components or destroy entities.
 
 ## Context
 
