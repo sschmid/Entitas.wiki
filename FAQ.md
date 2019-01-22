@@ -170,7 +170,8 @@ A: Check if you did all steps for creating an event:
   1. Add event systems to Systems per context, somewhere in the end after all modifying systems
   1. Implement event listener interface
   1. Get entity for `EventTarget.Self` or create new entity for `EventTarget.Any`, add listener to this entity
-  1. If your listener is MonoBehaviour add it to your GameObject/prefab
+  1. If your listener is `MonoBehaviour` add it to your gameObject/prefab
+  1. Ensure you modify component values through generated methods (`Add/Replace/Remove` etc), editing values directly doesn't trigger reactive systems
 
 After making these steps adding/replacing component should reactively trigger listeners
 
