@@ -169,12 +169,12 @@ A: Check if you did all steps for creating an event:
   1. Generate
   1. Add event systems to Systems per context, somewhere in the end after all modifying systems
   1. Implement event listener interface
-  1. Get entity for entity event or create new entity for a context event, add listener to this entity
+  1. Get entity for `EventTarget.Self` or create new entity for `EventTarget.Any`, add listener to this entity
   1. If your listener is MonoBehaviour add it to your GameObject/prefab
 
 After making these steps adding/replacing component should reactively trigger listeners
 
-**To Do:** Make separate wiki page with event feature description
+See [Attributes:Event](https://github.com/sschmid/Entitas-CSharp/wiki/Attributes#event-aka-reactive-ui) for more details
  
 ***
 
