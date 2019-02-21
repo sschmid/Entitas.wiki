@@ -58,5 +58,5 @@ This tutorial provides a brief introduction to using Entitas-lang with Entitas. 
 ## [Game Architecture With Entitas](https://github.com/sschmid/Entitas-CSharp/wiki/How-I-build-games-with-Entitas-%28FNGGames%29) 
 This is a blog by FNGGames discussing the way his projects are structured. Hopefully it provides some insight into broader architectural patterns for entitas-powered games.
 
-## [Example Custom Code Generator Tutorial](https://github.com/sschmid/Entitas-CSharp/wiki/Code-Generator)
+## [Example Custom Code Generator Tutorial](https://github.com/sschmid/Entitas-CSharp/wiki/Custom-Code-Generator-Tutorial)
 An example custom code gerator built form start to finish, that makes use of custom attributes, data-providers and generates a set of files from tagged components.
