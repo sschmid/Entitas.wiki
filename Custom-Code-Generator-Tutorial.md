@@ -166,7 +166,7 @@ using System.IO;
 
 namespace **MyNamespace**.CodeGeneration.Plugins
 {
-    public class CoolGenerator : ICodeGenerator
+    public class **Cool**Generator : ICodeGenerator
     {
         public string name => **"Cool"**;
         public int priority => 0;
