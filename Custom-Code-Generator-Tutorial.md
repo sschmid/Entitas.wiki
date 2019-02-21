@@ -58,7 +58,7 @@ using Entitas.CodeGeneration.Plugins;
 
 namespace **MyNamespace**.CodeGeneration.Plugins
 {
-    public class CoolData : CodeGeneratorData
+    public class **Cool**Data : CodeGeneratorData
     {    
         // string keys to access the base disctionary with
         public const string NameKey = **"Cool.Name"**;
