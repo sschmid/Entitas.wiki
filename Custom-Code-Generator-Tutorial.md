@@ -1,4 +1,4 @@
-Here is a step-by-step guide on how to extend the Roslyn code generator for custom code generation with Entitas. This guide was written assuming you have the Asset Store version of entitas with the standalone code generator. I'm using a windows machine and VS 2017 Community and Unity 2018.3. I'm using Entitas version 1.12.
+Here is a step-by-step guide on how to extend the Roslyn code generator for custom code generation with Entitas. This guide was written assuming you have the Asset Store version of entitas with the standalone code generator. I'm using a Windows machine, VS 2017 Community, Unity 2018.3 and Entitas version 1.12.
 
 In code snippets, I've marked specific elements that must be changed for your implementation with double-asterisks so they can be easily seen. Non-marked elements are simply the default implementation of the interfaces and shouldn't need to be changed.
 
@@ -303,9 +303,9 @@ public class MyTestScript : MonoBehaviour,
 
 # Toubleshooting
 
-If Jenny can't find your dlls, make sure you you've configured the search paths correctly. Erros like "Invalid Key" can be caused by syntax errors in the properties file.
+If Jenny can't find your dlls, make sure you you've configured the search paths correctly. Errors like "Invalid Key" can be caused by syntax errors in the properties file.
 
-If your generator is listed and enabled but nothing is happening, try adding some Consol.WriteLine calls into your CodeGenerator to identify whee the problem is. 
+If your generator is listed and enabled but nothing is happening, try adding some Console.WriteLine calls into your CodeGenerator to identify where the problem is. 
 
 
 
