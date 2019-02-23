@@ -59,4 +59,4 @@ This tutorial provides a brief introduction to using Entitas-lang with Entitas. 
 This is a blog by FNGGames discussing the way his projects are structured. Hopefully it provides some insight into broader architectural patterns for entitas-powered games.
 
 ## [Example Custom Code Generator Tutorial](https://github.com/sschmid/Entitas-CSharp/wiki/Custom-Code-Generator-Tutorial)
-An example custom code gerator built form start to finish, that makes use of custom attributes, data-providers and generates a set of files from tagged components.
+An example custom code gerator built form start to finish, that makes use of custom attributes, data-providers and generates a set of files from tagged components. See also: [Custom Code Generator Tips and Tricks](https://github.com/sschmid/Entitas-CSharp/wiki/Custom-Code-Generator-Tips-And-Tricks) for additional examples of things that can be done with the Roslyn generator.
