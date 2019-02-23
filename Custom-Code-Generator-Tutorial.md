@@ -4,6 +4,8 @@ In code snippets, I've marked specific elements that must be changed for your im
 
 Our goal is to extend the code generator with a custom attribute that we can use to tag component classes in order for custom files to be generated during code gen. This will require a new Attribute class, a new Data Provider and a new Code Generator. 
 
+After this tutorial you may want to check out [Custom Code Generator: Tips and Tricks](https://github.com/sschmid/Entitas-CSharp/wiki/Custom-Code-Generator-Tips-And-Tricks) for addition ideas for what you can do with the Roslyn generator.
+
 
 # Implementing the code generator
 
