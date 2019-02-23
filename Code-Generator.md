@@ -13,6 +13,8 @@ You can easily implement your own generators by implementing one of the availabl
 
 But for most projects the provided generators will cover all needs.
 
+See [this tutorial](https://github.com/sschmid/Entitas-CSharp/wiki/Custom-Code-Generator-Tutorial) and [this page](https://github.com/sschmid/Entitas-CSharp/wiki/Custom-Code-Generator-Tips-And-Tricks) for extra help setting up custom code generators for your project.
+
 
 ## Available Generators
 Entitas already comes with all Generators that are vital for clean and simple coding using Entitas framework. You can configure them and toggle them on/off using the Entitas>Preferences Editor Window within Unity or manually editing the `Entitas.properties` file in your root directory.
