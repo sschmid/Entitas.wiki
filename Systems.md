@@ -1,9 +1,9 @@
 # Systems
 There are 4 different types of Systems:
-- **IInitializeSystem:** Executes once (`system.Initialize()`)
-- **IExecuteSystem:** Executes every frame (`system.Execute()`)
-- **ICleanupSystem:** Executes every frame after the other systems are finished (`system.Cleanup()`)
-- **ReactiveSystem<Entity>:** Executes when the observed group changed (`system.Execute(Entity[])`)
+- [**`IInitializeSystem`**](#initializesystem): Executes once, before the game loop begins (`system.Initialize()`).
+- [**`IExecuteSystem`**](#executesystem): Executes every frame (`system.Execute()`)
+- [**`ICleanupSystem`**](#cleanupsystem): Executes every frame after the other systems are finished (`system.Cleanup()`)
+- [**`ReactiveSystem<Entity>`**](#reactivesystem): Executes when the observed group changed (`system.Execute(Entity[])`)
 
 I recommend you create systems for each single task or behaviour in your application and execute them in a defined order. This helps to keep your app deterministic.
 
