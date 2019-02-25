@@ -54,7 +54,7 @@ public class MyExecSystem : IExecuteSystem {
 
 ## Possible Use Cases
 
-- Poll for events not represented as components (e.g. [`UnityEngine.Input`](https://docs.unity3d.com/ScriptReference/Input.html)
+- Poll for events not represented as components (e.g. [`UnityEngine.Input`](https://docs.unity3d.com/ScriptReference/Input.html))
 
 # CleanupSystem 
 Cleanup systems run at the end of each frame, after all other systems have completed their work. They implement the interface `ICleanupSystem`, which defines the method `Cleanup()`. These are useful if you want to create entities that only exist for one frame (see example mixed system below).
