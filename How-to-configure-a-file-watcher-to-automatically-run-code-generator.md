@@ -44,6 +44,26 @@ Update the "Program" field of the file watcher to run this batch file instead of
 
 It will check if Jenny is running and if not, start it in a new console window that will stay opened.
 
+### Auto Jenny-Server launch (Mac)
+Create a file "Jenny-Client-Gen.txt” in the project root
+```
+#!/bin/bash
+dir="$(cd $(dirname ${BASH_SOURCE[0]}) && pwd)"
+cd $dir
+ps ax | grep -v grep | grep "Jenny.exe server"
+if [[ $? -ne 0 ]]; then
+osascript -e "tell application \"Terminal\" to do script \"cd $dir; ./Jenny-Server;\""
+sleep 3
+fi
+mono ./Jenny/Jenny.exe client gen
+```
+
+Don't forget to 'chmod +x (path to the file)/Jenny-Client-Gen.txt' to make it executable.
+
+Update the "Program" field of the file watcher to run this file instead of Jenny.exe and remove the arguments.
+
+It will check if Jenny is running and if not, start it in a new terminal window that will stay opened.
+
 
 ***
 ## In VSCode
