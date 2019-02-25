@@ -32,6 +32,11 @@ public class MyInitSystem : IInitializeSystem {
 }
 ```
 
+## Possible Use Cases
+
+- Add event handlers to `Group`s or `Context`s
+- Create global entities that will exist for the lifetime of your game (e.g. for accessing configuration data)
+
 # ExecuteSystem
 Execute systems run once per frame. They implement the interface `IExecuteSystem`, which defines the method `Execute()`. This is where you put code that needs to run every frame, similar to Unity's `Update()` method. 
 
@@ -46,6 +51,10 @@ public class MyExecSystem : IExecuteSystem {
 
 }
 ```
+
+## Possible Use Cases
+
+- Poll for events not represented as components (e.g. [`UnityEngine.Input`](https://docs.unity3d.com/ScriptReference/Input.html)
 
 # CleanupSystem 
 Cleanup systems run at the end of each frame, after all other systems have completed their work. They implement the interface `ICleanupSystem`, which defines the method `Cleanup()`. These are useful if you want to create entities that only exist for one frame (see example mixed system below).
@@ -76,6 +85,12 @@ public class MyTearDownSystem : ITearDownSystem {
 
 }
 ```
+
+## Possible Use Cases
+
+- Release all resources not managed by Unity
+- Flush modified files (e.g. save data, logs) to disk
+- Gracefully terminate network connections
 
 
 # ReactiveSystem
