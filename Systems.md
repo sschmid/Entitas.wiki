@@ -1,8 +1,9 @@
 # Systems
-There are 4 different types of Systems:
-- [**`IInitializeSystem`**](#initializesystem): Executes once, before the game loop begins (`system.Initialize()`).
+There are 5 different types of Systems:
+- [**`IInitializeSystem`**](#initializesystem): Executes once, before the game begins (`system.Initialize()`).
 - [**`IExecuteSystem`**](#executesystem): Executes every frame (`system.Execute()`)
 - [**`ICleanupSystem`**](#cleanupsystem): Executes every frame after the other systems are finished (`system.Cleanup()`)
+- [**`ITearDownSystem`**](#teardownsystem): Executes once, after the game ends (`system.TearDown()`)
 - [**`ReactiveSystem<Entity>`**](#reactivesystem): Executes when the observed group changed (`system.Execute(Entity[])`)
 
 I recommend you create systems for each single task or behaviour in your application and execute them in a defined order. This helps to keep your app deterministic.
@@ -59,6 +60,23 @@ public class MyCleanupSystem : ICleanupSystem {
 
 }
 ```   
+
+# TearDownSystem
+
+Teardown systems run once at the end of your program. They implement the interface `ITearDownSystem`, which defines the method `TearDown()`. This is where you can clean up all resources acquired throughout the lifetime of your game.
+
+```csharp
+using Entitas;
+
+public class MyTearDownSystem : ITearDownSystem {
+
+    public void TearDown() {
+        // Teardown code here
+    }
+
+}
+```
+
 
 # ReactiveSystem
 Entitas also provides a special system called `ReactiveSystem`, which is using a Group Observer under the hood. It holds changed entities of interest at your fingertips. Imagine you have 100 fighting units on the battlefield but only 10 of them changed their position. Instead of using a normal IExecuteSystem and updating all 100 views depending on the position you can use a IReactiveSystem which will only update the views of the 10 changed units. So efficient :).
