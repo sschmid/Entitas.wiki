@@ -147,6 +147,10 @@ public class NameComponent : IComponent {
 // Can use Game.GetEntityWithName("Foo");
 ```
 
+### Possible Use Cases
+
+- For components that are *almost* unique, but not quite.
+
 ## EntityIndex
 
 Using this attribute on a component value will allow you to search the context for all entities with the component attached and specific values.
@@ -258,6 +262,15 @@ First parameter of `OnPosition` is the entity whose Position has changed.
 
 Decide generated systems' execution order.
 
+### Possible Use Cases
+
+- Playing animations
+- Playing sound effects
+- Updating UI (e.g. for score)
+- Any other interaction with APIs that exist outside of your game logic
+
+**Note:** While generated `Event`s can technically be used for game logic, we recommend using [[reactive systems|Systems#reactivesystem]] for that instead.
+
 ## Cleanup (Asset Store only)
 
 There are currently two options:
@@ -276,3 +289,7 @@ this component from all entities which have this component.
 public sealed class DestroyedComponent : IComponent {
 }
 ```
+
+### Possible Use Cases
+
+- Processing components or entities that represent short-lived messages rather than game objects.
