@@ -172,6 +172,7 @@ A: Check if you did all steps for creating an event:
   1. Get entity for `EventTarget.Self` or create new entity for `EventTarget.Any`, add listener to this entity
   1. If your listener is `MonoBehaviour` add it to your gameObject/prefab
   1. Ensure you modify component values through generated methods (`Add/Replace/Remove` etc), editing values directly doesn't trigger reactive systems
+  1. Triggering event during event handling phase may not work due to eventSystem ordering. You may adjust `[Event]` priority or better - create additional entity and handle it in some system at the next frame. It's best to keep event handlers not dependable on each other
 
 After making these steps adding/replacing component should reactively trigger listeners
 
