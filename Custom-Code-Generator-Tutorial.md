@@ -18,7 +18,7 @@ Create a C# DotNet Framework Class Library project called `MyNamespace.CodeGener
 Add all of the DLLs from Jenny/Plugins/Entitas.Roslyn/ in your extracted Jenny folder as references in the plugins project (DesperateDevs, Entitas, Microsoft.CodeAnalysis etc).
 
 Create a C# DotNet Framework Class Library project called `MyNamespace.CodeGeneration.Attributes` 
-Set the target for the attributes project to DotNet 3.5 so it will be recognised by Unity
+Set the target for the attributes project to DotNet 3.5 so it will be recognised by Unity.
 Default references should be fine here
 
 
