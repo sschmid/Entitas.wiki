@@ -1,7 +1,5 @@
 Here is a step-by-step guide on how to extend the Roslyn code generator for custom code generation with Entitas. This guide was written assuming you have the Asset Store version of entitas with the standalone code generator. I'm using a Windows machine, VS 2017 Community, Unity 2018.3 and Entitas version 1.12.
 
-In code snippets, I've marked specific elements that must be changed for your implementation with double-asterisks so they can be easily seen. Non-marked elements are simply the default implementation of the interfaces and shouldn't need to be changed.
-
 Our goal is to extend the code generator with a custom attribute that we can use to tag component classes in order for custom files to be generated during code gen. This will require a new Attribute class, a new Data Provider and a new Code Generator. 
 
 After this tutorial you may want to check out [Custom Code Generator: Tips and Tricks](https://github.com/sschmid/Entitas-CSharp/wiki/Custom-Code-Generator-Tips-And-Tricks) for addition ideas for what you can do with the Roslyn generator.
@@ -33,13 +31,13 @@ Here we will use class as we are trying to tag component classes.
 ```csharp
 using System;
 
-namespace **MyNamespace**.CodeGeneration.Attributes
+namespace MyNamespace.CodeGeneration.Attributes
 {
     // change attribute usage if desired, 
     // this defines where the attribute is allowed to be placed
     // e.g. on a class, field, property, method etc
-    [AttributeUsage(AttributeTargets.**Class**)]
-    public class **Cool**Attribute : Attribute
+    [AttributeUsage(AttributeTargets.Class)]
+    public class CoolAttribute : Attribute
     {
     }
 }
@@ -58,13 +56,13 @@ This will hold the name of the class and an array of `MemberData` containing dat
 using DesperateDevs.CodeGeneration;
 using Entitas.CodeGeneration.Plugins;
 
-namespace **MyNamespace**.CodeGeneration.Plugins
+namespace MyNamespace.CodeGeneration.Plugins
 {
-    public class **Cool**Data : CodeGeneratorData
+    public class CoolData : CodeGeneratorData
     {    
         // string keys to access the base disctionary with
-        public const string NameKey = **"Cool.Name"**;
-        public const string DataKey = **"Cool.Data"**;
+        public const string NameKey = "Cool.Name";
+        public const string DataKey = "Cool.Data";
         
         // wrapper propery to access the dictionary
         public string Name
@@ -101,11 +99,11 @@ using Entitas.CodeGeneration.Plugins;
 using Microsoft.CodeAnalysis;
 using FNG.CodeGeneration.Attributes;
 
-namespace **MyNamespace**.CodeGeneration.Plugins
+namespace MyNamespace.CodeGeneration.Plugins
 {
-    public class **Cool**DataProvider : IDataProvider, IConfigurable, ICachable
+    public class CoolDataProvider : IDataProvider, IConfigurable, ICachable
     {
-        public string name => **"Cool"**; // set this to match your dataprovider name
+        public string name => "Cool"; // set this to match your dataprovider name
         public int priority => 0; // can be left at 0
         public bool runInDryMode => true; // allows this to run in dry-run mode, optional
         
@@ -125,8 +123,8 @@ namespace **MyNamespace**.CodeGeneration.Plugins
             return DesperateDevs.Roslyn.CodeGeneration.Plugins.PluginUtil
                 .GetCachedProjectParser(objectCache, _projectPathConfig.projectPath)
                 .GetTypes()
-                .Where(type => type.GetAttribute<**CoolAttribute**>() != null) // change to your attribute
-                .Select(type => new **CoolData** // change to your data type
+                .Where(type => type.GetAttribute<CoolAttribute>() != null) // change to your attribute
+                .Select(type => new CoolData // change to your data type
                 {
                     Name = type.Name,
                     MemberData = GetData(type),
@@ -166,15 +164,15 @@ using DesperateDevs.Utils;
 using Entitas.CodeGeneration.Plugins;
 using System.IO;
 
-namespace **MyNamespace**.CodeGeneration.Plugins
+namespace MyNamespace.CodeGeneration.Plugins
 {
-    public class **Cool**Generator : ICodeGenerator
+    public class CoolGenerator : ICodeGenerator
     {
-        public string name => **"Cool"**;
+        public string name => "Cool";
         public int priority => 0;
         public bool runInDryMode => true;
 
-        private const string DIRECTORY_NAME = **"CoolStuff"**;
+        private const string DIRECTORY_NAME = "CoolStuff";
 
         private const string STANDARD_TEMPLATE =
 @"using UnityEngine;
@@ -206,7 +204,7 @@ public class ${ClassName} : MonoBehaviour
         public CodeGenFile[] Generate(CodeGeneratorData[] data)
         {            
             return data
-                .OfType<**CoolData**>() // Change to your data type                
+                .OfType<CoolData>() // Change to your data type                
                 .Select(Generate)
                 .ToArray();
         }
@@ -216,7 +214,7 @@ public class ${ClassName} : MonoBehaviour
             // helpful extention methods for stripping the Component suffix if it exists
             var componentName = data.Name.ToComponentName(true);
             // here you define how the name of your generated file relates to the name of the component
-            var className = **componentName + "Script";**  
+            var className = componentName + "Script";  
             // here you set your file name
             var filename = DIRECTORY_NAME + Path.DirectorySeparatorChar + className + ".cs";
 
