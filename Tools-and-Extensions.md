@@ -10,6 +10,8 @@
 
 * [**Gentitas**](https://github.com/vladpazych/Gentitas) - Fast code generator for Unity that uses customizable Handlebars templates to generate Entitas API.
 
+* [**Proton**](https://github.com/SirMetathyst/go-proton) - Fast code generator written in golang which uses an experimental entity-component-system language designed for Entitas inspired by Entitas-Lang
+
 * [**GenEntitas**](https://github.com/c0ffeeartc/GenEntitas) - Entitas generator using Entitas ECS framework and Roslyn.
 
 * [**Entitas-Lang**](https://github.com/mzaks/Entitas-Lang) - Experimental entity-component-system language designed for Entitas.
