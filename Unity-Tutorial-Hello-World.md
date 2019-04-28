@@ -11,7 +11,7 @@ The finished unity project can be downloaded from github [here](https://github.c
 
 # Prerequisite
 
-Before we can begin we will need to have a new empty Unity project with the latest version of Entitas installed. Check out the [[step-by-step guide|Using-Entitas-with-Unity]] if you need help with that.
+Before we can begin we will need to have a new empty Unity project with the latest version of Entitas installed. Check out the [[step-by-step guide|Unity-Installation-Guide]] if you need help with that.
 
 # Step 1 - Create your first component
 
