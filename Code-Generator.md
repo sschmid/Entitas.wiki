@@ -131,9 +131,13 @@ TODO
 
 Your code is now ready for use!  But, as with other code generation systems, there are caveats:
 
-#### Version Control
+### Manual Changes
 
 TODO
+
+#### Version Control
+
+Generated code exists as plain text files and is thus safe for storage in any version control system.  However, the previous warnings about manual changes still hold, thus complicating merge conflicts.
 
 #### Directory Size
 
