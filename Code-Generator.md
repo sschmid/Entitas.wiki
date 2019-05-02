@@ -129,6 +129,18 @@ TODO
 
 ### Final Product
 
+Your code is now ready for use!  But, as with other code generation systems, there are caveats:
+
+#### Version Control
+
+TODO
+
+#### Directory Size
+
+TODO
+
+#### Unity `MonoBehaviour`s
+
 TODO
 
 ## Included Plugins
