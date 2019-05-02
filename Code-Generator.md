@@ -18,7 +18,15 @@ Let's go through these steps one at a time.
 
 ### Configuration
 
-TODO
+All plugins are configured with standard [`.properties` files](https://en.wikipedia.org/wiki/.properties).  Most of the keys you'll see start with `Jenny` or `Entitas`, but you can add your own for custom plugins if you need it.
+
+#### Possible Use Cases
+
+- For kits containing pre-made `IComponent`s or `ISystem`s, configure which `Context`s are used.
+- When C# attributes are unsuitable for your desired customization, such as for search paths or for fundamentally altering your plugin's behavior.
+- For providing sensitive API information to your plugins, if necessary.
+
+**TODO:** Document how it's decided which `.properties` files to load
 
 ### Pre-Processing
 
