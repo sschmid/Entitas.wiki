@@ -21,6 +21,23 @@ Let's go through these steps one at a time.
 
 All plugins are configured with standard [`.properties` files](https://en.wikipedia.org/wiki/.properties).  Most of the keys you'll see start with `Jenny` or `Entitas`, but you can add your own for custom plugins if you need it.
 
+To use the parsed configuration, your plugins will need to implement `IConfigurable`, like so:
+
+```csharp
+using System.Collections.Generic;
+using DesperateDevs.Serialization;
+
+public class MyConfigurablePlugin : ICodeGenerationPlugin, IConfigurable
+{
+    Dictionary<string, string> defaultProperties { get; }
+
+    void Configure(Preferences preferences);
+    // Other methods and properties omitted for brevity
+}
+```
+
+**TODO:** Finish this section
+
 #### Possible Use Cases
 
 - For kits containing pre-made `IComponent`s or `ISystem`s, configure which `Context`s are used.
@@ -34,7 +51,7 @@ All plugins are configured with standard [`.properties` files](https://en.wikipe
 
 ##### Key Names
 
-Preprending key names with your project or company name to mitigate collisions with those of other projects, i.e. use `YourCompany.CustomCodeGens.Contexts` instead of `Contexts`.
+Prepending key names with your project or company name to mitigate collisions with those of other projects, i.e. use `YourCompany.CustomCodeGens.Contexts` instead of `Contexts`.
 
 ##### Special Key Values
 
