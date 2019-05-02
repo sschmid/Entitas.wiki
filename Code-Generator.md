@@ -28,6 +28,41 @@ All plugins are configured with standard [`.properties` files](https://en.wikipe
 
 **TODO:** Document how it's decided which `.properties` files to load
 
+#### Tips
+
+##### Key Names
+
+Preprending key names with your project or company name to mitigate collisions with those of other projects, i.e. use `YourCompany.CustomCodeGens.Contexts` instead of `Contexts`.
+
+##### Special Key Values
+
+If you intend configuration values to be used as C# identifiers (e.g. when listing contexts) but also want to provide values with special meaning, give these values names that are not valid identifiers.  Suppose, for instance, that you have a configuration that looks like this:
+
+```
+MyCompany.MyProject.SupportedContexts = Game, Input, Ui, Config
+Entitas.CodeGeneration.Plugins.Contexts = Game, Input, Ui, Config
+```
+
+If you want to denote support for all contexts in your project, you could add a special value named `All` that generates code for all contexts, like so:
+
+```
+MyCompany.MyProject.SupportedContexts = All
+```
+
+But Entitas generates lots of code that contains identifiers derived from context names, such as `GameContext` or `InputEntity` or `UiMatcher`.  If you have a context that happens to be named `All`, this can complicate your life; you'd have to either handle errors or disambiguate it.
+
+```
+MyCompany.MyProject.SupportedContexts = All
+Entitas.CodeGeneration.Plugins.Contexts = Game, Input, Ui, Config, All
+```
+
+Should this custom plugin support all contexts?  Or just the context named `All`?  If you have to write code to answer that question, you will have to deal with any bugs or edge cases that occur as a result.  Consider using a special name that's not a valid C# identifier, like anything prepended with `$`:
+
+```
+MyCompany.MyProject.SupportedContexts = $All
+Entitas.CodeGeneration.Plugins.Contexts = Game, Input, Ui, Config, All
+```
+
 ### Pre-Processing
 
 TODO
