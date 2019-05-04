@@ -26,7 +26,19 @@ The default installation of Entitas comes with these plugins, sorted by assembly
 
 # `DesperateDevs.CodeGeneration.Unity.Plugins`
 
-TODO
+## Pre-Processors
+
+#### `WarnIfCompilationErrorsPreProcessor`
+
+## Post-Processors
+
+### `DebugLogPostProcessor`
+
+## Doctors
+
+### `DebugLogDoctor`
+
+### `WarnIfCompilationErrorsDoctor`
 
 # `Entitas.CodeGeneration.Plugins`
 
