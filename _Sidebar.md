@@ -18,7 +18,7 @@
 - [[Systems|Systems]]
 - [[Attributes|Attributes]]
 - [[Code Generator|Code-Generator]]
-  - [[Configuration|Code-Generator-Configuration-Settings]]
+  - [[Configuration|Default-Plugin-Configuration]]
   - [[Default Plugins|Default-Code-Generator-Plugins]]
 
 ### Other
