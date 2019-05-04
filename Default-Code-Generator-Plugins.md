@@ -108,4 +108,8 @@ The default installation of Entitas comes with these plugins, sorted by assembly
 
 # `Entitas.VisualDebugging.CodeGeneration.Plugins`
 
-TODO
+## Code Generators
+
+### `ContextObserverGenerator`
+
+### `FeatureClassGenerator`
