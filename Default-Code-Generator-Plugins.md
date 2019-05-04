@@ -2,7 +2,27 @@ The default installation of Entitas comes with these plugins, sorted by assembly
 
 # `DesperateDevs.CodeGeneration.Plugins`
 
-TODO
+## Pre-Processors
+
+### `TargetFrameworkProfilePreProcessor`
+
+### `ValidateProjectPathPreProcessor`
+
+## Post-Processors
+
+### `AddFileHeaderPostProcessor`
+
+### `CleanTargetDirectoryPostProcessor`
+
+### `ConsoleWriteLinePostProcessor`
+
+### `MergeFilesPostProcessor`
+
+### `NewLinePostProcessor`
+
+### `UpdateCSProjPostProcessor`
+
+### `WriteToDiskPostProcessor`
 
 # `DesperateDevs.CodeGeneration.Unity.Plugins`
 
