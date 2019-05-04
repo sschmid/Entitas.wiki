@@ -18,7 +18,17 @@
 - [[Systems|Systems]]
 - [[Attributes|Attributes]]
 - [[Code Generator|Code-Generator]]
-  - [[Configuration|Default-Plugin-Configuration]]
+  - [[Setting Up a Project|Codegen-Projects]]
+  - Plugin Pipeline
+    - [[Configuration|Codegen-Configuration]]
+    - [[Pre-Processing|Codegen-Preprocessing]]
+    - [[Parsing and Caching|Codegen-Parsing-and-Caching]]
+    - [[Data Extraction|Codegen-Data-Providers]]
+    - [[Code Generation|Codegen-Generation]]
+    - [[Post-Processing|Codegen-Postprocessing]]
+    - [[Using Generated Code|Codegen-Results]]
+    - [[Doctors|Codegen-Doctors]]
+  - [[Default Plugin Configuration|Default-Plugin-Configuration]]
   - [[Default Plugins|Default-Code-Generator-Plugins]]
 
 ### Other
