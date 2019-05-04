@@ -28,7 +28,7 @@ The default installation of Entitas comes with these plugins, sorted by assembly
 
 ## Pre-Processors
 
-#### `WarnIfCompilationErrorsPreProcessor`
+### `WarnIfCompilationErrorsPreProcessor`
 
 ## Post-Processors
 
