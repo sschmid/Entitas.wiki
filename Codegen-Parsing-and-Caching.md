@@ -1,10 +1,38 @@
 # Code Parsing and Caching
 
-After your plugins have been configured and your pre-processors run, it's time to load your code.  There's no dedicated pipeline stage for this; all plugins are expected to call a function that either parses your code or loads a cached version.  Here's how that works.
+After your plugins have been configured and your pre-processors run, it's time to load your code.  There isn't actually a dedicated pipeline stage for this; all plugins are expected to call a function that either parses your code or loads a cached version.  
 
-## Caching
+Here's how the process works.  In order for your plugin to parse your project and cache its parsed code for use by later plugins, it will need to implement `IConfigurable` and `ICachable`.  Generally your project will be parsed by a [[data provider|Codegen-Data-Providers]], but you can do so in a custom [[pre-processor|Codegen-Preprocessing]] if you'd like to.  We'll do that here.
 
-Parsing source code is fairly slow.  But the Jenny pipeline provides a cache that is shared among all plugins.  To use it, ensure your plugins implement `ICachable` and use the default property implementation of `objectCache`, like so:
+## Parsing the Code
+
+
+
+**This code requires the full version of Entitas.**
+
+```csharp
+using System.Collections.Generic;
+using DesperateDevs.CodeGeneration;
+using DesperateDevs.Serialization;
+using DesperateDevs.Roslyn.CodeGeneration.Plugins;
+
+public class MyCustomPlugin : IPreProcessor, ICachable
+{
+    public string name => "My Custom Plugin";
+    public int priority => 0;
+    public bool runInDryMode => true;
+    public Dictionary<string, object> objectCache { get; set; }
+
+    public void PreProcess()
+    {
+        // TODO: Not yet done writing this section
+    }
+}
+```
+
+## Accessing the Cache
+
+Parsing source code is fairly slow, but it only has to be done once.  The Jenny pipeline provides a cache that is shared among all plugins.  To expose this cache to your plugin, implement the `ICachable` interface.  The default implementation of the `objectCache` property is almost certainly good enough, but you can provide your own if necessary.
 
 ```csharp
 using System.Collections.Generic;
