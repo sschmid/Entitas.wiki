@@ -17,167 +17,22 @@ The code generator system works as a pipeline that runs the following steps:
 
 Let's go through these steps one at a time.
 
-### Configuration
 
-All plugins are configured with standard [`.properties` files](https://en.wikipedia.org/wiki/.properties).  Most of the keys you'll see start with `Jenny` or `Entitas`, but you can add your own for custom plugins if you need it.
 
-To use the parsed configuration, your plugins will need to implement `IConfigurable`, like so:
 
-```csharp
-using System.Collections.Generic;
-using DesperateDevs.Serialization;
 
-public class MyConfigurablePlugin : ICodeGenerationPlugin, IConfigurable
-{
-    Dictionary<string, string> defaultProperties { get; }
 
-    void Configure(Preferences preferences);
-    // Other methods and properties omitted for brevity
-}
-```
 
-**TODO:** Finish this section
 
-#### Possible Use Cases
 
-- For kits containing pre-made `IComponent`s or `ISystem`s, configure which `Context`s are used.
-- When C# attributes are unsuitable for your desired customization, such as for search paths or for fundamentally altering your plugin's behavior.
-- For providing sensitive API information to your plugins, if necessary.
 
-**TODO:** Document `IConfigurable`
-**TODO:** Document how it's decided which `.properties` files to load
 
-#### Tips
 
-##### Key Names
 
-Prepending key names with your project or company name to mitigate collisions with those of other projects, i.e. use `YourCompany.CustomCodeGens.Contexts` instead of `Contexts`.
-
-##### Special Key Values
-
-If you intend configuration values to be used as C# identifiers (e.g. when listing contexts) but also want to provide values with special meaning, give these values names that are not valid identifiers.  Suppose, for instance, that you have a configuration that looks like this:
-
-```
-MyCompany.MyProject.SupportedContexts = Game, Input, Ui, Config
-Entitas.CodeGeneration.Plugins.Contexts = Game, Input, Ui, Config
-```
-
-If you want to denote support for all contexts in your project, you could add a special value named `All` that generates code for all contexts, like so:
-
-```
-MyCompany.MyProject.SupportedContexts = All
-```
-
-But Entitas generates lots of code that contains identifiers derived from context names, such as `GameContext` or `InputEntity` or `UiMatcher`.  If you have a context that happens to be named `All`, this can complicate your life; you'd have to either handle errors or disambiguate it.
-
-```
-MyCompany.MyProject.SupportedContexts = All
-Entitas.CodeGeneration.Plugins.Contexts = Game, Input, Ui, Config, All
-```
-
-Should this custom plugin support all contexts?  Or just the context named `All`?  If you have to write code to answer that question, you will have to deal with any bugs or edge cases that occur as a result.  Consider using a special name that's not a valid C# identifier, like anything prepended with `$`:
-
-```
-MyCompany.MyProject.SupportedContexts = $All
-Entitas.CodeGeneration.Plugins.Contexts = Game, Input, Ui, Config, All
-```
-
-### Pre-Processing
-
-Pre-processors implement the `IPreProcessor`, and are executed before your project's source code is analyzed.  They're useful for validating assumptions or enforcing prerequisites for your other plugins.  If these assumptions fail or you can't enforce prerequisites, you can stop dependent plugins from executing here.
-
-#### Possible Use Cases
-
-- Search for or download external programs or libraries that your code generator relies on.
-- Verify the existence of files that your code generator reads, or that a file you intend to generate doesn't already exist.
-- Validate the format of complicated configuration options.
-
-### Code Parsing
-
-After your plugins have been configured and your pre-processors run, it's time to load your code.  There's no dedicated pipeline stage for this; all plugins are expected to call a function that either parses your code or loads a cached version.  Here's how that works.
-
-#### Caching
-
-Parsing source code is fairly slow.  But the Jenny pipeline provides a cache that is shared among all plugins.  To use it, ensure your plugins implement `ICachable` and use the default property implementation of `objectCache`, like so:
-
-```csharp
-using System.Collections.Generic;
-using DesperateDevs.CodeGeneration;
-
-public class MyCustomPlugin : ICodeGenerationPlugin, ICachable
-{
-    public Dictionary<string, object> objectCache { get; set; }
-    // Other methods and properties omitted for brevity
-}
-```
-
-The cache is mostly used for reading the parsed project, but can be used to store the results of any expensive computation.  To access the cached project, use the `PluginUtil` class in the `DesperateDevs.Roslyn.CodeGeneration.Plugins` namespace like so:
-
-**TODO** Finish this section
-
-### Data Extraction
-
-TODO
-
-### Code Generation
-
-TODO
-
-### Post-Processing
-
-TODO
-
-### Final Product
-
-Your code is now ready for use!  But, as with other code generation systems, there are caveats:
-
-### Manual Changes
-
-Manual changes to generated code *will* be lost the next time the code generator is run.  If you need to augment the output of a code generator, consider making a new one.
-
-#### Version Control
-
-Generated code exists as plain text files and is thus safe for storage in any version control system.  However, the previous warnings about manual changes still hold, thus complicating merge conflicts.  We see two main workflows for handling this:
-
-##### Track Generated Code
-
-This is the simplest option, and may be sufficient for solo projects.  As a consequence, small changes to your code (such as introducing a handful of components) can result in disproportionately large commits, especially if your project uses Unity and its `.meta` file system.
-
-##### Don't Track Generated Code
-
-For this workflow, you would not track generated source code; instead, you would expect everyone on your team to be able to generate a local copy at will, as they would for compiled binaries.  This is the best option in the long run, but if you're using the commercial version of Entitas then every member on your team will need a license.  Additionally, if your project is open source then this workflow may hinder user's ability to contribute (since you may have to help them set up Entitas and Jenny).
-
-#### Directory Size
-
-Jenny usually generates a large number of files.  If your project uses Unity, double this to account for `.meta` files.  If your development environment scans your code base in real time (e.g. for autocomplete or diagnostics), the sheer number of generated files may slow down or break certain features.
-
-#### Unity `MonoBehaviour`s
-
-`MonoBehaviour`s and other Unity assets deserve special mention.  For every asset (source file, texture, etc.) in your project, Unity generates a corresponding `.meta` file containing metadata.  This `.meta` file assigns a randomly-generated GUID to its corresponding asset for the purpose of declaring relationships between assets.  If a file is deleted outside of Unity but then re-added, it will have a different GUID, and all references to it in other assets (e.g. prefabs or animations) will be lost.  For this reason, **if you use custom code generators to generate `MonoBehaviour`s, you must take extra steps to ensure that their `.meta` files are preserved between generations**.  You will need to write a custom plugin for this.
 
 ## Included Plugins
 
-Jenny comes with a lot of useful plugins, including those needed for Entitas.  All of these are enabled by default unless otherwise specified.  Descriptions of each follow.
-
-### Pre-Processors
-
-TODO
-
-### Data Providers
-
-TODO
-
-### Code Generators
-
-TODO
-
-### Post-Processors
-
-TODO
-
-### Doctors
-
-TODO
+Jenny comes with a lot of useful plugins, including those needed for Entitas.  All of these are enabled by default unless otherwise specified.  Descriptions of each can be found [[here|Default-Code-Generator-Plugins]].
 
 ## Customizing and extending the Code Generator
 You can easily implement your own generators by implementing one of the available `ICodeGeneratorInterfaces`:
