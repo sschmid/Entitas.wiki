@@ -22,7 +22,7 @@ public class MyConfigurablePlugin : ICodeGenerationPlugin, IConfigurable
 ## Possible Use Cases
 
 - For kits containing pre-made `IComponent`s or `ISystem`s, configure which `Context`s are used.
-- When C# attributes are unsuitable for your desired customization, such as for search paths or for fundamentally altering your plugin's behavior.
+- When C# attributes are unsuitable for your desired customization, e.g. when your customization doesn't revolve around specific C# constructs.
 - For providing sensitive API information to your plugins, if necessary.
 
 **TODO:** Document `IConfigurable`
