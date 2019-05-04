@@ -1,31 +1,78 @@
 # Codegen Configuration
 
-All plugins are configured with standard [`.properties` files](https://en.wikipedia.org/wiki/.properties).  Most of the keys you'll see start with `Jenny` or `Entitas`, but you can add your own for custom plugins if you need it.
+Generally, plugins operate on data annotated by C# attributes.  But there are cases where you'll want to change the behavior of a plugin in a way that's not specific to any one part of your source code.
 
-To use the parsed configuration, your plugins will need to implement `IConfigurable`, like so:
+All plugins are configured with standard [`.properties` files](https://en.wikipedia.org/wiki/.properties).  Most of the keys you'll see start with `Jenny` or `Entitas`, but you can use your own for custom plugins as you see fit.  There are a few settings you'll want to access regularly.
+
+## Walkthrough
+
+Custom plugins generally don't need custom configuration, but they *will* often need to access the parsed config files.  (See [[here|Codegen-Parsing-and-Caching]] for why.)  To do so, your plugins will need to implement `IConfigurable`.  Here's a minimal example.
 
 ```csharp
 using System.Collections.Generic;
 using DesperateDevs.Serialization;
 
-public class MyConfigurablePlugin : ICodeGenerationPlugin, IConfigurable
+public class MyConfigurable : IConfigurable
 {
-    Dictionary<string, string> defaultProperties { get; }
+    public Dictionary<string, string> defaultProperties => new Dictionary<string, string>();
 
-    void Configure(Preferences preferences);
-    // Other methods and properties omitted for brevity
+    private Preferences preferences;
+
+    public void Configure(Preferences preferences)
+    {
+        this.preferences = preferences;
+    }
 }
 ```
 
-**TODO:** Finish this section
+This looks bare, but in practice this would usually be part of a plugin that implements other interfaces.  There are three interesting parts.
+
+### `IConfigurable.defaultProperties`
+
+If your `IConfigurable` doesn't require any particular configuration, it's enough to return an empty `Dictionary<string, string>` and then forget about it.
+
+Otherwise, your `IConfigurable` might require certain settings, but you can't assume that they'll actually be provided.  In such a case, you should offer a sensible default.  You can do so with a `Dictionary` initializer, like so:
+
+```csharp
+public class MyConfigurable : IConfigurable
+{
+    // Other code omitted for brevity
+
+    public Dictionary<string, string> defaultProperties => new Dictionary<string, string>
+    {
+        {
+            "MyProject.MyConfigurable.Key1",
+            "DefaultValue1"
+        },
+        {
+            "MyProject.MyConfigurable.Key2",
+            "DefaultValue2"
+        }
+    };
+}
+```
+
+Your plugin can then be configured like this:
+
+```properties
+MyProject.MyConfigurable.Key1 = Excellence
+# MyProject.MyConfigurable.Key2 not specified, defaulting to "DefaultValue2"
+```
+
+### The `Preferences` Class
+
+TODO
+
+### `IConfigurable.Configure`
+
+TODO
 
 ## Possible Use Cases
 
-- For kits containing pre-made `IComponent`s or `ISystem`s, configure which `Context`s are used.
-- When C# attributes are unsuitable for your desired customization, e.g. when your customization doesn't revolve around specific C# constructs.
+- For accessing plugin configuration [[as listed here|Default-Plugin-Configuration]].  This is probably what you'll be doing most of the time.
+- If you're distributing generators for pre-made `IComponent`s or `ISystem`s as a kit, you can use this system to configure which `Context`s are used.
 - For providing sensitive API information to your plugins, if necessary.
-
-**TODO:** Document `IConfigurable`
+- When C# attributes are unsuitable for your desired customization, e.g. when your customization doesn't revolve around specific C# constructs.
 
 **TODO:** Document how it's decided which `.properties` files to load
 
@@ -63,3 +110,12 @@ Should this custom plugin support all contexts?  Or just the context named `All`
 MyCompany.MyProject.SupportedContexts = $All
 Entitas.CodeGeneration.Plugins.Contexts = Game, Input, Ui, Config, All
 ```
+
+### Non-Plugin `IConfigurable`s
+
+[TODO](/sschmid/Entitas-CSharp/tree/master/Addons/Entitas.CodeGeneration.Plugins/Entitas.CodeGeneration.Plugins/Configs)
+
+### `AbstractConfigurableConfig`
+
+TODO
+
