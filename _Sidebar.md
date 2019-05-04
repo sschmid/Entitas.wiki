@@ -18,6 +18,8 @@
 - [[Systems|Systems]]
 - [[Attributes|Attributes]]
 - [[Code Generator|Code-Generator]]
+  - [[Configuration Settings|Code-Generator-Configuration-Settings]]
+  - [[Default Plugins|Default-Code-Generator-Plugins]]
 
 ### Other
 - [[Wiki Help Needed|Help-Wanted]]
