@@ -27,7 +27,7 @@
     - [[Code Generation|Codegen-Generation]]
     - [[Post-Processing|Codegen-Postprocessing]]
     - [[Using Generated Code|Codegen-Results]]
-    - [[Doctors|Codegen-Doctors]]
+  - [[Doctors|Codegen-Doctors]]
   - [[Default Plugin Configuration|Default-Plugin-Configuration]]
   - [[Default Plugins|Default-Code-Generator-Plugins]]
 
