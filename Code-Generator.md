@@ -15,7 +15,7 @@ The code generator system works as a pipeline that runs the following steps:
 6. **[[Post-Processing|Codegen-Postprocessing]]**: The generated code is post-processed by all plugins that implement `IPostProcessor`.  The previously-generated `CodeGenFile`s are made available to post-processors and can be manipulated freely.
 7. **[[Using Generated Code|Codegen-Results]]**: Your code is now ready for use!
 
-Let's go through these steps one at a time.
+Each page describes a stage of the pipeline in detail.
 
 
 
