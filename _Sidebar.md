@@ -19,6 +19,7 @@
 - [[Attributes|Attributes]]
 - [[Code Generator|Code-Generator]]
   - [[Setting Up a Project|Codegen-Projects]]
+  - [[Common Plugin Properties|Codegen-Common-Plugin-Properties]]
   - Plugin Pipeline
     - [[Configuration|Codegen-Configuration]]
     - [[Pre-Processing|Codegen-Preprocessing]]
