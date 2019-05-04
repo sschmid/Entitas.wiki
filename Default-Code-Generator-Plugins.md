@@ -42,11 +42,69 @@ The default installation of Entitas comes with these plugins, sorted by assembly
 
 # `Entitas.CodeGeneration.Plugins`
 
-TODO
+## Data Providers
+
+### `ComponentDataProvider`
+
+### `ContextDataProvider`
+
+### `EntityIndexDataProvider`
+
+
+
+## Code Generators
+
+### `ComponentContextApiGenerator`
+
+### `ComponentEntityApiGenerator`
+
+### `ComponentEntityApiInterfaceGenerator`
+
+### `ComponentGenerator`
+
+### `ComponentLookupGenerator`
+
+### `ComponentMatcherApiGenerator`
+
+### `ContextAttributeGenerator`
+
+### `ContextGenerator`
+
+### `ContextMatcherGenerator`
+
+### `ContextsGenerator`
+
+### `EntityGenerator`
+
+### `EntityIndexGenerator`
+
+### `EventEntityApiGenerator`
+
+### `EventListenerComponentGenerator`
+
+### `EventListenertInterfaceGenerator`
+
+**Note:** This name of this plugin has a typo.
+
+### `EventSystemGenerator`
+
+### `EventSystemsGenerator`
 
 # `Entitas.Roslyn.CodeGeneration.Plugins`
 
-TODO
+## Data Providers
+
+### `CleanupDataProvider`
+
+### `ComponentDataProvider`
+
+### `EntityIndexDataProvider`
+
+## Code Generators
+
+### `CleanupSystemGenerator`
+
+### `CleanupSystemsGenerator`
 
 # `Entitas.VisualDebugging.CodeGeneration.Plugins`
 
