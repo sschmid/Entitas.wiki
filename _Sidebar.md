@@ -34,5 +34,12 @@
 - [[Default Plugin Configuration|Default-Plugin-Configuration]]
 - [[Default Plugins|Default-Code-Generator-Plugins]]
 
+### Visual Debugger
+- Unity Plugin
+  - Customisation and Tooling
+    - [[Attributes|Attributes]]
+    - [[Component Drawer|Component-Drawer]]
+    - [[Type Drawer|Type-Drawer]]
+
 ### Other
 - [[Wiki Help Needed|Help-Wanted]]
