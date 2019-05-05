@@ -10,6 +10,8 @@ All listed plugins are executed in dry runs unless otherwise stated.
 
 Ensures that your project does not use Unity's .NET 3.5 equivalent profile, [which is deprecated](https://docs.unity3d.com/Manual/ScriptingRestrictions.html).  If your project still needs to support it, disable this plugin.
 
+This plugin *is* executed in dry runs, even though it modifies your project file (where applicable).
+
 ### `ValidateProjectPathPreProcessor`
 
 Ensures that the [[configured target directory|Default-Plugin-Configuration#desperatedevscodegenerationpluginstargetdirectory]] exists, halting Jenny if not.
