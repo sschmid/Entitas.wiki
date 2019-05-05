@@ -1,6 +1,6 @@
 The default installation of Entitas comes with these plugins, sorted by assembly.
 
-All listed plugins are executed in dry-run unless otherwise stated.
+All listed plugins are executed in dry runs unless otherwise stated.
 
 # `DesperateDevs.CodeGeneration.Plugins`
 
