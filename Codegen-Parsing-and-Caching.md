@@ -2,7 +2,7 @@
 
 After your plugins have been configured and your pre-processors run, it's time to load your code.  There isn't actually a dedicated pipeline stage for this; all plugins are expected to call a function that either parses your code or loads a cached version.  
 
-Here's how the process works.  In order for your plugin to parse your project and cache its parsed code for use by later plugins, it will need to implement `IConfigurable` and `ICachable`.  Generally your project will be parsed by a [[data provider|Codegen-Data-Providers]], but you can do so in a custom [[pre-processor|Codegen-Preprocessing]] if you'd like to.  We'll do that here.
+Here's how the process works.  In order for your plugin to parse your project and cache its parsed code for use by later plugins, it will need to implement `IConfigurable` ([[as previously described|Codegen-Configuration]]) and `ICachable`.  Generally your project will be parsed by a [[data provider|Codegen-Data-Providers]], but you can do so in a custom [[pre-processor|Codegen-Preprocessing]] if you'd like to.  We'll do that here.
 
 ## Parsing the Code
 
