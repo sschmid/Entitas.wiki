@@ -5,7 +5,7 @@ The visual debugging unity plugin currently supports the following attributes to
 
 ### `Entitas.VisualDebugging.Unity.DontDrawComponentAttribute`
 
-The `DontDrawComponent` attribute is located in the `Entitas.VisualDebugging.Unity` namespace. In the example below this component is apart of the Game [**context**](https://github.com/sschmid/Entitas-CSharp/wiki/Attributes#context). This component can be used just like any other but will be drawn in the unity inspector.
+The `DontDrawComponent` attribute is located in the `Entitas.VisualDebugging.Unity` namespace. In the example below this component is apart of the Game [**context**](https://github.com/sschmid/Entitas-CSharp/wiki/Attributes#context) and can be used just like any other component but it will not drawn in the unity inspector.
 
 ```c#
 [Game, DontDrawComponent]
