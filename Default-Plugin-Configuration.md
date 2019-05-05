@@ -131,10 +131,9 @@ The TCP port Jenny uses to accept generation requests, used by both Jenny when b
 
 ### Example
 
-````properties
+```properties
 Jenny.Server.Port = 3333
 ```
-
 
 ## `DesperateDevs.CodeGeneration.Plugins.ProjectPath`
 
