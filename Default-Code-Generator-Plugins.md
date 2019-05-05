@@ -35,7 +35,7 @@ Not essential, but a useful reminder not to edit generated source code.  This pl
 
 ### `CleanTargetDirectoryPostProcessor`
 
-Deletes every `.cs` file in the [[target directory|Default-Plugin-Configuration#desperatedevscodegenerationpluginstargetdirectory]] to avoid conflicts with newly-generated code.
+Deletes every `.cs` file (and *only* `.cs` files) in the [[configured target directory|Default-Plugin-Configuration#desperatedevscodegenerationpluginstargetdirectory]] to avoid conflicts with newly-generated code.
 
 If you're generating non-C# files, you will need to provide a custom plugin similar to this one.  When doing so, you can safely keep this plugin enabled.
 
