@@ -1,7 +1,7 @@
 # Overview
 
 The visual debugging unity plugin currently supports the following attributes:
-- [**`[DontDrawComponentAttribute]`**](#entitasvisualdebuggingunitydontdrawcomponentattribute): You can use this attribute on a ```component``` ```class``` inheriting from `Entitas.IComponent` to hide itself from the `EntityInspector` window. The window which draws your component in the unity inspector and allows you to edit them during runtime.
+- [**`[DontDrawComponent]`**](#entitasvisualdebuggingunitydontdrawcomponentattribute): You can use this attribute on a ```component``` ```class``` inheriting from `Entitas.IComponent` to hide itself from the `EntityInspector` window. The window which draws your component in the unity inspector and allows you to edit them during runtime.
 
 ## Attributes
 
