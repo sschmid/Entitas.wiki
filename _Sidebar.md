@@ -37,7 +37,7 @@
 ### Visual Debugger
 - Unity Plugin
   - Customisation and Tooling
-    - [[Attributes|Attributes]]
+    - [[Attributes|Editor-Attributes]]
     - [[Component Drawer|Component-Drawer]]
     - [[Type Drawer|Type-Drawer]]
 
