@@ -8,7 +8,11 @@ All listed plugins are executed in dry-run unless otherwise stated.
 
 ### `TargetFrameworkProfilePreProcessor`
 
+Ensures that your project does not use Unity's .NET 3.5 equivalent profile, [which is deprecated](https://docs.unity3d.com/Manual/ScriptingRestrictions.html).  If your project still needs to support it, disable this plugin.
+
 ### `ValidateProjectPathPreProcessor`
+
+Ensures that the [[configured target directory|Default-Plugin-Configuration#desperatedevscodegenerationpluginstargetdirectory]] exists, halting Jenny if not.
 
 ## Post-Processors
 
