@@ -35,10 +35,9 @@
 - [[Default Plugins|Default-Code-Generator-Plugins]]
 
 ### Visual Debugger
-- Customisation and Tooling
-  - [[Attributes|Editor-Attributes]]
-  - [[Component Drawer|Component-Drawer]]
-  - [[Type Drawer|Type-Drawer]]
+- [[Attributes|Editor-Attributes]]
+- [[Component Drawer|Component-Drawer]]
+- [[Type Drawer|Type-Drawer]]
 
 ### Other
 - [[Wiki Help Needed|Help-Wanted]]
