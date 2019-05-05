@@ -31,7 +31,33 @@ Not essential, but a useful reminder not to edit generated source code.  This pl
 
 ### `CleanTargetDirectoryPostProcessor`
 
+Deletes every `.cs` file in the [[target directory|Default-Plugin-Configuration#desperatedevscodegenerationpluginstargetdirectory]] to avoid conflicts with newly-generated code.
+
+If you're generating non-C# files, you will need to provide a custom plugin similar to this one (though you won't need to disable it).
+
+#### Unity `.meta` Files
+
+The plugin will not delete Unity-created `.meta` files, **but Unity itself will.**  If you need to preserve `.meta` files (e.g. when creating `MonoBehaviour`s), you should create a custom `IPostProcessor` plugin that backs them up before this plugin is run, and restores them immediately after.
+
 ### `ConsoleWriteLinePostProcessor`
+
+Logs to `stdout` a list of all files that were generated, and the plugins that generated them.  If multiple files with the same name were merged, all relevant plugins will be listed.
+
+#### Example Output
+
+```text
+Ai/Components/AiAgentComponent.cs - Entitas.CodeGeneration.Plugins.ComponentEntityApiGenerator, Entitas.CodeGeneration.Plugins.ComponentMatcherApiGenerator
+Ai/Components/AiFindSafeCellComponent.cs - Entitas.CodeGeneration.Plugins.ComponentEntityApiGenerator, Entitas.CodeGeneration.Plugins.ComponentMatcherApiGenerator
+Ai/Components/AiNextDirectionComponent.cs - Entitas.CodeGeneration.Plugins.ComponentEntityApiGenerator, Entitas.CodeGeneration.Plugins.ComponentMatcherApiGenerator
+Ai/Components/AiPathFinderServiceComponent.cs - Entitas.CodeGeneration.Plugins.ComponentEntityApiGenerator, Entitas.CodeGeneration.Plugins.ComponentMatcherApiGenerator
+Ai/Components/AiTargetCellComponent.cs - Entitas.CodeGeneration.Plugins.ComponentEntityApiGenerator, Entitas.CodeGeneration.Plugins.ComponentMatcherApiGenerator
+Ai/Components/AiTargetCellPathComponent.cs - Entitas.CodeGeneration.Plugins.ComponentEntityApiGenerator, Entitas.CodeGeneration.Plugins.ComponentMatcherApiGenerator
+Game/Components/GameBlockComboComponent.cs - Entitas.CodeGeneration.Plugins.ComponentEntityApiGenerator, Entitas.CodeGeneration.Plugins.ComponentMatcherApiGenerator
+Game/Components/GameBlockComboFinishedComponent.cs - Entitas.CodeGeneration.Plugins.ComponentEntityApiGenerator, Entitas.CodeGeneration.Plugins.ComponentMatcherApiGenerator
+Game/Components/GameBlockComponent.cs - Entitas.CodeGeneration.Plugins.ComponentEntityApiGenerator, Entitas.CodeGeneration.Plugins.ComponentMatcherApiGenerator
+Game/Components/GameBlockFallingComponent.cs - Entitas.CodeGeneration.Plugins.ComponentEntityApiGenerator, Entitas.CodeGeneration.Plugins.ComponentMatcherApiGenerator
+Game/Components/GameBlockGridAlmostOverflowingComponent.cs - Entitas.CodeGeneration.Plugins.ComponentEntityApiGenerator, Entitas.CodeGeneration.Plugins.ComponentMatcherApiGenerator
+```
 
 ### `MergeFilesPostProcessor`
 
@@ -63,7 +89,7 @@ public sealed partial class EngineInputMatcher {
 }
 ```
 
-**Do not** disable this plugin without a suitable replacement, or else large swathes of generated code will not be properly generated.
+**Do not** disable this plugin without a suitable replacement, or else large swathes of generated code will be missing.
 
 ### `NewLinePostProcessor`
 
