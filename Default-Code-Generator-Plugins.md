@@ -105,6 +105,10 @@ Replaces the [line endings](https://en.wikipedia.org/wiki/Newline) in all genera
 
 ### `UpdateCSProjPostProcessor`
 
+Adds all generated code files to the [[configured project file|Default-Plugin-Configuration#desperatedevscodegenerationpluginsprojectpath]], and removes from it all generated code files that no longer exist.
+
+This plugin adds generated files to your `.csproj` indiscriminately, even if they're not `.cs` files.  If you are generating files that are not C# code, you will need to disable this plugin and replace it with a custom variant that ignores non-C# files.
+
 *Not executed in dry runs.*
 
 ### `WriteToDiskPostProcessor`
