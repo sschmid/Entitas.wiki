@@ -127,7 +127,7 @@ Jenny.Client.Host = localhost
 
 ## `Jenny.Server.Port`
 
-The TCP port Jenny uses to accept generation reqiests, used by both Jenny when binding and Unity when connecting.  No need to change it from the default unless you're using port 3333 for something else.
+The TCP port Jenny uses to accept generation requests, used by both Jenny when binding and Unity when connecting.  No need to change it from the default unless you're using port 3333 for something else.
 
 ### Example
 
