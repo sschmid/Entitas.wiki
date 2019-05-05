@@ -33,11 +33,13 @@ Not essential, but a useful reminder not to edit generated source code.  This pl
 
 Deletes every `.cs` file in the [[target directory|Default-Plugin-Configuration#desperatedevscodegenerationpluginstargetdirectory]] to avoid conflicts with newly-generated code.
 
-If you're generating non-C# files, you will need to provide a custom plugin similar to this one (though you won't need to disable it).
+If you're generating non-C# files, you will need to provide a custom plugin similar to this one.  When doing so, you can safely keep this plugin enabled.
+
+*Not executed in dry runs.*
 
 #### Unity `.meta` Files
 
-The plugin will not delete Unity-created `.meta` files, **but Unity itself will.**  If you need to preserve `.meta` files (e.g. when creating `MonoBehaviour`s), you should create a custom `IPostProcessor` plugin that backs them up before this plugin is run, and restores them immediately after.
+This plugin will not delete Unity-created `.meta` files that correspond to generated code, **but Unity itself will**, invalidating any references to the corresponding source files in the process.  If you need to preserve `.meta` files (e.g. when creating `MonoBehaviour`s), you should create a custom `IPostProcessor` plugin that backs them up before this plugin is run, and restores them immediately after.
 
 ### `ConsoleWriteLinePostProcessor`
 
@@ -97,6 +99,8 @@ Replaces the [line endings](https://en.wikipedia.org/wiki/Newline) in all genera
 
 ### `UpdateCSProjPostProcessor`
 
+*Not executed in dry runs.*
+
 ### `WriteToDiskPostProcessor`
 
 Writes all generated files to disk.  Any changes to generated code made by `IPostProcessor`s run after this one will not be saved.
@@ -121,7 +125,11 @@ Writes all generated files to disk.  Any changes to generated code made by `IPos
 
 # `Entitas.CodeGeneration.Plugins`
 
+All plugins listed in this assembly are available in the free version of Entitas.
+
 ## Data Providers
+
+These plugins compile and load your project's assemblies, then use run-time reflection to extract data from them.  This means that if *any* part of your project doesn't compile, these data providers will fail.
 
 ### `ComponentDataProvider`
 
@@ -169,9 +177,23 @@ Writes all generated files to disk.  Any changes to generated code made by `IPos
 
 ### `EventSystemsGenerator`
 
+# `Entitas.VisualDebugging.CodeGeneration.Plugins`
+
+## Code Generators
+
+### `ContextObserverGenerator`
+
+### `FeatureClassGenerator`
+
 # `Entitas.Roslyn.CodeGeneration.Plugins`
 
+The plugins in this assembly are only available in the paid version of Entitas.
+
 ## Data Providers
+
+These plugins scan your project with [Roslyn](/dotnet/roslyn)'s code analysis [APIs](https://docs.microsoft.com/en-us/dotnet/api/?view=roslyn-dotnet) and extract information from it statically (i.e. without compilation).  This means these plugins will work properly even if your code doesn't fully compile.
+
+If you're using these plugins, you can safely disable the data providers listed in [`Entitas.CodeGeneration.Plugins`](#entitascodegenerationplugins), as the ones in `Entitas.Roslyn.CodeGeneration.Plugins` supersede them.
 
 ### `CleanupDataProvider`
 
@@ -184,11 +206,3 @@ Writes all generated files to disk.  Any changes to generated code made by `IPos
 ### `CleanupSystemGenerator`
 
 ### `CleanupSystemsGenerator`
-
-# `Entitas.VisualDebugging.CodeGeneration.Plugins`
-
-## Code Generators
-
-### `ContextObserverGenerator`
-
-### `FeatureClassGenerator`
