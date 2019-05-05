@@ -14,7 +14,7 @@ All listed plugins are executed in dry-run unless otherwise stated.
 
 ### `AddFileHeaderPostProcessor`
 
-Adds a comment to each generated C# source file similar to this:
+Adds a comment to each generated source file similar to this:
 
 ```csharp
 //------------------------------------------------------------------------------
