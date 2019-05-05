@@ -137,11 +137,32 @@ Jenny.Server.Port = 3333
 
 ## `DesperateDevs.CodeGeneration.Plugins.ProjectPath`
 
-TODO
+The path to the C# project file (ending in `.csproj`) that Jenny will open.  Does *not* search linked projects; therefore if you're using Unity's [assembly definition system](https://docs.unity3d.com/Manual/ScriptCompilationAssemblyDefinitionFiles.html), all classes that you intend to process with Jenny (including `IComponent`s) should be in one project.
+
+More than likely this project file will be in your source tree's root.
+
+### Example
+
+```properties
+DesperateDevs.CodeGeneration.Plugins.ProjectPath = Assembly-CSharp.csproj
+```
+
 
 ## `Entitas.CodeGeneration.Plugins.Contexts`
 
-TODO
+Comma-separated list of [[contexts|Introduction-to-Entitas#Context]] that your project will have.  All context names should be valid C# identifiers, because they will be used to generate *other* C# identifiers.
+
+Different projects use contexts in different ways, but using a handful of contexts based on logical groups of entities is a reasonable idea.
+
+### Example
+
+```properties
+Entitas.CodeGeneration.Plugins.Contexts = Game, \
+                                          Engine, \
+                                          Global, \
+                                          Timer, \
+                                          Ui
+```
 
 ## `Entitas.CodeGeneration.Plugins.IgnoreNamespaces`
 
@@ -149,7 +170,15 @@ TODO
 
 ## `DesperateDevs.CodeGeneration.Plugins.TargetDirectory`
 
-TODO
+A directory named `Generated` will be created in this directory, and will contain all generated code will be saved.  
+
+### Example
+
+```properties
+DesperateDevs.CodeGeneration.Plugins.TargetDirectory = Assets/Scripts
+```
+
+In this example, Jenny will create the directory `Assets/Scripts/Generated` to contain all generated code.
 
 ## `Entitas.VisualDebugging.Unity.Editor.SystemWarningThreshold`
 
