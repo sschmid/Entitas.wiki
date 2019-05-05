@@ -6,7 +6,7 @@ All plugins are configured with standard [`.properties` files](https://en.wikipe
 
 ## Walkthrough
 
-Custom plugins generally don't need custom configuration, but they *will* often need to access the parsed config files.  (See [[here|Codegen-Parsing-and-Caching]] for why.)  To do so, your plugins will need to implement `IConfigurable`.  Here's a minimal example.
+Even if your custom plugin doesn't need to be directly configured, it *will* likely need to access the parsed config files.  (See [[here|Codegen-Parsing-and-Caching]] for why.)  To do so, your plugins will need to implement `IConfigurable`.  Here's a minimal example.
 
 ```csharp
 using System.Collections.Generic;
