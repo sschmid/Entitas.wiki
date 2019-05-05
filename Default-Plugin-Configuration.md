@@ -98,15 +98,43 @@ All plugins listed here are available in the free version of Entitas except for 
 
 ## `Jenny.PostProcessors`
 
-TODO
+Comma-separated list of [[post-processors|Codegen-Postprocessing]] (i.e. plugins that implement `IPostProcessor`), given by their namespace-qualified class names.
 
-## `Jenny.Server.Port`
+### Example
 
-TODO
+If you are using any version of Entitas and no custom post-processors, your value of `Jenny.PostProcessors` should look something like this:
+
+```properties
+Jenny.PostProcessors = DesperateDevs.CodeGeneration.Plugins.AddFileHeaderPostProcessor, \
+                       DesperateDevs.CodeGeneration.Plugins.CleanTargetDirectoryPostProcessor, \
+                       DesperateDevs.CodeGeneration.Plugins.MergeFilesPostProcessor, \
+                       DesperateDevs.CodeGeneration.Plugins.NewLinePostProcessor, \
+                       DesperateDevs.CodeGeneration.Plugins.UpdateCSProjPostProcessor, \
+                       DesperateDevs.CodeGeneration.Plugins.WriteToDiskPostProcessor, \
+                       DesperateDevs.CodeGeneration.Plugins.ConsoleWriteLinePostProcessor
+```
+
 
 ## `Jenny.Client.Host`
 
-TODO
+The address of the Jenny server, used by the Entitas extension for Unity when sending requests to generate code.  Should almost certainly be `localhost`, but you can change it if you absolutely must.
+
+### Example
+
+```properties
+Jenny.Client.Host = localhost
+```
+
+## `Jenny.Server.Port`
+
+The TCP port Jenny uses to accept generation reqiests, used by both Jenny when binding and Unity when connecting.  No need to change it from the default unless you're using port 3333 for something else.
+
+### Example
+
+````properties
+Jenny.Server.Port = 3333
+```
+
 
 ## `DesperateDevs.CodeGeneration.Plugins.ProjectPath`
 
