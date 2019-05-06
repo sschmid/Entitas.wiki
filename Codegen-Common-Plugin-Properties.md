@@ -51,6 +51,6 @@ Note that regardless of the value of this property, *all* plugins in one stage w
 
 ## `ICodeGenerationPlugin.runInDryMode`
 
-Return `true` to allow this plugin to execute in dry runs of Jenny.  If your plugin modifies the file system or other external resources in any way, return `false`.  Otherwise, you can return `true`.
+Return `true` to allow this plugin to execute in dry runs of Jenny.  If your plugin modifies the file system or other external resources in any way, you should return `false`.  Otherwise, you can return `true`.
 
-`IDataProvider`s and `ICodeGenerator`s generally don't modify the file system, so they more than likely return `true`.
+`IDataProvider`s and `ICodeGenerator`s generally don't modify the file system, so they can more than likely return `true`.
