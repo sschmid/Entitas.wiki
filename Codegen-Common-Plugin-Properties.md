@@ -8,7 +8,7 @@ Jenny plugins are implemented as classes that implement at least one of the foll
 - [[IPostProcessor|Codegen-Postprocessing]]
 - [[IDoctor|Codegen-Doctors]]
 
-These interfaces all extend the `ICodeGenerationPlugin` interface,
+These interfaces all extend the `ICodeGenerationPlugin` interface, which means that all plugins effectively implement it.
 
 Most likely, plugins will also implement one or both of:
 
