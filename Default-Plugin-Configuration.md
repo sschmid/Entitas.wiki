@@ -170,7 +170,7 @@ TODO
 
 ## `DesperateDevs.CodeGeneration.Plugins.TargetDirectory`
 
-A directory named `Generated` will be created in this directory, and will contain all generated code will be saved.  
+A directory named `Generated` will be created in this directory, and will contain all generated code.  
 
 ### Example
 
