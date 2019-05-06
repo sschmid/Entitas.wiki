@@ -39,7 +39,7 @@ This means that all Jenny plugins must provide these properties.  While you can 
 
 ## `ICodeGenerationPlugin.name`
 
-A short, human-readable name to identify this plugin in log files or console output.
+A short, human-readable name to identify this plugin in log files or console output.  You can use whatever characters you'd like (including whitespace).
 
 ## `ICodeGenerationPlugin.priority`
 
