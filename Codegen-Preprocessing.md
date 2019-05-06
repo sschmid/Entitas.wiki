@@ -1,6 +1,6 @@
 # Codegen Pre-Processing
 
-Pre-processors implement the `IPreProcessor` interface, and are executed before your project's source code is analyzed.  They're useful for validating assumptions or enforcing prerequisites for your other plugins.  If these assumptions fail or you can't enforce prerequisites, you can stop dependent plugins from executing here.
+Pre-processors implement the `IPreProcessor` interface, and are executed before your project's source code is analyzed.  They're useful for validating assumptions or enforcing prerequisites for your other plugins.  If these assumptions fail or you can't enforce prerequisites, you can stop the entire pipeline by throwing an exception.
 
 ## Possible Use Cases
 
