@@ -139,7 +139,7 @@ All plugins listed in this assembly are available in the free version of Entitas
 
 ## Data Providers
 
-These plugins compile and load your project's assemblies, then use run-time reflection to extract data from them.  This means that if *any* part of your project doesn't compile, these data providers will fail.
+These plugins compile and load your project's assemblies, then use run-time reflection to extract data from them.  This means that if *any* part of your project doesn't compile, these data providers (and *all* code generators that depend on them) will fail.
 
 ### `ComponentDataProvider`
 
