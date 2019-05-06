@@ -22,7 +22,7 @@
 - [[Free Vs. Paid|Codegen-Free-Vs-Paid]]
 - [[Setting Up a Project|Codegen-Projects]]
 - [[Common Plugin Properties|Codegen-Common-Plugin-Properties]]
-- Plugin Pipeline
+- [[Plugin Pipeline|Plugin-Pipeline]]
   - [[Configuration|Codegen-Configuration]]
   - [[Pre-Processing|Codegen-Preprocessing]]
   - [[Parsing and Caching|Codegen-Parsing-and-Caching]]
