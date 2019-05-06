@@ -1,8 +1,8 @@
 # Code Parsing and Caching
 
-After your plugins have been configured and your pre-processors run, it's time to load your code.  There isn't actually a dedicated pipeline stage for this; all plugins are expected to call a function that either parses your code or loads a cached version.  
+After your plugins have been configured and your [[pre-processors|Codegen-Preprocessing]] run, it's time to load your code.  There isn't actually a dedicated pipeline stage for this; all plugins are expected to follow steps much like what this page describes.
 
-Here's how the process works.  In order for your plugin to parse your project and cache its parsed code for use by later plugins, it will need to implement `IConfigurable` ([[as previously described|Codegen-Configuration]]) and `ICachable`.  Generally your project will be parsed by a [[data provider|Codegen-Data-Providers]], but you can do so in a custom [[pre-processor|Codegen-Preprocessing]] if you'd like to.  We'll do that here.
+In order for your plugin to parse your project and cache its parsed code for use by later plugins, it will need to implement `IConfigurable` ([[as previously described|Codegen-Configuration]]) and `ICachable`.  Generally your project will be parsed by a [[data provider|Codegen-Data-Providers]], but you can do so in a custom [[pre-processor|Codegen-Preprocessing]] if you'd like to.  We'll do that here.
 
 ## Parsing the Code
 
@@ -16,9 +16,9 @@ using DesperateDevs.CodeGeneration;
 using DesperateDevs.Serialization;
 using DesperateDevs.Roslyn.CodeGeneration.Plugins;
 
-public class MyCustomPlugin : IPreProcessor, ICachable
+public class LoadProjectPreProcessor : IPreProcessor, ICachable
 {
-    public string name => "My Custom Plugin";
+    public string name => "Load Project";
     public int priority => 0;
     public bool runInDryMode => true;
     public Dictionary<string, object> objectCache { get; set; }
