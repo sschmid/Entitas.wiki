@@ -172,9 +172,15 @@ These plugins compile and load your project's assemblies, then use run-time refl
 
 **Priority:** 0
 
+Extracts data from any component class or struct that implements `IComponent`, for use by almost every other code generator.  Emits [`ComponentData`] instances.
+
+If you're using [`Entitas.Roslyn.CodeGeneration.Plugins.ComponentDataProvider`], you can safely disable this plugin.  **Otherwise, disabling this plugin will prevent almost every code generator from working.**
+
 ### `ContextDataProvider`
 
 **Priority:** 0
+
+Extracts data from the [[configured list of contexts|Default-Plugin-Configuration#entitascodegenerationpluginscontexts]].  Emits [`ContextData`] instances.  **Do not disable this plugin without a suitable alternative.**
 
 ### `EntityIndexDataProvider`
 
@@ -185,6 +191,8 @@ These plugins compile and load your project's assemblies, then use run-time refl
 ### `ComponentContextApiGenerator`
 
 **Priority:** 0
+
+Uses [`ComponentData`].
 
 ### `ComponentEntityApiGenerator`
 
@@ -282,6 +290,8 @@ If you're using these plugins, you can safely disable the data providers listed 
 
 **Priority:** 0
 
+Uses [`ComponentData`].
+
 ### `EntityIndexDataProvider`
 
 **Priority:** 0
@@ -295,3 +305,7 @@ If you're using these plugins, you can safely disable the data providers listed 
 ### `CleanupSystemsGenerator`
 
 **Priority:** 0
+
+[`ComponentData`]: https://github.com/sschmid/Entitas-CSharp/blob/master/Addons/Entitas.CodeGeneration.Plugins/Entitas.CodeGeneration.Plugins/Component/ComponentData.cs
+[`ContextData`]: https://github.com/sschmid/Entitas-CSharp/blob/master/Addons/Entitas.CodeGeneration.Plugins/Entitas.CodeGeneration.Plugins/Context/ContextData.cs
+[`Entitas.Roslyn.CodeGeneration.Plugins.ComponentDataProvider`]: #componentdataprovider-1
