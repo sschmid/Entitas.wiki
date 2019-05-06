@@ -7,3 +7,4 @@ Pre-processors implement the `IPreProcessor` interface, and are executed before 
 - Search for or download external programs or libraries that your code generator relies on.
 - Verify the existence of files that your code generator reads, or that a file you intend to generate doesn't already exist.
 - Validate the format of complicated configuration options.
+- Print information that can be used for debugging.
