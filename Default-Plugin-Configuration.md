@@ -38,6 +38,8 @@ Jenny.Plugins = DesperateDevs.CodeGeneration.Plugins, \
 
 Comma-separated list of [[pre-processors|Codegen-Preprocessing]] (i.e. plugins that implement `IPreProcessor`), given by their namespace-qualified class names.
 
+Execution order is determined by the declared [[priority|Codegen-Common-Plugin-Properties#icodegenerationpluginpriority]] of each plugin, **not** by the order in which they're listed here.
+
 ### Example
 
 ```properties
@@ -48,6 +50,8 @@ Jenny.PreProcessors = DesperateDevs.CodeGeneration.Plugins.ValidateProjectPathPr
 ## `Jenny.DataProviders`
 
 Comma-separated list of [[data providers|Codegen-Data-Providers]] (i.e. plugins that implement `IDataProvider`), given by their namespace-qualified class names.
+
+Execution order is determined by the declared [[priority|Codegen-Common-Plugin-Properties#icodegenerationpluginpriority]] of each plugin, **not** by the order in which they're listed here.
 
 ### Example
 
@@ -65,6 +69,8 @@ If you are using the paid version of Entitas, you can safely leave out `Entitas.
 ## `Jenny.CodeGenerators`
 
 Comma-separated list of [[code generators|Codegen-Generation]] (i.e. plugins that implement `ICodeGenerator`), given by their namespace-qualified class names.
+
+Execution order is determined by the declared [[priority|Codegen-Common-Plugin-Properties#icodegenerationpluginpriority]] of each plugin, **not** by the order in which they're listed here.
 
 ### Example
 
@@ -99,6 +105,8 @@ All plugins listed here are available in the free version of Entitas except for 
 ## `Jenny.PostProcessors`
 
 Comma-separated list of [[post-processors|Codegen-Postprocessing]] (i.e. plugins that implement `IPostProcessor`), given by their namespace-qualified class names.
+
+Execution order is determined by the declared [[priority|Codegen-Common-Plugin-Properties#icodegenerationpluginpriority]] of each plugin, **not** by the order in which they're listed here.
 
 ### Example
 
