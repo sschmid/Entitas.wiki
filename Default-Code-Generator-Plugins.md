@@ -8,17 +8,24 @@ All listed plugins are executed in dry runs unless otherwise stated.
 
 ### `TargetFrameworkProfilePreProcessor`
 
+**Priority:** 0
+
 Ensures that your project does not use Unity's .NET 3.5 equivalent profile, [which is deprecated](https://docs.unity3d.com/Manual/ScriptingRestrictions.html).  If your project still needs to support it, disable this plugin.
+
 
 *This plugin is executed in dry runs, even though it modifies your project file where applicable.*
 
 ### `ValidateProjectPathPreProcessor`
+
+**Priority:** -10
 
 Ensures that the [[configured target directory|Default-Plugin-Configuration#desperatedevscodegenerationpluginstargetdirectory]] exists, halting Jenny if not.
 
 ## Post-Processors
 
 ### `AddFileHeaderPostProcessor`
+
+**Priority:** 0
 
 Adds a comment to each generated source file similar to this:
 
@@ -37,6 +44,8 @@ Not essential, but a useful reminder not to edit generated source code.  This pl
 
 ### `CleanTargetDirectoryPostProcessor`
 
+**Priority:** 0
+
 Deletes every `.cs` file (and *only* `.cs` files) in the [[configured target directory|Default-Plugin-Configuration#desperatedevscodegenerationpluginstargetdirectory]] to avoid conflicts with newly-generated code.
 
 If you're generating non-C# files, you will need to provide a custom plugin similar to this one.  When doing so, you can safely keep this plugin enabled.
@@ -48,6 +57,8 @@ If you're generating non-C# files, you will need to provide a custom plugin simi
 This plugin will not delete Unity-created `.meta` files that correspond to generated code, **but Unity itself will**, invalidating any references to the corresponding source files in the process.  If you need to preserve `.meta` files (e.g. when creating `MonoBehaviour`s), you should create a custom `IPostProcessor` plugin that backs them up before this plugin is run, and restores them immediately after.
 
 ### `ConsoleWriteLinePostProcessor`
+
+**Priority:** 200
 
 Logs to `stdout` a list of all files that were generated, and the plugins that generated them.  If multiple files with the same name were merged, all relevant plugins will be listed.
 
@@ -68,6 +79,8 @@ Game/Components/GameBlockGridAlmostOverflowingComponent.cs - Entitas.CodeGenerat
 ```
 
 ### `MergeFilesPostProcessor`
+
+**Priority:** 90
 
 Merges generated files with the same filename into one, like so:
 
@@ -101,9 +114,13 @@ public sealed partial class EngineInputMatcher {
 
 ### `NewLinePostProcessor`
 
+**Priority:** 95
+
 Replaces the [line endings](https://en.wikipedia.org/wiki/Newline) in all generated files with your operating system's native representation, regardless of what the code generator actually outputs.
 
 ### `UpdateCSProjPostProcessor`
+
+**Priority:** 96
 
 Adds all generated code files to the [[configured project file|Default-Plugin-Configuration#desperatedevscodegenerationpluginsprojectpath]], and removes from it all generated code files that no longer exist.
 
@@ -112,6 +129,8 @@ This plugin adds generated files to your `.csproj` indiscriminately, even if the
 *Not executed in dry runs.*
 
 ### `WriteToDiskPostProcessor`
+
+**Priority:** 100
 
 Writes all generated files to disk.  Any changes to generated code made by `IPostProcessor`s run after this one will not be saved.
 
@@ -123,15 +142,23 @@ Writes all generated files to disk.  Any changes to generated code made by `IPos
 
 ### `WarnIfCompilationErrorsPreProcessor`
 
+**Priority:** -5
+
 ## Post-Processors
 
 ### `DebugLogPostProcessor`
+
+**Priority:** 200
 
 ## Doctors
 
 ### `DebugLogDoctor`
 
+**Priority:** 0
+
 ### `WarnIfCompilationErrorsDoctor`
+
+**Priority:** 0
 
 # `Entitas.CodeGeneration.Plugins`
 
@@ -143,49 +170,87 @@ These plugins compile and load your project's assemblies, then use run-time refl
 
 ### `ComponentDataProvider`
 
+**Priority:** 0
+
 ### `ContextDataProvider`
+
+**Priority:** 0
 
 ### `EntityIndexDataProvider`
 
-
+**Priority:** 0
 
 ## Code Generators
 
 ### `ComponentContextApiGenerator`
 
+**Priority:** 0
+
 ### `ComponentEntityApiGenerator`
+
+**Priority:** 0
 
 ### `ComponentEntityApiInterfaceGenerator`
 
+**Priority:** 0
+
 ### `ComponentGenerator`
+
+**Priority:** 0
 
 ### `ComponentLookupGenerator`
 
+**Priority:** 0
+
 ### `ComponentMatcherApiGenerator`
+
+**Priority:** 0
 
 ### `ContextAttributeGenerator`
 
+**Priority:** 0
+
 ### `ContextGenerator`
+
+**Priority:** 0
 
 ### `ContextMatcherGenerator`
 
+**Priority:** 0
+
 ### `ContextsGenerator`
+
+**Priority:** 0
 
 ### `EntityGenerator`
 
+**Priority:** 0
+
 ### `EntityIndexGenerator`
+
+**Priority:** 0
 
 ### `EventEntityApiGenerator`
 
+**Priority:** 0
+
 ### `EventListenerComponentGenerator`
 
+**Priority:** 0
+
 ### `EventListenertInterfaceGenerator`
+
+**Priority:** 0
 
 **Note:** This name of this plugin has a typo.
 
 ### `EventSystemGenerator`
 
+**Priority:** 0
+
 ### `EventSystemsGenerator`
+
+**Priority:** 0
 
 # `Entitas.VisualDebugging.CodeGeneration.Plugins`
 
@@ -193,7 +258,11 @@ These plugins compile and load your project's assemblies, then use run-time refl
 
 ### `ContextObserverGenerator`
 
+**Priority:** 0
+
 ### `FeatureClassGenerator`
+
+**Priority:** 0
 
 # `Entitas.Roslyn.CodeGeneration.Plugins`
 
@@ -207,12 +276,22 @@ If you're using these plugins, you can safely disable the data providers listed 
 
 ### `CleanupDataProvider`
 
+**Priority:** 0
+
 ### `ComponentDataProvider`
 
+**Priority:** 0
+
 ### `EntityIndexDataProvider`
+
+**Priority:** 0
 
 ## Code Generators
 
 ### `CleanupSystemGenerator`
 
+**Priority:** 0
+
 ### `CleanupSystemsGenerator`
+
+**Priority:** 0
