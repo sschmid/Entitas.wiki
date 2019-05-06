@@ -34,3 +34,23 @@ namespace DesperateDevs.CodeGeneration
     }
 }
 ```
+
+This means that all Jenny plugins must provide these properties.  While you can technically compute these values any way you want, they will almost certainly be constant values in practice.
+
+## `ICodeGenerationPlugin.name`
+
+A short, human-readable name to identify this plugin in log files or console output.
+
+## `ICodeGenerationPlugin.priority`
+
+An integer used to determine the execution order plugins of a given type, with lower priorities (including negative values) being executed first.
+
+Use this if you need to ensure that one plugin finishes before another starts.  If two plugins have the same `priority`, their relative execution order is unspecified (i.e. either one of them could be run first).  If in doubt, you can return zero.  To ensure that your plugin is among the first or last to execute, return `int.MinValue` or `int.MaxValue`, respectively.  Generally, this is more useful for `IPreProcessor`s, `IPostProcessor`s, and `IDoctor`s than it is for `IDataProvider` or `ICodeGenerator`s.
+
+Note that regardless of the value of this property, *all* plugins in one stage will execute before the next stage is started (e.g. all `IDataProvider`s are guaranteed to have finished before any `ICodeGenerator` is executed).
+
+## `ICodeGenerationPlugin.runInDryMode`
+
+Return `true` to allow this plugin to execute in dry runs of Jenny.  If your plugin modifies the file system or other external resources in any way, return `false`.  Otherwise, you can return `true`.
+
+`IDataProvider`s and `ICodeGenerator`s generally don't modify the file system, so they more than likely return `true`.
