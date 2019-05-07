@@ -1,5 +1,5 @@
 # Entitas Code Generator
-The Code Generator generates classes and methods for you, so you can focus on getting the job done. It radically reduces the amount of code you have to write and improves readability by a huge magnitude. It makes your code less error-prone while ensuring best performance. I strongly recommend using it!
+The Code Generator, named Jenny, generates classes and methods for you, so you can focus on getting the job done. It radically reduces the amount of code you have to write and improves readability by a huge magnitude. It makes your code less error-prone while ensuring best performance. I strongly recommend using it!
 
 The Code Generator is flexible and can be customized to fit your needs. See the [[installation guide|Home]] to learn how to use the code generator in a pure C# or Unity project.
 
@@ -8,7 +8,7 @@ You can easily implement your own generators by implementing one of the availabl
 
 - **ICodeGeneratorDataProvider:** Returns `CodeGeneratorData[]` to provide information for CodeGenerators
 - **ICodeGenerator:** Takes `CodeGeneratorData` and returns `CodeGenFile[]` that contain all generated file contents
-- **ICodeGenFilePostProcessor:** Takes `CodeGenFile[]` to add modifications to any generated files
+- **IPostProcessor:** Takes `CodeGenFile[]` to add modifications to any generated files
 
 But for most projects the provided generators will cover all needs.
 
