@@ -16,7 +16,11 @@ This is the simplest option, and may be sufficient for solo projects.  As a cons
 
 ### Don't Track Generated Code
 
-For this workflow, you would not track generated source code; instead, you would expect everyone on your team to be able to generate a local copy at will, as they would for compiled binaries.  This is the best option in the long run, but if you're using the commercial version of Entitas then every member on your team will need a license.  Additionally, if your project is open source then this workflow may hinder user's ability to contribute (since you may have to help them set up Entitas and Jenny).
+For this workflow, you would not track generated source code; instead, you would expect everyone on your team to be able to generate a local copy at will, as they would for compiled binaries.  This has its own set of drawbacks:
+
+- Every member on your team will need to be able to run Jenny, even designers who don't touch the code.  This implies that if you're using the commercial version of Entitas then every member on your team will need a license.
+- If your project is open source, this workflow may hinder user's ability to contribute (since you may have to help them set up Entitas and Jenny).
+- If you're using Unity, every team member will have a different `.meta` file for the game generated code, which will complicate the use of generated assets like `MonoBehaviour`s.
 
 ## Directory Size
 
