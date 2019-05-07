@@ -32,6 +32,7 @@
   - [[Using Generated Code|Codegen-Results]]
 - [[Doctors|Codegen-Doctors]]
 - [[Default Plugin Configuration|Default-Plugin-Configuration]]
+- [[Default Data|Default-Codegen-Data]]
 - [[Default Plugins|Default-Code-Generator-Plugins]]
 
 ### Visual Debugger
