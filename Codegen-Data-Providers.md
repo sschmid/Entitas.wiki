@@ -53,7 +53,7 @@ Before you decide what to extract, take note of what the [[built-in data classes
 
 `CodeGeneratorData` can be used directly if you want to.  However, providing a subclass tailored to your needs will simplify your code generators.
 
-### Do I Need `CodeGeneratorData` At All?
+### Do I Need Data Providers At All?
 
 You can *technically* extract data directly from within a `ICodeGenerator` plugin, bypassing data providers entirely.  However, this will complicate your code generator and your ability to share extracted data among different plugins.
 
