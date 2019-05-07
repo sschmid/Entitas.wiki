@@ -1,5 +1,7 @@
 The default code generation plugins provided by Entitas can be configured in the `Jenny.properties` or `Entitas.properties` files as follows.
 
+TODO: Describe configuration option classes like `ContextNamesConfig`
+
 You may choose to correspond your codegen's configuration with your project's namespaces, but this is not a requirement.
 
 ## `Jenny.SearchPaths`
