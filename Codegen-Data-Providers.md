@@ -47,7 +47,7 @@ TODO Describe this in more detail
 
 ### Deciding What to Extract
 
-Before you decide what to extract, take note of what the [[built-in data classes|Default-Codegen-Data]] already store.  You don't need to extract information redundantly; inside your code generator, [[you can combine all data objects you need with LINQ|Codegen-Generation#combining-multiple-types-of-data]].
+Before you decide what to extract, take note of what the [[built-in data classes|Default-Codegen-Data]] already store.  You don't need to extract information redundantly; inside your code generator, [[you can combine all data objects you need with LINQ|Codegen-Generation#combining-multiple-types-of-data]].  So only extract what you need, and join them later based on a common field (like the component name).
 
 ### Do I Need to Subclass `CodeGeneratorData`?
 
@@ -58,6 +58,37 @@ Before you decide what to extract, take note of what the [[built-in data classes
 You can *technically* extract data directly from within a `ICodeGenerator` plugin, bypassing data providers entirely.  However, this will complicate your code generator and your ability to share extracted data among different plugins.
 
 ## Retrieving the Parsed Code
+
+You can retrieve the parsed code in much the same way as our [[previous example|Codegen-Parsing-and-Caching#parsing-and-caching-the-code]].  But once you have it, you'll need to extract type information.  You can do that like so:
+
+```csharp
+using DesperateDevs.CodeGeneration;
+using DesperateDevs.Roslyn.CodeGeneration.Plugins;
+using DesperateDevs.Roslyn;
+
+public class MyDataProvider : IDataProvider, IConfigurable, ICachable
+{
+    // Other methods omitted for brevity
+
+    private Preferences preferences;
+
+    public CodeGeneratorData[] GetData()
+    {
+        string componentInterface = typeof(IComponent).ToString();
+
+        return PluginUtil
+            .GetCachedProjectParser(
+                objectCache,
+                preferences["DesperateDevs.CodeGeneration.Plugins.ProjectPath"]
+            )
+            .GetTypes()
+            .Where(type => type.AllInterfaces.Any(i => i.ToCompilableString() == componentInterface))
+            .Select(type => new CodeGeneratorData())
+            .ToArray()
+        ;
+    }
+}
+```
 
 ## Generating Data
 
