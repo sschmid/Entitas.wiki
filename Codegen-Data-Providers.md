@@ -90,6 +90,8 @@ public class MyDataProvider : IDataProvider, IConfigurable, ICachable
 }
 ```
 
+You will find [LINQ](https://docs.microsoft.com/en-us/dotnet/csharp/linq) to be massively useful.  See [here](https://docs.microsoft.com/en-us/dotnet/api/system.linq) for the API.
+
 ## Generating Data
 
 ### Generating Other Data
