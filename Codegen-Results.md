@@ -20,7 +20,7 @@ For this workflow, you would not track generated source code; instead, you would
 
 - Every member on your team will need to be able to run Jenny, even designers who don't touch the code.  This implies that if you're using the commercial version of Entitas then every member on your team will need a license.
 - If your project is open source, this workflow may hinder user's ability to contribute (since you may have to help them set up Entitas and Jenny).
-- If you're using Unity, every team member will have a different `.meta` file for the game generated code, which will complicate the use of generated assets like `MonoBehaviour`s.
+- If you're using Unity, every team member's copy of the same generated code file will have a different `.meta` file, and thus a different GUID.  This will complicate the use of generated assets such as `MonoBehaviour`s.
 
 ## Directory Size
 
