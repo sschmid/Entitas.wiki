@@ -85,4 +85,4 @@ public class LoadProjectPreProcessor : IConfigurable, IPreProcessor, ICachable
 
 `PluginUtil.GetCachedProjectParser` checks the cache for the presence of the parsed source code.  If it's there, it returns the parsed source code.  If not, it opens the project file [[at the given path|Default-Plugin-Configuration#desperatedevscodegenerationpluginsprojectpath]], parses the code, and stores it in the cache for use by other plugins.
 
-While only one plugin would actually need to load and parse the code in this way, all [[data providers|Codegen-Data-Providers]] do so in practice, because there's no guarantee that this hypothetical plugin is actually enabled.
+While only one plugin would actually need to load and parse the code in this way, all of the default [[data providers|Codegen-Data-Providers]] do so in practice, because there's no guarantee that this hypothetical plugin is actually enabled.  If you want to simplify your data provider workflow, implement a plugin similar to the one described and have your custom data providers use it.
