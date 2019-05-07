@@ -24,7 +24,7 @@ For this workflow, you would not track generated source code; instead, you would
 
 ## Directory Size
 
-Jenny usually generates a large number of files.  If your project uses Unity, double this to account for `.meta` files.  If your development environment scans your code base in real time (e.g. for autocomplete or diagnostics), the sheer number of generated files may slow down or break certain features.
+Jenny usually generates a large number of files.  If your project uses Unity, double this to account for `.meta` files.  If your development environment scans your code base in real time (e.g. for autocomplete or diagnostics), the sheer number of generated files may result in high CPU or RAM usage, potentially hindering your IDE's performance or features.
 
 ## Unity `MonoBehaviour`s
 
