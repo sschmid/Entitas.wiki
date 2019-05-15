@@ -325,7 +325,7 @@ public class EmitInputSystem : IExecuteSystem, ICleanupSystem {
     public void Cleanup() {
         // group.GetEntities() always provides an up-to-date list
         foreach(var e in _inputs.GetEntities()) {
-            _context.DestroyEntity(e);
+            e.Destroy();
         }
     }
 }
