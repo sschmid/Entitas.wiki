@@ -21,4 +21,4 @@
 * **[[Entitas Blueprints|Entitas Blueprints]]** - Build entities in the Unity editor instead of through code, just like prefabs.
 
 * [**EntProto**](https://github.com/c0ffeeartc/EntProto) - Alternative to Entitas Blueprints
-* [**EntitasGenericAddon**](https://github.com/c0ffeeartc/EntitasGenericAddon) - lightweight wrapper of Entitas functions into generic methods, allows extending existing Entitas project through separate dlls
+* [**EntitasGenericAddon**](https://github.com/c0ffeeartc/EntitasGenericAddon) - allows using generic methods instead of code generator, allows extending Entitas project through separate dlls
