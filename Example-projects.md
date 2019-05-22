@@ -19,6 +19,9 @@ Simple CandyCrush-like game, except it's a match one. For an in-depth walkthroug
 ## [» RTS Template (Entitas 0.46.3)](https://github.com/ShadeSlider/Entitas-RTS-Template)
 This project illustrates basic configuration management. Saving and loading configuration data through JSON. User input processing. Initializing entities from GameObjects in the scene, and much more!
 
+## [» Sync Framework (Entitas 1.13.0)](https://github.com/RomanZhu/Entitas-Sync-Framework)
+Networking framework for Entitas ECS. Targeted at turnbased games or other slow-paced genres. Automatically synchronizes all components on entities marked with Sync component. Additionally has networking Command messaging system.
+
 ## [» Network Template (Entitas 1.12.2)](https://github.com/proepkes/UnityLockstep)
 This framework takes input from the network and translates it into commands. Pluggable services allow lots of customization for the simulation driven by Entitas. The core project has no dependencies to Unity. Unity only handles the visualisation part.
 
