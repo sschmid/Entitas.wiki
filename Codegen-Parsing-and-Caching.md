@@ -6,7 +6,7 @@ In order for your plugin to parse your project and cache its parsed code for use
 
 ## Accessing the Cache
 
-The Jenny pipeline provides a cache that is shared among all plugins, regardless of stage.  The cache is mostly used for reading the parsed project, but can be used to st  To expose this cache to your plugin, implement the `ICachable` interface.  
+The Jenny pipeline provides a cache that is shared among all plugins, regardless of stage.  The cache is mostly used for reading the parsed project, but can be used to store anything you'd like.  To expose this cache to your plugin, implement the `ICachable` interface.  
 
 ```csharp
 using System.Collections.Generic;
