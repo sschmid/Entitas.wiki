@@ -22,4 +22,4 @@
 
 * [**EntProto**](https://github.com/c0ffeeartc/EntProto) - Alternative to Entitas Blueprints
 * [**Entitas.Generic**](https://github.com/yosadchyi/Entitas.Generic) - Implementation of generic entities for entitas without need for code generator.
-* [**EntitasGenericAddon**](https://github.com/c0ffeeartc/EntitasGenericAddon) - Allows using generic methods instead of code generator, allows extending Entitas project through separate dlls
+* [**EntitasGenericAddon**](https://github.com/c0ffeeartc/EntitasGenericAddon) - adds generic methods with type inference instead of code generator
