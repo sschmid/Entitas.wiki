@@ -4,7 +4,7 @@ Blueprints are no longer supported or included with the most recent releases of 
 
 ***
 
-Blueprints for Entitas let you create reconfigured entities right in the Unity editor in a similar manner to Unity's own prefabs. You can add multiple components and set initial values. The goal of blueprint is to allow anyone on a team to create and configure entities without needing to write any code to do so.
+Blueprints for Entitas let you create preconfigured entities right in the Unity editor in a similar manner to Unity's own prefabs. You can add multiple components and set initial values. The goal of blueprint is to allow anyone on a team to create and configure entities without needing to write any code to do so.
 
 ![BlueprintInspector](https://raw.githubusercontent.com/sschmid/Entitas-CSharp/develop/Readme/Images/Blueprints/BlueprintInspector.png)
 
