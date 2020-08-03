@@ -1,4 +1,4 @@
-This page contains detailed step-by-step instructions on setting up Entitas with the Unity game engine. If you still have questions after reading through this then please check out the [[FAQ]], ask for help in the [chat](https://gitter.im/sschmid/Entitas-CSharp), or crate a new issue.
+This page contains detailed step-by-step instructions on setting up Entitas with the Unity game engine. If you still have questions after reading through this then please check out the [[FAQ]], ask for help in the [chat](https://discord.gg/uHrVx5Z), or crate a new issue.
 
 # Step 1 - Prepare New Unity Project
 Create and open a new Unity project. Then go to the Unity toolbar and select **Assets>Open C# Project**. This will open the default code editor associated with Unity and generate script assemblies needed by Entitas. You can then close or minimize the editor since we won't need it during setup.
