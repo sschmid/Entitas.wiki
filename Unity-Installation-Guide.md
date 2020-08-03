@@ -8,7 +8,7 @@ Create and open a new Unity project. Then go to the Unity toolbar and select **A
 ![Open C# Project Menu](https://user-images.githubusercontent.com/7953130/34133645-f4da0058-e423-11e7-848c-0b1353c7fa10.png)
 
 ### Optional
-Create a new folder in the root of your Unity project to hold the Entitas add-on. This is commonly named "Libraries" in most examples, but you can name it anything you want.
+Create a new folder in the root of your Unity project to hold the Entitas add-on. This is commonly named "Libraries" or "Plugins" in most examples, but you can name it anything you want.
 
 ![Libraries folder](https://user-images.githubusercontent.com/7953130/33789197-de74aab6-dc44-11e7-8867-f57928810040.png)
 
