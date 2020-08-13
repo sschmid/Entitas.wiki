@@ -11,6 +11,7 @@
 * [How to create custom CodeGenerator?](#custom-codegenerator)
 * [Entity gets destroyed in one system and further systems can't react to it](#destroy-flag-component)
 * [Events feature does not trigger](#events-feature-does-not-trigger)
+* [How to create CustomEntityIndex?](#custom-entity-index)
 
 ***
 
@@ -178,6 +179,44 @@ After making these steps adding/replacing component should reactively trigger li
 
 See [Attributes:Event](https://github.com/sschmid/Entitas-CSharp/wiki/Attributes#event-aka-reactive-ui) for more details
  
+***
+
+## <a name="custom-entity-index">Q:How to create CustomEntityIndex?
+A:
+
+"Get me all the things that are zappable and are on this grid coordinate"
+
+
+```
+using System.Collections.Generic;
+using Entitas;
+using Entitas.CodeGeneration.Attributes;
+
+[CustomEntityIndex(typeof (GameContext))]
+public class ZappableGridPositionEntityIndex : EntityIndex<GameEntity, Int2>
+{
+    public ZappableGridPositionEntityIndex(GameContext context) : base (
+            "ZappableGridPositionEntityIndex",
+            context.GetGroup(
+                GameMatcher.AllOf(GameMatcher.GridPosition, GameMatcher.Position, GameMatcher.Zappable)
+            ),
+            (e, c) =>
+            {
+                var gridPosition = c as GridPositionComponent ?? e.gridPosition;
+                return gridPosition.value;
+            }
+        )
+    {}
+
+    [EntityIndexGetMethod]
+    public HashSet<GameEntity> GetZappableEntitiesAtGridPosition(Int2 gridPosition)
+    {
+        return GetEntities(gridPosition);
+    }
+}
+```
+But you can go more complex, and have the [EntityIndexGetMethod] take multiple arguments to match specific pairs / triplets etc of component values
+(FNGGames at the discord channel - 07/09/2020)
 ***
 
 # To Do
