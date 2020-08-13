@@ -181,7 +181,7 @@ See [Attributes:Event](https://github.com/sschmid/Entitas-CSharp/wiki/Attributes
  
 ***
 
-## <a name="custom-entity-index">Q:How to create CustomEntityIndex?
+## <a name="custom-entity-index">Q: How to create a 'CustomEntityIndex'?
 A:
 
 "Get me all the things that are zappable and are on this grid coordinate"
@@ -217,6 +217,7 @@ public class ZappableGridPositionEntityIndex : EntityIndex<GameEntity, Int2>
 ```
 But you can go more complex, and have the [EntityIndexGetMethod] take multiple arguments to match specific pairs / triplets etc of component values
 (FNGGames at the discord channel - 07/09/2020)
+
 ***
 
 # To Do
