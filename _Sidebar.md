@@ -1,5 +1,4 @@
 ### Main
-- [[Home|Home]]
 - [[Introduction|Introduction to Entitas]]
 - [[Showcase|Made-With-Entitas]]
 - [[Installation|Unity-Installation-Guide]]
