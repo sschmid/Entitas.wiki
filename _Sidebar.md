@@ -4,6 +4,7 @@
 - [[Introduction|Introduction to Entitas]]
 - [[Showcase|Made-With-Entitas]]
 - [[Installation|Unity-Installation-Guide]]
+- [[Detailed setup|How-to-setup-a-new-Github-project-with-Unity-and-tests]]
 - [[Tutorials|Tutorials]]
 - [[Examples|Example-projects]]
 - [[FAQ|FAQ]]
