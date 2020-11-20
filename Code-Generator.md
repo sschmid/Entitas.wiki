@@ -84,7 +84,7 @@ You get
 ```csharp
 // extensions from `ComponentEntityCreator` are also available
 
-GmeContext context;
+GameContext context;
 GameEntity e = context.animatingEntity;
 var isAnimating = context.isAnimating;
 context.isAnimating = true;
