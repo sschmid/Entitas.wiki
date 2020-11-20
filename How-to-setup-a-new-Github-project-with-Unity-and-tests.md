@@ -149,7 +149,7 @@ Repository => Unity Project => Assets => Libraries => Entitas
 
 First delete the "Jenny.zip.meta" file. After that move the "Jenny.zip" file to the root of your Unity project (next to the assets folder, not the root of the repository). Extract the files from the .zip file, after that you can delete the .zip file.
 
-You should see a "Jenny" directory now. Open up a terminal in that directory and run
+You should see a "Jenny" directory now. Open up a terminal in the root directory of the Unity project and run
 
 ```sh
 mono Jenny/Jenny/Jenny.exe
