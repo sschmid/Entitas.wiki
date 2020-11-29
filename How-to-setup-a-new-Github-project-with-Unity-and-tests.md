@@ -152,30 +152,22 @@ First delete the "Jenny.zip.meta" file. After that move the "Jenny.zip" file to 
 You should see a "Jenny" directory now. Open up a terminal in the root directory of the Unity project and run
 
 ```sh
-mono Jenny/Jenny.exe
-```
-
-A CLI should open up. Simply select the first (default) option "Use Jenny.properties"
-
-![First dialog](https://i.stack.imgur.com/n0GYW.png)
-
-On the next dialog select everything and after that select the first option "Save and continue (auto import)"
-
-![Second dialog](https://i.stack.imgur.com/oYkRT.png)
-
-If everything is fine you should see this
-
-![Last dialog](https://i.stack.imgur.com/M2vjL.png)
-
-Now run 
-
-```cs
 mono Jenny/Jenny.exe auto-import -s
 ```
 
-once. After that you can run 
+once. Make sure to keep running the Jenny server (the shell script should now be located in the root of your Unity project) 
 
-```cs
+```sh
+./Jenny-Server
+```
+
+You should see a message in the terminal
+
+> Server is listening on port 3333...
+
+After that you can run 
+
+```sh
 mono Jenny/Jenny.exe gen
 ```
 
