@@ -152,7 +152,7 @@ First delete the "Jenny.zip.meta" file. After that move the "Jenny.zip" file to 
 You should see a "Jenny" directory now. Open up a terminal in the root directory of the Unity project and run
 
 ```sh
-mono Jenny/Jenny/Jenny.exe
+mono Jenny/Jenny.exe
 ```
 
 A CLI should open up. Simply select the first (default) option "Use Jenny.properties"
@@ -170,13 +170,13 @@ If everything is fine you should see this
 Now run 
 
 ```cs
-mono Jenny/Jenny/Jenny.exe auto-import -s
+mono Jenny/Jenny.exe auto-import -s
 ```
 
 once. After that you can run 
 
 ```cs
-mono Jenny/Jenny/Jenny.exe gen
+mono Jenny/Jenny.exe gen
 ```
 
 to generate from your Entitas related code. So whenever you want to update your Entitas sources simply run this command (based on the directory of the Unity project).
