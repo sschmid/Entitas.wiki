@@ -143,35 +143,7 @@ In the assets folder create a new folder called "Scripts" (you can name it anyth
 
 #### (Optional) Setting up the Roslyn Code generator
 
-You can close Unity for now. Navigate to the root of your repository directory. Now search for the Jenny files which should be at
-
-Repository => Unity Project => Assets => Libraries => Entitas
-
-First delete the "Jenny.zip.meta" file. After that move the "Jenny.zip" file to the root of your Unity project (next to the assets folder, not the root of the repository). Extract the files from the .zip file, after that you can delete the .zip file.
-
-You should see a "Jenny" directory now. Open up a terminal in the root directory of the Unity project and run
-
-```sh
-mono Jenny/Jenny.exe auto-import -s
-```
-
-once. Make sure to keep running the Jenny server (the shell script should now be located in the root of your Unity project) 
-
-```sh
-./Jenny-Server
-```
-
-You should see a message in the terminal
-
-> Server is listening on port 3333...
-
-After that you can run 
-
-```sh
-mono Jenny/Jenny.exe gen
-```
-
-to generate from your Entitas related code. So whenever you want to update your Entitas sources simply run this command (based on the directory of the Unity project).
+**-- TODO --**
 
 ### Creating your first system
 
