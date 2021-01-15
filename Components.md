@@ -1,12 +1,13 @@
 # Basics
-In pretty much all ECS Frameworks entities are only defined by the sum of their components.
+A component is basically labeled data - a healthcomponent stores a single value for health.
+An [Entity](Entities) is merely a collection of components.
 Systems will filter for a certain combination of components to execute actions, for example manipulating components or creating new entities.
 
-In Entitas a Component can act as:
-- a data storage    (both temporary and session wide)
-- a filter          (narrowing down the application of a certain system)
-- a trigger/message (triggering reactive and event systems) 
-- an identifier     (making it easier to find one specific entity)
+A Component can act as:
+- a data storage                              (both temporary and session wide)
+- something that can be filtered for          (narrowing down the application of a certain system)
+- a trigger/message                           (triggering reactive and event systems) 
+- an identifier                               (making it easier to find one specific entity)
 
 Or any combination of the above, Entitas doesn't really define these "roles", but they can be a useful tool for your mental model.
 Components should be as small as possible only containing the minimum amount of information - then they can be reused for different purposes.
