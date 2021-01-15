@@ -1,6 +1,6 @@
 # Basics
-A component is basically labeled data - a healthcomponent stores a single value for health.
-An [Entity](Entities) is merely a collection of components.
+A component is basically labeled data - a healthcomponent stores a single value for health. <br>
+An [Entity](Entities) is merely a collection of components. <br>
 Systems will filter for a certain combination of components to execute actions, for example manipulating components or creating new entities.
 
 A Component can act as:
