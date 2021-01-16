@@ -173,3 +173,5 @@ Here is an example to get all combinations:
 
 * `[EntityIndex]` attribute works similiar but there can be multiple entities with the same ID.<br>
 Access those entities with `contexts.game.GetEntitiesWithPlayerFollowerId(id)`<br>
+
+Further Reading -> [EntitasCookbook/Component](https://github.com/mzaks/EntitasCookBook/blob/master/chapters/1_ingredients/101_component.md)
