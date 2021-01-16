@@ -20,6 +20,7 @@
   - [[Components|Components]]
   - [[Entities|Entities]]
   - [[Systems|Systems]]
+  - [[Matcher|Matcher]]
   - [[Groups|Groups]]
   - [[Entity Indexes|EntityIndex]]
   - [[Contexts|Contexts]]
