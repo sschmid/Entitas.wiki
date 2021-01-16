@@ -38,6 +38,6 @@ Components can be added and removed, as long as the components context matches t
 To find a specific Entity a component with an [EntityIndex](https://github.com/sschmid/Entitas-CSharp/wiki/Components#identifier) can be used.
 
 
-Further reading:
-https://github.com/mzaks/EntitasCookBook/edit/master/chapters/1_ingredients/102_entity.md
+Further reading: 
+[EntitasCookbook/Entity](https://github.com/mzaks/EntitasCookBook/edit/master/chapters/1_ingredients/102_entity.md)
 
