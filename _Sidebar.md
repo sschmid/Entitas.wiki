@@ -21,6 +21,7 @@
   - [[Entities|Entities]]
   - [[Systems|Systems]]
   - [[Matcher|Matcher]]
+  - [[Collectors|Collectors]]
   - [[Groups|Groups]]
   - [[Entity Indexes|EntityIndex]]
   - [[Contexts|Contexts]]
