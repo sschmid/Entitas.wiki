@@ -16,18 +16,17 @@
 ### Manual
 
 - [[The Basics|The-Basics]]
-- [[Concepts]]
+- Concepts
   - [[Components|Components]]
   - [[Entities|Entities]]
   - [[Systems|Systems]]
   - [[Matcher|Matcher]]
   - [[Collectors|Collectors]]
   - [[Groups|Groups]]
-  - [[Entity Indexes|EntityIndex]]
   - [[Contexts|Contexts]]
   - [[Attributes|Attributes]]
 
-- [[Patterns]]
+- Patterns
   - [[UnityView|UnityView]]
 
 
