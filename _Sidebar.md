@@ -16,7 +16,7 @@
 ### Manual
 
 - [[The Basics|The-Basics]]
-- [[Concepts|Concepts]]
+- [[Concepts]]
   - [[Components|Components]]
   - [[Entities|Entities]]
   - [[Systems|Systems]]
@@ -26,6 +26,10 @@
   - [[Entity Indexes|EntityIndex]]
   - [[Contexts|Contexts]]
   - [[Attributes|Attributes]]
+
+- [[Patterns]]
+  - [[UnityView|UnityView]]
+
 
 ### [[Code Generator|Code-Generator]]
 - [[Free Vs. Paid|Codegen-Free-Vs-Paid]]
