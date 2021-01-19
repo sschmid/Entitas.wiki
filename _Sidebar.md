@@ -25,7 +25,7 @@
   - [[Groups|Groups]]
   - [[Contexts|Contexts]]
   - [[Attributes|Attributes]]
-- Patterns
+- Architecture / Patterns
   - [[UnityView|UnityView]]
   - [[ServicePattern & IOC |How I build games with Entitas (FNGGames)]]
 
