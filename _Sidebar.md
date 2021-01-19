@@ -27,6 +27,7 @@
   - [[Attributes|Attributes]]
 - Patterns
   - [[UnityView|UnityView]]
+  - [[ServicePattern & IOC |How I build games with Entitas (FNGGames)]]
 
 
 ### [[Code Generator|Code-Generator]]
