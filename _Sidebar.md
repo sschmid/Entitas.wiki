@@ -31,7 +31,6 @@
 
 
 ### [[Code Generator|Code-Generator]]
-- [[Free Vs. Paid|Codegen-Free-Vs-Paid]]
 - [[Setting Up a Project|Codegen-Projects]]
 - [[Common Plugin Properties|Codegen-Common-Plugin-Properties]]
 - [[Plugin Pipeline|Plugin-Pipeline]]
