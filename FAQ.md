@@ -12,6 +12,7 @@
 * [Entity gets destroyed in one system and further systems can't react to it](#destroy-flag-component)
 * [Events feature does not trigger](#events-feature-does-not-trigger)
 * [How to create CustomEntityIndex?](#custom-entity-index)
+* [How `Groups`(`Matcher`, `Collector`) affect performance? affect performance?](#groups-matcher-collector-performance)
 
 ***
 
@@ -217,6 +218,18 @@ public class ZappableGridPositionEntityIndex : EntityIndex<GameEntity, Int2>
 ```
 But you can go more complex, and have the [EntityIndexGetMethod] take multiple arguments to match specific pairs / triplets etc of component values
 (FNGGames at the discord channel - 07/09/2020)
+
+***
+
+## <a name="groups-matcher-collector-performance">Q: How `Groups`(`Matcher`, `Collector`) affect performance?
+A:
+
+You should always consider, how badly groups scale up in big games. Each group listens on every single component change on every single entity and then compares its `Matcher` against the entity's components.
+If you have 100 groups (each unique matcher creates a `Group`) and replace 20.000 components per frame (which is not an extremely unusual use case for a real-time game), then that's already 2.000.000 calls on the `Matches`-Method (+ potential `HashSet` Inserts), then those groups, if an entity was added or removed, update all listeners, so all `Collectors` and `EntityIndices`, which again have a `HashSet` Insert.
+That can heavily decrease your performance.
+Of course, the use of `Groups` and `EntityIndices` also creates `Groups`, not only the use of `Collectors` (`ReactiveSystems`).
+
+We've had to make sure for example, that we remove all Transform / Position `Matchers` for our game, because for hundres of enemies walking around, each updating their position, their attack range's position, their collider's position etc. dragged down the performance extremely. Instead, all systems just assume, that Entities always update their positions. Unless they're flagged static in which case, it's necessary to change their position using a specific PhysicsService that manually calls the logic for updating all child entities etc
 
 ***
 
