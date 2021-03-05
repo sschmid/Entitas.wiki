@@ -12,7 +12,7 @@
 * [Entity gets destroyed in one system and further systems can't react to it](#destroy-flag-component)
 * [Events feature does not trigger](#events-feature-does-not-trigger)
 * [How to create CustomEntityIndex?](#custom-entity-index)
-* [How `Groups`(`Matcher`, `Collector`) affect performance? affect performance?](#groups-matcher-collector-performance)
+* [How `Groups`(`Matcher`, `Collector`) affect performance?](#groups-matcher-collector-performance)
 
 ***
 
