@@ -67,8 +67,9 @@ public sealed class UnityViewComponent : IComponent
 On Runtime we can then create a `PlayerView` like this:
 ```
 var playerView = Object.Instantiate(_playerViewPrefab);
-playerView.Link(e); // passing the context is not supported anymore
-e.AddUnityView(playerView);
+var e = _Contexts.game.CreateEntity();
+playerView.Link(e); // passing the context is not needed anymore
+e.AddUnityView(playerView.GetComponent<PlayerView>());
 ```
 
 # Destruction
