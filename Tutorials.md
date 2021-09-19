@@ -36,6 +36,12 @@ alt="" width="300" border="10" />
 <img src="http://i.imgur.com/6joscn0.png" 
 alt="" width="300" border="10" />
 
+## [Making a Bloodborne Prototype with Entitas](https://youtube.com/playlist?list=PLlTjzpNeSTixk0tbFZai130v_rvtJkL8z)
+
+On this series we are recreating game mechanics from Bloodborne©, using a Data Oriented Architecture with Entitas as our ECS, and Photon Network.
+
+![BloodborneUnityEntitasPhotonTutorial](https://i.imgur.com/j2FOVnm.png)
+
 ***
 
 # Written Tutorials
