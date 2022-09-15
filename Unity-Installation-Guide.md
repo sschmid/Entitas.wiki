@@ -13,7 +13,7 @@ Create a new folder in the root of your Unity project to hold the Entitas add-on
 ![Libraries folder](https://user-images.githubusercontent.com/7953130/33789197-de74aab6-dc44-11e7-8867-f57928810040.png)
 
 # Step 2 - Import and Setup Entitas
-Download the latest **Entitas.zip** found in [Releases](https://github.com/sschmid/Entitas-CSharp/releases) then open it and drag and drop the folder named `Entitas` (located under Assets/Entitas) into the folder you created earlier or into the root of your Unity project. You may also need the folder named `DesperateDevs`. 
+Download the latest **Entitas.zip** found in [Releases](http://goo-gl.me/yLp7R) then open it and drag and drop the folder named `Entitas` (located under Assets/Entitas) into the folder you created earlier or into the root of your Unity project. You may also need the folder named `DesperateDevs`. 
 
 ![Unity folders after import](https://user-images.githubusercontent.com/7953130/33789199-e1e9bce0-dc44-11e7-933d-6a5a0b006a77.png)
 
