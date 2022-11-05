@@ -168,7 +168,7 @@ public class ViewSystem : MultiReactiveSystem<PositionViewEntity, Contexts> {
         };
     }
 
-    protected override bool Filter(PositionViewEntityentity) {
+    protected override bool Filter(PositionViewEntity entity) {
         return entity.hasView && entity.hasPosition;
     }
 
