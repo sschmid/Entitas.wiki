@@ -59,6 +59,7 @@ See also: [Code Generator](https://github.com/sschmid/Entitas-CSharp/wiki/Code-G
 A: This error message means that either the project path is incorrect or the file doesn't exist.
 
 First ensure that a project file already exist by selecting **Assets>Open C# Project** from the toolbar. Doing this will generate a new project file if one doesn't already exist. Then right-click on the **Assets** folder in the Unity project window and select **Show in Explorer** and ensure that the file found there that ends with `.csproj` matches the file name set in the Entitas project path (e.g. "Assembly-CSharp.csproj").
+If the `.csproj` file did not appear, open **Edit>Preferences>External Tools** (or **Unity>Preferences>External Tools** for macOS) and select your Visual Studio in the **External Scripts Editor** field, then try again.
  
 <img src="https://user-images.githubusercontent.com/7953130/34135325-fb44caea-e42d-11e7-89e9-c6690d149b9a.png"/>
 
