@@ -1,7 +1,6 @@
 ### Main
 
 - [[Home|Home]]
-- [[Introduction|Introduction to Entitas]]
 - [[Showcase|Made-With-Entitas]]
 - [[Installation|Unity-Installation-Guide]]
 - [[Detailed setup|How-to-setup-a-new-Github-project-with-Unity-and-tests]]
