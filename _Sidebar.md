@@ -9,7 +9,7 @@
 - [[FAQ|FAQ]]
 - [[Cookbook|https://github.com/mzaks/EntitasCookBook]]
 - [[Extensions|Tools-and-Extensions]]
-- [[Roadmap|https://d1qnbzgad6pxy3.cloudfront.net/assets/images/maps/GA.gif]]
+- [[Roadmap|https://github.com/users/sschmid/projects/1]]
 
 ### Manual
 
