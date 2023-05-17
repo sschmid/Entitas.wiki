@@ -8,7 +8,6 @@
 - [[Examples|Example-projects]]
 - [[FAQ|FAQ]]
 - [[Cookbook|https://github.com/mzaks/EntitasCookBook]]
-- [[Scripting API|http://sschmid.github.io/Entitas-CSharp/]]
 - [[Extensions|Tools-and-Extensions]]
 - [[Roadmap|https://d1qnbzgad6pxy3.cloudfront.net/assets/images/maps/GA.gif]]
 
